@@ -1,0 +1,27 @@
+# ACLED sub-event-type taxonomy pinned as of March 2026 (R3).
+# If ACLED revises taxonomy, composite detector must be re-validated.
+version: "2026-03"
+pinned_date: "2026-03-26"
+
+outcome_types:
+  - "Armed clash"
+  - "Attack"
+  - "Remote explosive/landmine/IED"
+  - "Suicide bomb"
+  - "Shelling/artillery/missile attack"
+
+tracked_types:
+  - "Abduction/forced disappearance"
+  - "Remote explosive/landmine/IED"
+  - "Armed clash"
+  - "Attack"
+  - "Suicide bomb"
+  - "Shelling/artillery/missile attack"
+  - "Sexual violence"
+  - "Looting/property destruction"
+  - "Government regains territory"
+  - "Non-state actor overtakes territory"
+
+excluded_from_exclusive_outcome:
+  - "Abduction/forced disappearance"
+  - "Remote explosive/landmine/IED"

@@ -1,0 +1,46 @@
+# VE actor registry for descriptive analysis only.
+# NOT used for outcome variable filtering (D2 resolution).
+# Reviewed quarterly. Includes ACLED inter1/inter2 codes as structural backup.
+version: "2026-03"
+
+actors:
+  JNIM:
+    aliases:
+      - "jnim"
+      - "gsim"
+      - "group for support of islam"
+      - "katiba macina"
+      - "ansarul islam"
+      - "aqim"
+      - "ansar dine"
+    regions: ["Central Sahel", "Coastal"]
+
+  ISSP:
+    aliases:
+      - "islamic state sahel"
+      - "issp"
+    regions: ["Central Sahel"]
+
+  ISWAP:
+    aliases:
+      - "iswap"
+      - "islamic state west africa"
+    regions: ["Lake Chad Basin"]
+
+  BH:
+    aliases:
+      - "boko haram"
+    exclude_if_present:
+      - "iswap"
+    regions: ["Lake Chad Basin"]
+
+  AMBA:
+    aliases:
+      - "ambazonian"
+    regions: ["Lake Chad Basin"]
+
+  COMM:
+    aliases:
+      - "communal militia"
+      - "ethnic militia"
+    regions: ["all"]
