@@ -1,0 +1,5 @@
+# Security-sensitive paths require review
+supabase/migrations/ @emmaodjidja-sys
+pipeline/src/alert/ @emmaodjidja-sys
+.github/workflows/ @emmaodjidja-sys
+.env.example @emmaodjidja-sys
