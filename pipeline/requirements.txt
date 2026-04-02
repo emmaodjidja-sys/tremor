@@ -6,4 +6,4 @@ geopandas==0.14.3
 POT==0.9.3
 requests==2.31.0
 pyyaml==6.0.1
-pytest==8.0.0
+pytest==9.0.2
