@@ -48,7 +48,7 @@ def compute_clean_baseline(weekly, composite_keys, outcome_lookup, n_sample=8000
     else:
         sample = clean_keys
     vals = [outcome_lookup.get((c, a, next_week(w, 1)), 0) for c, a, w in sample]
-    return round(statistics.mean(vals), 4)
+    return round(float(statistics.mean(vals)), 4)
 
 
 def compute_two_metrics(lead_lag, baseline, pre_signal_lags):
