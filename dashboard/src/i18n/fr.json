@@ -1,0 +1,97 @@
+{
+  "app": {
+    "name": "TREMOR",
+    "tagline": "Reconnaissance des menaces et suivi précoce pour la réponse opérationnelle"
+  },
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "alerts": "Alertes",
+    "settings": "Paramètres",
+    "logout": "Déconnexion",
+    "pipeline_healthy": "Pipeline actif",
+    "pipeline_stale": "Pipeline inactif",
+    "offline": "Hors ligne"
+  },
+  "login": {
+    "title": "Connexion à TREMOR",
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "mfa_title": "Vérifier votre identité",
+    "mfa_prompt": "Entrez le code à 6 chiffres de votre application",
+    "mfa_code": "Code de vérification",
+    "mfa_submit": "Vérifier",
+    "error_invalid": "E-mail ou mot de passe invalide",
+    "error_mfa": "Code de vérification invalide",
+    "error_inactive": "[FR] Account is inactive. Contact your administrator."
+  },
+  "onboarding": {
+    "skip": "Passer",
+    "next": "Suivant",
+    "back": "Retour",
+    "finish": "Commencer",
+    "step1_title": "[FR] What TREMOR detects",
+    "step1_body": "[FR] TREMOR monitors 13 countries...",
+    "step2_title": "Définir votre zone",
+    "step2_body": "[FR] Select the countries you monitor...",
+    "step3_title": "Définir votre seuil",
+    "step3_body": "[FR] Choose the minimum severity level...",
+    "step3_scenario": "[FR] At '{{threshold}}' level...",
+    "step4_title": "Premier aperçu",
+    "step4_body": "[FR] Alerts are tagged by response function:",
+    "step4_strategic": "STRATÉGIQUE",
+    "step4_concurrent": "CONCURRENT",
+    "step4_prospective": "PROSPECTIF"
+  },
+  "dashboard": {
+    "title": "Alertes actives",
+    "no_alerts": "Aucune alerte active dans vos zones surveillées",
+    "stale_banner": "[FR] Data may be outdated. Last pipeline run: {{days}} days ago.",
+    "offline_banner": "[FR] You are offline. Showing cached data from {{time}}.",
+    "sentinel_title": "Observations communautaires",
+    "sentinel_empty": "Aucune observation récente",
+    "severity": "Sévérité",
+    "surprise": "Surprise",
+    "detected": "Détecté",
+    "types": "{{count}} types d'événements convergents",
+    "novel": "Combinaison inédite",
+    "spillover": "Risque de débordement dans {{count}} districts"
+  },
+  "alert_detail": {
+    "back": "Retour au tableau de bord",
+    "decision_brief": "Note de décision",
+    "function_tag": "Fonction de réponse",
+    "strategic_label": "STRATÉGIQUE",
+    "concurrent_label": "CONCURRENT",
+    "prospective_label": "PROSPECTIF",
+    "strategic_desc": "[FR] Requires policy-level decision.",
+    "concurrent_desc": "[FR] Violence ongoing. Adapt operations immediately.",
+    "prospective_desc": "[FR] Early signal detected. Prepare contingency plans.",
+    "event_types": "Types d'événements convergents",
+    "baseline": "Multiplicateur de référence",
+    "calibration": "Probabilité empirique",
+    "calibration_missing": "[FR] Calibration data not yet available",
+    "spillover_title": "Risque de débordement",
+    "sentinel_title": "Observations communautaires",
+    "your_assessment": "Votre évaluation",
+    "green_note": "[FR] Estimated risk within your stated tolerance",
+    "amber_note": "[FR] Estimated risk exceeds your threshold",
+    "red_note": "[FR] Risk substantially exceeds your threshold",
+    "expires": "[FR] Alert expires {{date}}"
+  },
+  "threshold": {
+    "watch": "Surveillance",
+    "elevated": "Élevé",
+    "high": "Élevé+",
+    "critical": "Critique",
+    "watch_desc": "[FR] 2+ event types co-occur",
+    "elevated_desc": "[FR] 3+ types with above-baseline frequency",
+    "high_desc": "[FR] 4+ types or 3+ with significant escalation signal",
+    "critical_desc": "[FR] 5+ types or novel combination"
+  },
+  "common": {
+    "loading": "Chargement...",
+    "error": "Une erreur est survenue",
+    "retry": "Réessayer"
+  }
+}

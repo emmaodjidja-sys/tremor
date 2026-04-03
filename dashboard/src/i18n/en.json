@@ -1,0 +1,97 @@
+{
+  "app": {
+    "name": "TREMOR",
+    "tagline": "Threat Recognition and Early Monitoring for Operational Response"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "alerts": "Alerts",
+    "settings": "Settings",
+    "logout": "Log out",
+    "pipeline_healthy": "Pipeline healthy",
+    "pipeline_stale": "Pipeline stale",
+    "offline": "Offline"
+  },
+  "login": {
+    "title": "Sign in to TREMOR",
+    "email": "Email address",
+    "password": "Password",
+    "submit": "Sign in",
+    "mfa_title": "Verify your identity",
+    "mfa_prompt": "Enter the 6-digit code from your authenticator app",
+    "mfa_code": "Verification code",
+    "mfa_submit": "Verify",
+    "error_invalid": "Invalid email or password",
+    "error_mfa": "Invalid verification code",
+    "error_inactive": "Account is inactive. Contact your administrator."
+  },
+  "onboarding": {
+    "skip": "Skip for now",
+    "next": "Next",
+    "back": "Back",
+    "finish": "Get started",
+    "step1_title": "What TREMOR detects",
+    "step1_body": "TREMOR monitors 13 countries in West and Central Africa for emerging patterns of political violence. It uses co-occurrence detection to identify when multiple conflict event types converge in the same district — a pattern that historically precedes escalation.",
+    "step2_title": "Set your scope",
+    "step2_body": "Select the countries you monitor. You will only receive alerts for these areas.",
+    "step3_title": "Set your alert threshold",
+    "step3_body": "Choose the minimum severity level for alerts. Higher thresholds mean fewer, more critical notifications.",
+    "step3_scenario": "At '{{threshold}}' level: you would receive alerts when {{description}}",
+    "step4_title": "Your first look",
+    "step4_body": "Alerts are tagged by response function:",
+    "step4_strategic": "STRATEGIC — requires policy-level decision",
+    "step4_concurrent": "CONCURRENT — violence already ongoing, adapt operations now",
+    "step4_prospective": "PROSPECTIVE — early signal, prepare contingency"
+  },
+  "dashboard": {
+    "title": "Active Alerts",
+    "no_alerts": "No active alerts in your monitored areas",
+    "stale_banner": "Data may be outdated. Last pipeline run: {{days}} days ago.",
+    "offline_banner": "You are offline. Showing cached data from {{time}}.",
+    "sentinel_title": "Community Observations",
+    "sentinel_empty": "No recent community observations",
+    "severity": "Severity",
+    "surprise": "Surprise",
+    "detected": "Detected",
+    "types": "{{count}} event types converging",
+    "novel": "Novel combination",
+    "spillover": "Spillover risk in {{count}} districts"
+  },
+  "alert_detail": {
+    "back": "Back to dashboard",
+    "decision_brief": "Decision Brief",
+    "function_tag": "Response function",
+    "strategic_label": "STRATEGIC",
+    "concurrent_label": "CONCURRENT",
+    "prospective_label": "PROSPECTIVE",
+    "strategic_desc": "Requires policy-level decision. Engage leadership.",
+    "concurrent_desc": "Violence ongoing. Adapt operations immediately.",
+    "prospective_desc": "Early signal detected. Prepare contingency plans.",
+    "event_types": "Converging event types",
+    "baseline": "Baseline multiplier",
+    "calibration": "Empirical probability",
+    "calibration_missing": "Calibration data not yet available",
+    "spillover_title": "Spillover risk",
+    "sentinel_title": "Community observations",
+    "your_assessment": "Your assessment",
+    "green_note": "Estimated risk within your stated tolerance",
+    "amber_note": "Estimated risk exceeds your threshold — review posture",
+    "red_note": "Risk substantially exceeds your threshold — consider pausing operations",
+    "expires": "Alert expires {{date}}"
+  },
+  "threshold": {
+    "watch": "Watch",
+    "elevated": "Elevated",
+    "high": "High",
+    "critical": "Critical",
+    "watch_desc": "2+ event types co-occur (broad monitoring)",
+    "elevated_desc": "3+ types with above-baseline frequency",
+    "high_desc": "4+ types or 3+ with significant escalation signal",
+    "critical_desc": "5+ types or novel combination with extreme baseline shift"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "retry": "Try again"
+  }
+}
