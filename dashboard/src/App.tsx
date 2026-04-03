@@ -2,14 +2,11 @@ import { useEffect } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Login } from "@/pages/Login";
 import { Onboarding } from "@/pages/Onboarding";
+import { Dashboard } from "@/pages/Dashboard";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { useUserStore } from "@/stores/userStore";
 import { getSession, fetchUserProfile, fetchUserPreferences } from "@/lib/auth";
 import { supabase } from "@/lib/supabase";
-
-function DashboardPlaceholder() {
-  return <div className="p-8 text-sm">Dashboard (Task 8)</div>;
-}
 
 function AuthenticatedRoot() {
   const { user } = useUserStore();
@@ -18,7 +15,7 @@ function AuthenticatedRoot() {
     return <Onboarding />;
   }
 
-  return <DashboardPlaceholder />;
+  return <Dashboard />;
 }
 
 export function App() {
