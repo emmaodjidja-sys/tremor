@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&display=swap");
+
+@layer base {
+  :root {
+    --tremor-bg: #f8f9fa;
+    --tremor-bg-alt: #ffffff;
+    --tremor-bg-card: #ffffff;
+    --tremor-border: #e2e5ea;
+    --tremor-text: #1a1f2e;
+    --tremor-text-muted: #6b7280;
+    --tremor-warm: #c4704b;
+    --tremor-cool: #2a7d6e;
+    --tremor-blue: #5b8a9a;
+    --tremor-gold: #d4a04a;
+  }
+
+  .dark {
+    --tremor-bg: #212738;
+    --tremor-bg-alt: #1e2435;
+    --tremor-bg-card: #1a1f2e;
+    --tremor-border: #2a3148;
+    --tremor-text: #e5e7eb;
+    --tremor-text-muted: #9ca3af;
+  }
+
+  body {
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    background-color: var(--tremor-bg);
+    color: var(--tremor-text);
+    -webkit-font-smoothing: antialiased;
+  }
+}
