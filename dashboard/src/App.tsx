@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Login } from "@/pages/Login";
 import { Onboarding } from "@/pages/Onboarding";
 import { Dashboard } from "@/pages/Dashboard";
+import { AlertDetail } from "@/pages/AlertDetail";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { useUserStore } from "@/stores/userStore";
 import { getSession, fetchUserProfile, fetchUserPreferences } from "@/lib/auth";
@@ -58,7 +59,14 @@ export function App() {
             </ProtectedRoute>
           }
         />
-        <Route path="/alert/:id" element={<ProtectedRoute><div>Alert detail (Task 9)</div></ProtectedRoute>} />
+        <Route
+          path="/alert/:id"
+          element={
+            <ProtectedRoute>
+              <AlertDetail />
+            </ProtectedRoute>
+          }
+        />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
