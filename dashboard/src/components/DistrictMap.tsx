@@ -105,7 +105,7 @@ export function DistrictMap({ alerts, selectedAlertId, onSelectAlert, boundaries
 
       {/* Severity legend */}
       <div className="leaflet-bottom leaflet-left">
-        <div className="leaflet-control bg-[var(--tremor-bg-card)]/90 border border-[var(--tremor-border)] rounded-panel p-2 m-2">
+        <div className="leaflet-control border border-[var(--tremor-border)] rounded-panel p-2 m-2" style={{ backgroundColor: "rgba(26, 31, 46, 0.9)" }}>
           <div className="space-y-1">
             {(["critical", "high", "elevated", "watch"] as const).map((s) => (
               <div key={s} className="flex items-center gap-1.5">

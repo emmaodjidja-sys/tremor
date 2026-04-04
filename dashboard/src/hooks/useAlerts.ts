@@ -5,20 +5,26 @@ import { useUserStore } from "@/stores/userStore";
 import type { Alert } from "@/lib/types";
 
 export function useAlerts() {
-  const { setAlerts, addAlert, sortedAlerts } = useAlertStore();
-  const { preferences } = useUserStore();
+  const { setAlerts, addAlert, sortedAlerts, alerts: existingAlerts } = useAlertStore();
+  const { preferences, user } = useUserStore();
 
   useEffect(() => {
-    if (!preferences?.countries.length) return;
+    // Skip fetch if demo mode (alerts already loaded in store)
+    if (user?.id === "demo-user-001" && existingAlerts.length > 0) return;
 
     const fetchAlerts = async () => {
-      const { data } = await supabase
+      let query = supabase
         .from("alerts")
         .select("*")
         .eq("status", "active")
-        .in("country", preferences.countries)
         .order("created_at", { ascending: false });
 
+      // Filter by country if preferences exist
+      if (preferences?.countries?.length) {
+        query = query.in("country", preferences.countries);
+      }
+
+      const { data } = await query;
       if (data) setAlerts(data as Alert[]);
     };
 
@@ -35,7 +41,7 @@ export function useAlerts() {
         },
         (payload) => {
           const alert = payload.new as Alert;
-          if (preferences.countries.includes(alert.country)) {
+          if (!preferences?.countries?.length || preferences.countries.includes(alert.country)) {
             addAlert(alert);
           }
         }
@@ -49,7 +55,7 @@ export function useAlerts() {
         },
         (payload) => {
           const alert = payload.new as Alert;
-          if (preferences.countries.includes(alert.country)) {
+          if (!preferences?.countries?.length || preferences.countries.includes(alert.country)) {
             addAlert(alert);
           }
         }

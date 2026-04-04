@@ -12,6 +12,13 @@ const SEVERITY_COLORS: Record<string, string> = {
   watch: "border-l-severity-watch",
 };
 
+const SEVERITY_TEXT: Record<string, string> = {
+  critical: "text-severity-critical",
+  high: "text-severity-high",
+  elevated: "text-severity-elevated",
+  watch: "text-severity-watch",
+};
+
 interface Props {
   alert: Alert;
   isSelected: boolean;
@@ -54,7 +61,7 @@ export function AlertCard({ alert, isSelected, onSelect }: Props) {
           </p>
         </div>
         <div className="flex-shrink-0 text-right">
-          <span className={`text-[10px] font-mono font-medium uppercase text-severity-${alert.severity}`}>
+          <span className={`text-[10px] font-mono font-medium uppercase ${SEVERITY_TEXT[alert.severity] || ""}`}>
             {t(`threshold.${alert.severity}`)}
           </span>
           <p className="text-[10px] text-[var(--tremor-text-muted)]">

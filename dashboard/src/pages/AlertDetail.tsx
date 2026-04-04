@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { supabase } from "@/lib/supabase";
 import { useTrafficLight } from "@/hooks/useTrafficLight";
 import { useAudit } from "@/hooks/useAudit";
+import { useAlertStore } from "@/stores/alertStore";
 import { Navbar } from "@/components/Navbar";
 import { TrafficLight } from "@/components/TrafficLight";
 import { SurpriseIndicator } from "@/components/SurpriseIndicator";
@@ -11,10 +12,18 @@ import { DecisionBrief } from "@/components/DecisionBrief";
 import type { Alert, SentinelObservation } from "@/lib/types";
 import { ArrowLeft } from "lucide-react";
 
+const SEVERITY_TEXT: Record<string, string> = {
+  critical: "text-severity-critical",
+  high: "text-severity-high",
+  elevated: "text-severity-elevated",
+  watch: "text-severity-watch",
+};
+
 export function AlertDetail() {
   const { id } = useParams<{ id: string }>();
   const { t } = useTranslation();
   const { log } = useAudit();
+  const storeAlerts = useAlertStore((s) => s.alerts);
 
   const [alert, setAlert] = useState<Alert | null>(null);
   const [sentinelObs, setSentinelObs] = useState<SentinelObservation[]>([]);
@@ -22,6 +31,14 @@ export function AlertDetail() {
 
   useEffect(() => {
     if (!id) return;
+
+    // Check store first (demo mode has alerts preloaded)
+    const fromStore = storeAlerts.find((a) => a.id === id);
+    if (fromStore) {
+      setAlert(fromStore);
+      setLoading(false);
+      return;
+    }
 
     const fetchAlert = async () => {
       const { data } = await supabase
@@ -174,7 +191,7 @@ function AlertDetailContent({
             <p className="text-xs text-[var(--tremor-text-muted)] mb-1">
               {t("dashboard.severity")}
             </p>
-            <p className={`text-sm font-mono font-medium text-severity-${alert.severity}`}>
+            <p className={`text-sm font-mono font-medium ${SEVERITY_TEXT[alert.severity] || ""}`}>
               {t(`threshold.${alert.severity}`)}
             </p>
 
