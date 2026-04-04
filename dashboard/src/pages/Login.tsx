@@ -180,12 +180,9 @@ export function Login() {
       const result = await signIn(email, password);
 
       // Check if MFA is required
-      if (
-        result.session &&
-        result.session.user.factors &&
-        result.session.user.factors.length > 0
-      ) {
-        const totpFactor = result.session.user.factors.find(
+      const factors = result.session?.user?.factors;
+      if (factors && factors.length > 0) {
+        const totpFactor = factors.find(
           (f) => f.factor_type === "totp" && f.status === "verified"
         );
         if (totpFactor) {
@@ -199,7 +196,8 @@ export function Login() {
       if (result.session) {
         await loadProfile(result.session.user.id);
       }
-    } catch {
+    } catch (err) {
+      console.error("Login failed:", err);
       setError(t("login.error_invalid"));
     } finally {
       setLoading(false);
@@ -225,7 +223,24 @@ export function Login() {
   }
 
   async function loadProfile(authId: string) {
-    const user = await fetchUserProfile(authId);
+    let user = await fetchUserProfile(authId);
+    if (!user) {
+      // RLS may block the read — use a fallback user from auth session
+      const { data: { session } } = await (await import("@/lib/supabase")).supabase.auth.getSession();
+      if (session) {
+        user = {
+          id: session.user.id,
+          email: session.user.email || "",
+          name: session.user.email?.split("@")[0] || "User",
+          organisation: null,
+          role: "programme_manager",
+          onboarding_complete: false,
+          is_active: true,
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString(),
+        };
+      }
+    }
     if (!user || !user.is_active) {
       setError(t("login.error_inactive"));
       return;

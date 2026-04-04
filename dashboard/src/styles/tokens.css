@@ -36,3 +36,23 @@
     -webkit-font-smoothing: antialiased;
   }
 }
+
+/* Leaflet dark theme overrides */
+.leaflet-container {
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+}
+
+.leaflet-tooltip.tremor-tooltip {
+  background-color: rgba(26, 31, 46, 0.95);
+  border: 1px solid #2a3148;
+  color: #e5e7eb;
+  font-size: 11px;
+  font-family: "IBM Plex Mono", monospace;
+  padding: 4px 8px;
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+.leaflet-tooltip.tremor-tooltip::before {
+  border-top-color: rgba(26, 31, 46, 0.95);
+}

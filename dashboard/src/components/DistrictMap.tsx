@@ -79,48 +79,52 @@ export function DistrictMap({ alerts, selectedAlertId, onSelectAlert, boundaries
   }
 
   return (
-    <MapContainer
-      center={DEFAULT_CENTER}
-      zoom={DEFAULT_ZOOM}
-      className="w-full h-full"
-      style={{ background: "#1a1f2e" }}
-      zoomControl={false}
-      attributionControl={false}
-    >
-      <TileLayer
-        url="https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png"
-        maxZoom={18}
-      />
-
-      {boundaries && (
-        <GeoJSON
-          ref={(ref) => { geoJsonRef.current = ref; }}
-          data={boundaries}
-          style={styleFeature}
-          onEachFeature={onEachFeature}
+    <div className="relative w-full h-full">
+      <MapContainer
+        center={DEFAULT_CENTER}
+        zoom={DEFAULT_ZOOM}
+        className="w-full h-full"
+        style={{ background: "#1a1f2e" }}
+        zoomControl={false}
+        attributionControl={false}
+      >
+        <TileLayer
+          url="https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png"
+          maxZoom={18}
         />
-      )}
+        <TileLayer
+          url="https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png"
+          maxZoom={18}
+        />
 
-      <MapEvents alerts={alerts} selectedAlertId={selectedAlertId} />
+        {boundaries && (
+          <GeoJSON
+            ref={(ref) => { geoJsonRef.current = ref; }}
+            data={boundaries}
+            style={styleFeature}
+            onEachFeature={onEachFeature}
+          />
+        )}
 
-      {/* Severity legend */}
-      <div className="leaflet-bottom leaflet-left">
-        <div className="leaflet-control border border-[var(--tremor-border)] rounded-panel p-2 m-2" style={{ backgroundColor: "rgba(26, 31, 46, 0.9)" }}>
-          <div className="space-y-1">
-            {(["critical", "high", "elevated", "watch"] as const).map((s) => (
-              <div key={s} className="flex items-center gap-1.5">
-                <span
-                  className="w-3 h-2 rounded-panel"
-                  style={{ backgroundColor: SEVERITY_FILL[s] }}
-                />
-                <span className="text-[10px] text-[var(--tremor-text-muted)] capitalize">
-                  {s}
-                </span>
-              </div>
-            ))}
-          </div>
+        <MapEvents alerts={alerts} selectedAlertId={selectedAlertId} />
+      </MapContainer>
+
+      {/* Severity legend - positioned over the map */}
+      <div className="absolute bottom-3 left-3 z-[1000] rounded-panel p-2.5 border border-[var(--tremor-border)]" style={{ backgroundColor: "rgba(26, 31, 46, 0.9)" }}>
+        <div className="space-y-1.5">
+          {(["critical", "high", "elevated", "watch"] as const).map((s) => (
+            <div key={s} className="flex items-center gap-2">
+              <span
+                className="w-3 h-2 rounded-panel"
+                style={{ backgroundColor: SEVERITY_FILL[s] }}
+              />
+              <span className="text-[10px] text-[var(--tremor-text-muted)] capitalize">
+                {s}
+              </span>
+            </div>
+          ))}
         </div>
       </div>
-    </MapContainer>
+    </div>
   );
 }
