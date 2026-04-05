@@ -83,7 +83,7 @@ export function AlertCard({ alert, isSelected, onSelect }: Props) {
         {/* Metrics strip */}
         <div className="mt-2.5 flex items-center gap-2 pl-4">
           <span className="text-[10px] text-[var(--tremor-text-muted)] font-mono">
-            {alert.composite_types} types
+            {t("alert_card.types_count", { count: alert.composite_types })}
           </span>
           {alert.surprise_score !== null && (
             <>
@@ -95,7 +95,7 @@ export function AlertCard({ alert, isSelected, onSelect }: Props) {
             <>
               <span className="text-[var(--tremor-border)]">·</span>
               <span className="text-[10px] text-tremor-gold font-mono">
-                +{alert.spillover_districts.length} spillover
+                {t("alert_card.spillover_count", { count: alert.spillover_districts.length })}
               </span>
             </>
           )}

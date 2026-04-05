@@ -23,7 +23,9 @@
     "mfa_submit": "Vérifier",
     "error_invalid": "E-mail ou mot de passe invalide",
     "error_mfa": "Code de vérification invalide",
-    "error_inactive": "[FR] Account is inactive. Contact your administrator."
+    "error_inactive": "[FR] Account is inactive. Contact your administrator.",
+    "demo_mode": "[FR] Enter demo mode",
+    "auth_notice": "[FR] Authorized personnel only. All sessions are logged."
   },
   "onboarding": {
     "skip": "Passer",
@@ -40,8 +42,14 @@
     "step4_title": "Premier aperçu",
     "step4_body": "[FR] Alerts are tagged by response function:",
     "step4_strategic": "STRATÉGIQUE",
+    "step4_strategic_desc": "[FR] Requires policy-level decision. Engage leadership.",
+    "step4_strategic_detail": "[FR] Example: A new armed group establishes presence across three districts simultaneously. Leadership must decide whether to relocate programme staff.",
     "step4_concurrent": "CONCURRENT",
-    "step4_prospective": "PROSPECTIF"
+    "step4_concurrent_desc": "[FR] Violence already ongoing. Adapt operations now.",
+    "step4_concurrent_detail": "[FR] Example: Active clashes and IED incidents in your programme district. Immediate decision needed on whether to pause field activities.",
+    "step4_prospective": "PROSPECTIF",
+    "step4_prospective_desc": "[FR] Early signal detected. Prepare contingency plans.",
+    "step4_prospective_detail": "[FR] Example: Unusual recruitment activity and market closures detected — historically, this pattern precedes escalation within 4-6 weeks."
   },
   "dashboard": {
     "title": "Alertes actives",
@@ -67,7 +75,14 @@
     "strategic_desc": "[FR] Requires policy-level decision.",
     "concurrent_desc": "[FR] Violence ongoing. Adapt operations immediately.",
     "prospective_desc": "[FR] Early signal detected. Prepare contingency plans.",
+    "strategic_actions": "[FR] Convene leadership review|[FR] Assess programme exposure in affected districts|[FR] Prepare stakeholder communication",
+    "concurrent_actions": "[FR] Review field staff locations immediately|[FR] Activate communication tree|[FR] Consider temporary programme modifications",
+    "prospective_actions": "[FR] Update contingency plans for affected area|[FR] Increase monitoring frequency|[FR] Pre-position response resources",
+    "recommended_actions": "[FR] Recommended immediate actions",
+    "operational_meaning": "[FR] Operational meaning",
     "event_types": "Types d'événements convergents",
+    "situation_data": "[FR] Situation data",
+    "co_occurring_types": "[FR] Co-occurring types",
     "baseline": "Multiplicateur de référence",
     "calibration": "Probabilité empirique",
     "calibration_missing": "[FR] Calibration data not yet available",
@@ -79,6 +94,10 @@
     "red_note": "[FR] Risk substantially exceeds your threshold",
     "expires": "[FR] Alert expires {{date}}"
   },
+  "alert_card": {
+    "types_count": "[FR] {{count}} types",
+    "spillover_count": "[FR] +{{count}} spillover"
+  },
   "threshold": {
     "watch": "Surveillance",
     "elevated": "Élevé",
@@ -87,7 +106,11 @@
     "watch_desc": "[FR] 2+ event types co-occur",
     "elevated_desc": "[FR] 3+ types with above-baseline frequency",
     "high_desc": "[FR] 4+ types or 3+ with significant escalation signal",
-    "critical_desc": "[FR] 5+ types or novel combination"
+    "critical_desc": "[FR] 5+ types or novel combination",
+    "watch_scenario": "[FR] At this level, you would have received ~40 alerts in the last quarter across your monitored countries.",
+    "elevated_scenario": "[FR] At this level, you would have received ~15 alerts — focused on districts with sustained escalation patterns.",
+    "high_scenario": "[FR] At this level, you would have received ~6 alerts — only when multiple strong signals converge.",
+    "critical_scenario": "[FR] At this level, you would have received ~2 alerts — only the most severe compound threats."
   },
   "common": {
     "loading": "Chargement...",

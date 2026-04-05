@@ -12,11 +12,11 @@ const COUNTRIES = [
   "Mauritania", "Senegal", "Guinea",
 ];
 
-const THRESHOLDS: { value: Severity; labelKey: string; descKey: string }[] = [
-  { value: "watch", labelKey: "threshold.watch", descKey: "threshold.watch_desc" },
-  { value: "elevated", labelKey: "threshold.elevated", descKey: "threshold.elevated_desc" },
-  { value: "high", labelKey: "threshold.high", descKey: "threshold.high_desc" },
-  { value: "critical", labelKey: "threshold.critical", descKey: "threshold.critical_desc" },
+const THRESHOLDS: { value: Severity; labelKey: string; descKey: string; scenarioKey: string }[] = [
+  { value: "watch", labelKey: "threshold.watch", descKey: "threshold.watch_desc", scenarioKey: "threshold.watch_scenario" },
+  { value: "elevated", labelKey: "threshold.elevated", descKey: "threshold.elevated_desc", scenarioKey: "threshold.elevated_scenario" },
+  { value: "high", labelKey: "threshold.high", descKey: "threshold.high_desc", scenarioKey: "threshold.high_scenario" },
+  { value: "critical", labelKey: "threshold.critical", descKey: "threshold.critical_desc", scenarioKey: "threshold.critical_scenario" },
 ];
 
 export function Onboarding() {
@@ -119,7 +119,7 @@ export function Onboarding() {
         {t("onboarding.step3_body")}
       </p>
       <div className="space-y-2">
-        {THRESHOLDS.map(({ value, labelKey, descKey }) => (
+        {THRESHOLDS.map(({ value, labelKey, descKey, scenarioKey }) => (
           <button
             key={value}
             type="button"
@@ -136,12 +136,15 @@ export function Onboarding() {
             <p className="mt-1 text-xs text-[var(--tremor-text-muted)]">
               {t(descKey)}
             </p>
+            <p className="mt-1 text-xs italic text-[var(--tremor-text-muted)] opacity-75">
+              {t(scenarioKey)}
+            </p>
           </button>
         ))}
       </div>
     </div>,
 
-    // Step 4: First look
+    // Step 4: First look — guided tour
     <div key="step4" className="space-y-4">
       <h2 className="font-serif text-lg text-[var(--tremor-text)]">
         {t("onboarding.step4_title")}
@@ -156,6 +159,11 @@ export function Onboarding() {
             concurrent: "bg-tremor-gold/10 border-tremor-gold text-tremor-gold",
             prospective: "bg-tremor-cool/10 border-tremor-cool text-tremor-cool",
           };
+          const mutedColors = {
+            strategic: "text-severity-critical/70",
+            concurrent: "text-tremor-gold/70",
+            prospective: "text-tremor-cool/70",
+          };
           return (
             <div
               key={tag}
@@ -164,6 +172,12 @@ export function Onboarding() {
               <span className="text-xs font-mono font-medium uppercase">
                 {t(`onboarding.step4_${tag}`)}
               </span>
+              <p className={`mt-1 text-xs ${mutedColors[tag]}`}>
+                {t(`onboarding.step4_${tag}_desc`)}
+              </p>
+              <p className="mt-1.5 text-[11px] italic text-[var(--tremor-text-muted)]">
+                {t(`onboarding.step4_${tag}_detail`)}
+              </p>
             </div>
           );
         })}

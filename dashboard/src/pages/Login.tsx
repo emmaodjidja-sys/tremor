@@ -86,9 +86,9 @@ const DEMO_ALERTS: Alert[] = [
   },
   {
     id: "alert-003",
-    geo_key: "NE-Tillaberi-Tera",
-    admin2: "Tera",
-    admin1: "Tillaberi",
+    geo_key: "NE-Tillabéry-Téra",
+    admin2: "Téra",
+    admin1: "Tillabéry",
     country: "Niger",
     region: "Central Sahel",
     composite_types: 3,
@@ -135,9 +135,9 @@ const DEMO_ALERTS: Alert[] = [
   },
   {
     id: "alert-005",
-    geo_key: "CM-Far North-Logone",
-    admin2: "Logone-et-Chari",
-    admin1: "Far North",
+    geo_key: "CM-Extrême-Nord-Logone et Chari",
+    admin2: "Logone et Chari",
+    admin1: "Extrême-Nord",
     country: "Cameroon",
     region: "Lake Chad Basin",
     composite_types: 2,
@@ -372,13 +372,13 @@ export function Login() {
               }}
               className="w-full py-2 text-[10px] font-mono tracking-wider uppercase text-[var(--tremor-text-muted)] hover:text-[var(--tremor-text)] transition-colors duration-150"
             >
-              Enter demo mode
+              {t("login.demo_mode")}
             </button>
           </div>
         </form>
 
         <p className="mt-10 text-center text-[9px] text-[var(--tremor-text-muted)]">
-          Authorized personnel only. All sessions are logged.
+          {t("login.auth_notice")}
         </p>
       </div>
     </div>

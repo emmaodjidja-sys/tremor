@@ -1,10 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useAlerts } from "@/hooks/useAlerts";
 import { useAlertStore } from "@/stores/alertStore";
 import { Navbar } from "@/components/Navbar";
 import { DataStaleBanner } from "@/components/DataStaleBanner";
-import { OfflineBanner } from "@/components/OfflineBanner";
 import { AlertCard } from "@/components/AlertCard";
 import { DistrictMap } from "@/components/DistrictMap";
 import { SentinelFeed } from "@/components/SentinelFeed";
@@ -18,6 +17,7 @@ export function Dashboard() {
   const { alerts } = useAlerts();
   const { selectedAlertId, selectAlert } = useAlertStore();
   const [boundaries, setBoundaries] = useState<FeatureCollection | null>(null);
+  const cardRefs = useRef<Map<string, HTMLDivElement>>(new Map());
 
   useEffect(() => {
     fetch("/boundaries.json")
@@ -26,7 +26,24 @@ export function Dashboard() {
       .catch(() => {});
   }, []);
 
-  // Count alerts by severity
+  // Scroll to selected card when map polygon is clicked
+  useEffect(() => {
+    if (selectedAlertId) {
+      const el = cardRefs.current.get(selectedAlertId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+  }, [selectedAlertId]);
+
+  const setCardRef = useCallback((id: string, el: HTMLDivElement | null) => {
+    if (el) {
+      cardRefs.current.set(id, el);
+    } else {
+      cardRefs.current.delete(id);
+    }
+  }, []);
+
   const severityCounts = SEVERITY_ORDER.map((s) => ({
     severity: s,
     count: alerts.filter((a) => a.severity === s).length,
@@ -36,7 +53,6 @@ export function Dashboard() {
     <div className="h-screen flex flex-col bg-[var(--tremor-bg)] overflow-hidden">
       <Navbar />
       <DataStaleBanner />
-      <OfflineBanner />
 
       {/* Main content */}
       <div className="flex-1 flex flex-col md:flex-row min-h-0">
@@ -52,13 +68,13 @@ export function Dashboard() {
 
         {/* Alert panel */}
         <div className="flex-1 md:flex-[35] flex flex-col min-h-0 border-l border-[var(--tremor-border)] bg-[var(--tremor-bg)]">
-          {/* Panel header with severity counts */}
+          {/* Panel header */}
           <div className="px-4 py-3 border-b border-[var(--tremor-border)] bg-[var(--tremor-bg-alt)]">
             <div className="flex items-center justify-between">
-              <h1 className="text-[11px] font-mono font-medium tracking-wider text-[var(--tremor-text-muted)] uppercase">
+              <h1 className="text-[10px] font-mono font-medium tracking-wider text-[var(--tremor-text-muted)] uppercase">
                 {t("dashboard.title")}
               </h1>
-              <span className="text-[11px] font-mono text-[var(--tremor-text-muted)]">
+              <span className="text-[10px] font-mono text-[var(--tremor-text-muted)]">
                 {alerts.length}
               </span>
             </div>
@@ -66,8 +82,16 @@ export function Dashboard() {
               <div className="flex items-center gap-3 mt-2">
                 {severityCounts.filter((s) => s.count > 0).map(({ severity, count }) => (
                   <div key={severity} className="flex items-center gap-1">
-                    <span className={`w-1.5 h-1.5 rounded-full bg-severity-${severity}`}
-                      style={{ backgroundColor: { critical: "#dc2626", high: "#c4704b", elevated: "#d4a04a", watch: "#6b7280" }[severity] }}
+                    <span
+                      className="w-1.5 h-1.5 rounded-full"
+                      style={{
+                        backgroundColor: {
+                          critical: "#dc2626",
+                          high: "#c4704b",
+                          elevated: "#d4a04a",
+                          watch: "#6b7280",
+                        }[severity],
+                      }}
                     />
                     <span className="text-[10px] font-mono text-[var(--tremor-text-muted)]">
                       {count}
@@ -89,12 +113,16 @@ export function Dashboard() {
             ) : (
               <div className="divide-y divide-[var(--tremor-border)]">
                 {alerts.map((alert) => (
-                  <AlertCard
+                  <div
                     key={alert.id}
-                    alert={alert}
-                    isSelected={alert.id === selectedAlertId}
-                    onSelect={selectAlert}
-                  />
+                    ref={(el) => setCardRef(alert.id, el)}
+                  >
+                    <AlertCard
+                      alert={alert}
+                      isSelected={alert.id === selectedAlertId}
+                      onSelect={selectAlert}
+                    />
+                  </div>
                 ))}
               </div>
             )}

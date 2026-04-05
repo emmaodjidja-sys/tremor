@@ -218,14 +218,14 @@ function AlertDetailContent({
           <div className="flex items-center gap-2 mb-4">
             <BarChart3 size={12} className="text-[var(--tremor-text-muted)]" />
             <span className="text-[10px] font-mono tracking-wider text-[var(--tremor-text-muted)] uppercase">
-              Situation data
+              {t("alert_detail.situation_data")}
             </span>
           </div>
 
           <div className="grid grid-cols-3 gap-px bg-[var(--tremor-border)]">
             {/* Composite types */}
             <div className="p-4 bg-[var(--tremor-bg)]">
-              <p className="text-[10px] text-[var(--tremor-text-muted)] mb-2">Co-occurring types</p>
+              <p className="text-[10px] text-[var(--tremor-text-muted)] mb-2">{t("alert_detail.co_occurring_types")}</p>
               <p className="text-xl font-mono font-medium text-[var(--tremor-text)]">
                 {alert.composite_types}
               </p>

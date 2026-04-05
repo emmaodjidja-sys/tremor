@@ -23,7 +23,9 @@
     "mfa_submit": "Verify",
     "error_invalid": "Invalid email or password",
     "error_mfa": "Invalid verification code",
-    "error_inactive": "Account is inactive. Contact your administrator."
+    "error_inactive": "Account is inactive. Contact your administrator.",
+    "demo_mode": "Enter demo mode",
+    "auth_notice": "Authorized personnel only. All sessions are logged."
   },
   "onboarding": {
     "skip": "Skip for now",
@@ -39,9 +41,15 @@
     "step3_scenario": "At '{{threshold}}' level: you would receive alerts when {{description}}",
     "step4_title": "Your first look",
     "step4_body": "Alerts are tagged by response function:",
-    "step4_strategic": "STRATEGIC — requires policy-level decision",
-    "step4_concurrent": "CONCURRENT — violence already ongoing, adapt operations now",
-    "step4_prospective": "PROSPECTIVE — early signal, prepare contingency"
+    "step4_strategic": "STRATEGIC",
+    "step4_strategic_desc": "Requires policy-level decision. Engage leadership.",
+    "step4_strategic_detail": "Example: A new armed group establishes presence across three districts simultaneously. Leadership must decide whether to relocate programme staff.",
+    "step4_concurrent": "CONCURRENT",
+    "step4_concurrent_desc": "Violence already ongoing. Adapt operations now.",
+    "step4_concurrent_detail": "Example: Active clashes and IED incidents in your programme district. Immediate decision needed on whether to pause field activities.",
+    "step4_prospective": "PROSPECTIVE",
+    "step4_prospective_desc": "Early signal detected. Prepare contingency plans.",
+    "step4_prospective_detail": "Example: Unusual recruitment activity and market closures detected — historically, this pattern precedes escalation within 4-6 weeks."
   },
   "dashboard": {
     "title": "Active Alerts",
@@ -67,7 +75,14 @@
     "strategic_desc": "Requires policy-level decision. Engage leadership.",
     "concurrent_desc": "Violence ongoing. Adapt operations immediately.",
     "prospective_desc": "Early signal detected. Prepare contingency plans.",
+    "strategic_actions": "Convene leadership review|Assess programme exposure in affected districts|Prepare stakeholder communication",
+    "concurrent_actions": "Review field staff locations immediately|Activate communication tree|Consider temporary programme modifications",
+    "prospective_actions": "Update contingency plans for affected area|Increase monitoring frequency|Pre-position response resources",
+    "recommended_actions": "Recommended immediate actions",
+    "operational_meaning": "Operational meaning",
     "event_types": "Converging event types",
+    "situation_data": "Situation data",
+    "co_occurring_types": "Co-occurring types",
     "baseline": "Baseline multiplier",
     "calibration": "Empirical probability",
     "calibration_missing": "Calibration data not yet available",
@@ -79,6 +94,10 @@
     "red_note": "Risk substantially exceeds your threshold — consider pausing operations",
     "expires": "Alert expires {{date}}"
   },
+  "alert_card": {
+    "types_count": "{{count}} types",
+    "spillover_count": "+{{count}} spillover"
+  },
   "threshold": {
     "watch": "Watch",
     "elevated": "Elevated",
@@ -87,7 +106,11 @@
     "watch_desc": "2+ event types co-occur (broad monitoring)",
     "elevated_desc": "3+ types with above-baseline frequency",
     "high_desc": "4+ types or 3+ with significant escalation signal",
-    "critical_desc": "5+ types or novel combination with extreme baseline shift"
+    "critical_desc": "5+ types or novel combination with extreme baseline shift",
+    "watch_scenario": "At this level, you would have received ~40 alerts in the last quarter across your monitored countries.",
+    "elevated_scenario": "At this level, you would have received ~15 alerts — focused on districts with sustained escalation patterns.",
+    "high_scenario": "At this level, you would have received ~6 alerts — only when multiple strong signals converge.",
+    "critical_scenario": "At this level, you would have received ~2 alerts — only the most severe compound threats."
   },
   "common": {
     "loading": "Loading...",
