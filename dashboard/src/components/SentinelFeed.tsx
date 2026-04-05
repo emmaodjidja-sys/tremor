@@ -35,7 +35,7 @@ export function SentinelFeed() {
     <footer className="hud-panel border-t border-white/10 h-8 flex items-center px-4 z-50 text-[10px] font-mono uppercase tracking-widest text-white/60">
       <div className="flex items-center space-x-2 mr-6 text-white flex-shrink-0">
         <i className="fas fa-eye text-alert-safe" />
-        <span className="font-bold">Community OBS: {total}</span>
+        <span className="font-bold">Community OBS (7D): {total}</span>
       </div>
       <div className="flex-1 overflow-hidden relative">
         <div className="flex space-x-8 whitespace-nowrap" style={{ animation: "marquee 20s linear infinite" }}>

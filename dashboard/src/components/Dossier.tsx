@@ -80,6 +80,18 @@ export function Dossier({ alert }: Props) {
             )}
           </div>
         </div>
+        {/* Data freshness + geo coordinates */}
+        <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/5">
+          <div className="flex items-center space-x-3 text-[9px] font-mono text-white/30">
+            <span>GEO // {alert.geo_key}</span>
+          </div>
+          <div className="flex items-center space-x-2 text-[9px] font-mono">
+            <span className="text-alert-safe">
+              <i className="fas fa-database mr-1" />
+              INTEL FRESH: {Math.max(0, Math.floor((Date.now() - new Date(alert.detected_at).getTime()) / (1000 * 60 * 60)))}h
+            </span>
+          </div>
+        </div>
       </div>
 
       {/* Scrollable content */}
@@ -165,6 +177,18 @@ export function Dossier({ alert }: Props) {
                   {alert.baseline_multiplier !== null ? alert.baseline_multiplier.toFixed(1) : "--"}
                   <span className={`text-lg ${isCritical ? "text-alert-critical/50" : "text-white/30"}`}>x</span>
                 </div>
+                {/* Visual bar: normal range vs current */}
+                {alert.baseline_multiplier !== null && (
+                  <div className="mt-2 relative h-2 bg-white/5 rounded-sm overflow-hidden">
+                    <div className="absolute left-0 top-0 h-full bg-white/10" style={{ width: `${Math.min(100 / alert.baseline_multiplier * 100, 100)}%` }} />
+                    <div className="absolute left-0 top-0 h-full rounded-sm" style={{
+                      width: `${Math.min(alert.baseline_multiplier / 6 * 100, 100)}%`,
+                      backgroundColor: isCritical ? "#ff2a2a" : alert.baseline_multiplier > 3 ? "#f59e0b" : "#10b981",
+                      opacity: 0.8,
+                    }} />
+                    <div className="absolute top-0 h-full w-px bg-white/40" style={{ left: `${100 / 6 * 100}%` }} title="1x baseline" />
+                  </div>
+                )}
               </div>
               <div className="bg-tactical-800 border border-white/5 rounded p-3 flex justify-between items-center">
                 <div>
@@ -183,6 +207,15 @@ export function Dossier({ alert }: Props) {
                     }`}>
                       {alert.surprise_score.toFixed(2)}{alert.is_novel ? " NOVEL" : ""}
                     </div>
+                    {alert.surprise_score !== null && (
+                      <div className="text-[9px] font-mono text-white/40 mt-1">
+                        {alert.surprise_score >= 0.8
+                          ? "Highly anomalous — rarely observed combination"
+                          : alert.surprise_score >= 0.6
+                          ? "Unusual pattern — elevated monitoring recommended"
+                          : "Within historical norms"}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>

@@ -8,11 +8,19 @@ export function Navbar() {
   const navigate = useNavigate();
   const { user, clear } = useUserStore();
   const [time, setTime] = useState(getZuluTime());
+  const [sessionStart] = useState(Date.now());
+  const [uptime, setUptime] = useState("0:00");
 
   useEffect(() => {
-    const interval = setInterval(() => setTime(getZuluTime()), 1000);
+    const interval = setInterval(() => {
+      setTime(getZuluTime());
+      const elapsed = Math.floor((Date.now() - sessionStart) / 1000);
+      const mins = Math.floor(elapsed / 60);
+      const secs = elapsed % 60;
+      setUptime(`${mins}:${secs.toString().padStart(2, "0")}`);
+    }, 1000);
     return () => clearInterval(interval);
-  }, []);
+  }, [sessionStart]);
 
   async function handleLogout() {
     await signOut();
@@ -33,8 +41,8 @@ export function Navbar() {
 
       <div className="flex items-center space-x-6 text-[10px] font-mono text-white/50">
         <div className="flex space-x-4">
-          <span>SYS.UPTIME: 99.9%</span>
-          <span>LATENCY: 12ms</span>
+          <span>SESSION: {uptime}</span>
+          <span>STATUS: {navigator.onLine ? "CONNECTED" : "OFFLINE"}</span>
           <span className="text-white font-bold">{time} ZULU</span>
         </div>
         <div className="h-4 w-px bg-white/20" />

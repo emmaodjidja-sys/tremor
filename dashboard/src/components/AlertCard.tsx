@@ -45,13 +45,13 @@ export function AlertCard({ alert, isSelected, onSelect }: Props) {
     <button
       type="button"
       onClick={() => onSelect(alert.id)}
-      className={`w-full text-left ${bgClass} border ${borderColor} rounded p-3 cursor-pointer hover:bg-white/5 transition relative overflow-hidden`}
+      className={`w-full text-left ${bgClass} border ${borderColor} rounded ${isCritical ? "p-4" : "p-3"} cursor-pointer hover:bg-white/5 transition relative overflow-hidden`}
     >
       <div className={`absolute left-0 top-0 bottom-0 w-1 ${leftBorder}`} />
 
       <div className="flex justify-between items-start mb-2 pl-2">
         <div>
-          <h3 className="font-bold text-white text-base">{alert.admin2}</h3>
+          <h3 className={`font-bold text-white ${isCritical ? "text-lg" : "text-base"}`}>{alert.admin2}</h3>
           <p className="text-[10px] text-white/60 font-mono uppercase">
             {alert.admin1 ? `${alert.admin1}, ` : ""}{alert.country}
           </p>

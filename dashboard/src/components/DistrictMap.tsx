@@ -1,5 +1,5 @@
-import { useEffect, useRef, useCallback } from "react";
-import { MapContainer, TileLayer, GeoJSON, useMap } from "react-leaflet";
+import { useEffect, useRef, useCallback, useState } from "react";
+import { MapContainer, TileLayer, GeoJSON, useMap, CircleMarker, Polyline } from "react-leaflet";
 import type { FeatureCollection, Feature } from "geojson";
 import L from "leaflet";
 import type { Alert } from "@/lib/types";
@@ -22,10 +22,26 @@ interface Props {
   boundaries?: FeatureCollection | null;
 }
 
+// Compute centroid of a polygon feature
+function featureCentroid(feature: Feature): [number, number] | null {
+  const geom = feature.geometry;
+  if (geom.type === "Polygon") {
+    const ring = geom.coordinates[0];
+    let lat = 0, lng = 0;
+    for (const [x, y] of ring) { lng += x; lat += y; }
+    return [lat / ring.length, lng / ring.length];
+  }
+  if (geom.type === "MultiPolygon") {
+    const ring = geom.coordinates[0][0];
+    let lat = 0, lng = 0;
+    for (const [x, y] of ring) { lng += x; lat += y; }
+    return [lat / ring.length, lng / ring.length];
+  }
+  return null;
+}
+
 function FlyToSelected({
-  alerts,
-  selectedAlertId,
-  geoJsonRef,
+  alerts, selectedAlertId, geoJsonRef,
 }: {
   alerts: Alert[];
   selectedAlertId: string | null;
@@ -44,15 +60,19 @@ function FlyToSelected({
       const feature = (layer as L.GeoJSON & { feature: Feature }).feature;
       if (feature?.properties?.geo_key === selectedAlert.geo_key) {
         const bounds = (layer as L.Polygon).getBounds();
-        map.flyToBounds(bounds, { padding: [60, 60], duration: 0.4, maxZoom: 8 });
-        (layer as L.Path).setStyle({ weight: 2, color: "#ff2a2a", fillOpacity: 0.6 });
+        map.flyToBounds(bounds, { padding: [80, 80], duration: 0.4, maxZoom: 8 });
+        (layer as L.Path).setStyle({
+          weight: 2,
+          color: SEVERITY_FILL[selectedAlert.severity],
+          fillOpacity: 0.6,
+        });
       } else {
         const key = feature?.properties?.geo_key as string | undefined;
         const alert = key ? alerts.find((a) => a.geo_key === key) : undefined;
         if (alert) {
           (layer as L.Path).setStyle({
             fillColor: SEVERITY_FILL[alert.severity],
-            fillOpacity: 0.35,
+            fillOpacity: alert.severity === "critical" ? 0.5 : 0.3,
             color: "rgba(255,255,255,0.1)",
             weight: 0.5,
           });
@@ -71,6 +91,7 @@ function severityRank(s: string): number {
 
 export function DistrictMap({ alerts, selectedAlertId, onSelectAlert, boundaries }: Props) {
   const geoJsonRef = useRef<L.GeoJSON | null>(null);
+  const [alertCentroids, setAlertCentroids] = useState<Map<string, [number, number]>>(new Map());
 
   const alertLookup = new Map<string, Alert>();
   for (const a of alerts) {
@@ -80,14 +101,29 @@ export function DistrictMap({ alerts, selectedAlertId, onSelectAlert, boundaries
     }
   }
 
+  // Compute centroids when boundaries load
+  useEffect(() => {
+    if (!boundaries) return;
+    const centroids = new Map<string, [number, number]>();
+    for (const feature of boundaries.features) {
+      const key = feature.properties?.geo_key as string;
+      if (key && alertLookup.has(key)) {
+        const c = featureCentroid(feature);
+        if (c) centroids.set(key, c);
+      }
+    }
+    setAlertCentroids(centroids);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [boundaries, alerts]);
+
   const styleFeature = useCallback((feature: Feature | undefined) => {
     const key = feature?.properties?.geo_key as string | undefined;
     const alert = key ? alertLookup.get(key) : undefined;
     return {
       fillColor: alert ? SEVERITY_FILL[alert.severity] : "transparent",
-      fillOpacity: alert ? 0.35 : 0,
+      fillOpacity: alert ? (alert.severity === "critical" ? 0.5 : 0.3) : 0,
       color: alert ? "rgba(255,255,255,0.15)" : "rgba(255,255,255,0.03)",
-      weight: alert ? 1 : 0.3,
+      weight: alert ? (alert.severity === "critical" ? 1.5 : 1) : 0.3,
       opacity: 1,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -99,10 +135,10 @@ export function DistrictMap({ alerts, selectedAlertId, onSelectAlert, boundaries
 
     if (alert) {
       layer.on("click", () => onSelectAlert(alert.id));
-      layer.on("mouseover", () => { (layer as L.Path).setStyle({ fillOpacity: 0.6, weight: 2 }); });
+      layer.on("mouseover", () => { (layer as L.Path).setStyle({ fillOpacity: 0.7, weight: 2 }); });
       layer.on("mouseout", () => {
         if (alert.id !== selectedAlertId) {
-          (layer as L.Path).setStyle({ fillOpacity: 0.35, weight: 1 });
+          (layer as L.Path).setStyle({ fillOpacity: alert.severity === "critical" ? 0.5 : 0.3, weight: alert.severity === "critical" ? 1.5 : 1 });
         }
       });
 
@@ -120,6 +156,29 @@ export function DistrictMap({ alerts, selectedAlertId, onSelectAlert, boundaries
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [alerts, selectedAlertId, onSelectAlert]);
+
+  // Find selected alert centroid for reticle
+  const selectedAlert = alerts.find((a) => a.id === selectedAlertId);
+  const reticleCenter = selectedAlert ? alertCentroids.get(selectedAlert.geo_key) : undefined;
+
+  // Compute spillover lines for selected alert
+  const spilloverLines: Array<{ from: [number, number]; to: [number, number]; label: string }> = [];
+  if (selectedAlert && reticleCenter) {
+    for (const sp of selectedAlert.spillover_districts) {
+      // Search boundaries for spillover district
+      if (boundaries) {
+        for (const f of boundaries.features) {
+          if (f.properties?.NAME_2 === sp.admin2 && f.properties?.country === sp.country) {
+            const c = featureCentroid(f);
+            if (c) {
+              spilloverLines.push({ from: reticleCenter, to: c, label: sp.admin2 });
+            }
+            break;
+          }
+        }
+      }
+    }
+  }
 
   return (
     <div className="relative w-full h-full">
@@ -143,8 +202,62 @@ export function DistrictMap({ alerts, selectedAlertId, onSelectAlert, boundaries
           />
         )}
 
+        {/* Pulsing glow markers on critical alerts */}
+        {alerts.filter((a) => a.severity === "critical").map((a) => {
+          const center = alertCentroids.get(a.geo_key);
+          if (!center) return null;
+          return (
+            <CircleMarker
+              key={`glow-${a.id}`}
+              center={center}
+              radius={18}
+              pathOptions={{
+                color: "#ff2a2a",
+                fillColor: "#ff2a2a",
+                fillOpacity: 0.15,
+                weight: 1,
+                opacity: 0.6,
+              }}
+              interactive={false}
+            />
+          );
+        })}
+
+        {/* Spillover arcs for selected alert */}
+        {spilloverLines.map((line, i) => (
+          <Polyline
+            key={`spill-${i}`}
+            positions={[line.from, line.to]}
+            pathOptions={{
+              color: "#f59e0b",
+              weight: 1,
+              opacity: 0.5,
+              dashArray: "6 4",
+            }}
+          />
+        ))}
+
         <FlyToSelected alerts={alerts} selectedAlertId={selectedAlertId} geoJsonRef={geoJsonRef} />
       </MapContainer>
+
+      {/* Targeting reticle on selected alert */}
+      {reticleCenter && selectedAlert && (
+        <div
+          className="target-reticle"
+          style={{
+            position: "absolute",
+            top: "40%",
+            left: "45%",
+            zIndex: 500,
+          }}
+        >
+          <div className="absolute -right-36 top-0 text-alert-critical font-mono text-[10px] bg-tactical-900 px-2 py-1 border border-alert-critical/30 whitespace-nowrap">
+            LOC // {selectedAlert.admin2.toUpperCase()}, {selectedAlert.country.substring(0, 2).toUpperCase()}<br />
+            GEO // {selectedAlert.geo_key}<br />
+            SEV // {selectedAlert.severity.toUpperCase()}
+          </div>
+        </div>
+      )}
 
       {/* Alert count overlay */}
       <div className="absolute top-3 left-3 z-[1000] hud-panel px-3 py-1.5 rounded">
