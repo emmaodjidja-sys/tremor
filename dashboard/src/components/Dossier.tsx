@@ -1,0 +1,216 @@
+import { useTranslation } from "react-i18next";
+import type { Alert } from "@/lib/types";
+import { useTrafficLight } from "@/hooks/useTrafficLight";
+
+interface Props {
+  alert: Alert;
+}
+
+export function Dossier({ alert }: Props) {
+  const { t } = useTranslation();
+  const trafficLight = useTrafficLight(alert);
+
+  const isCritical = alert.severity === "critical";
+  const isHigh = alert.severity === "high";
+  const severityColor = isCritical ? "alert-critical" : isHigh ? "alert-elevated" : "alert-elevated";
+
+  const conditionLabel = trafficLight.color === "RED"
+    ? "CONDITION RED"
+    : trafficLight.color === "AMBER"
+    ? "CONDITION AMBER"
+    : "CONDITION GREEN";
+
+  const conditionColor = trafficLight.color === "RED"
+    ? "text-alert-critical"
+    : trafficLight.color === "AMBER"
+    ? "text-alert-elevated"
+    : "text-alert-safe";
+
+  const dotGlow = trafficLight.color === "RED"
+    ? "bg-alert-critical animate-pulse shadow-[0_0_10px_red]"
+    : trafficLight.color === "AMBER"
+    ? "bg-alert-elevated"
+    : "bg-alert-safe";
+
+  const expiresDate = alert.expires_at
+    ? new Date(alert.expires_at).toLocaleDateString("en-US", { day: "numeric", month: "short" }).toUpperCase()
+    : null;
+
+  const detectedDate = new Date(alert.detected_at).toLocaleDateString("en-US", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).toUpperCase();
+
+  const functionTag = alert.function_tag || "CONCURRENT";
+  const tagColor = functionTag === "STRATEGIC" ? "text-alert-critical" : functionTag === "CONCURRENT" ? "text-alert-elevated" : "text-alert-safe";
+
+  const actions: Record<string, string[]> = {
+    STRATEGIC: ["Convene leadership review", "Assess programme exposure in affected districts", "Prepare stakeholder communication"],
+    CONCURRENT: ["Review field staff locations immediately", "Activate emergency communication tree", "Consider temporary programme modifications"],
+    PROSPECTIVE: ["Update contingency plans for affected area", "Increase monitoring frequency", "Pre-position response resources"],
+  };
+
+  const meanings: Record<string, string> = {
+    STRATEGIC: "Requires policy-level decision. Engage leadership.",
+    CONCURRENT: "Violence ongoing. Adapt operations immediately.",
+    PROSPECTIVE: "Early signal detected. Prepare contingency plans.",
+  };
+
+  return (
+    <aside className="w-[450px] hud-panel rounded-lg flex flex-col border border-white/5">
+      {/* Header */}
+      <div className="p-5 border-b border-white/5">
+        <div className="flex justify-between items-end mb-2">
+          <div>
+            <div className="text-[10px] font-mono text-white/40 uppercase tracking-[0.3em] mb-1">
+              Target Dossier
+            </div>
+            <h1 className="text-2xl font-black tracking-tight">
+              {alert.admin2.toUpperCase()}{" "}
+              <span className="text-white/30 font-light">
+                {alert.admin1 ? alert.admin1.toUpperCase() : alert.country.toUpperCase()}
+              </span>
+            </h1>
+          </div>
+          <div className="text-right">
+            <div className="text-[10px] font-mono text-white/40">{detectedDate}</div>
+            {expiresDate && (
+              <div className={`text-[10px] font-mono text-${severityColor}`}>EXPIRES: {expiresDate}</div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Scrollable content */}
+      <div className="flex-1 overflow-y-auto p-5 space-y-6">
+        {/* Assessment panel */}
+        <div
+          className="rounded-lg p-4 relative overflow-hidden"
+          style={{
+            border: `1px solid ${trafficLight.color === "RED" ? "rgba(255,42,42,0.4)" : trafficLight.color === "AMBER" ? "rgba(245,158,11,0.3)" : "rgba(16,185,129,0.3)"}`,
+            background: trafficLight.color === "RED" ? "rgba(255,42,42,0.1)" : trafficLight.color === "AMBER" ? "rgba(245,158,11,0.1)" : "rgba(16,185,129,0.1)",
+          }}
+        >
+          <div className="absolute right-[-20px] top-[-20px] opacity-10">
+            <i className="fas fa-triangle-exclamation text-[80px]" style={{ color: trafficLight.color === "RED" ? "#ff2a2a" : trafficLight.color === "AMBER" ? "#f59e0b" : "#10b981" }} />
+          </div>
+          <div className="relative z-10">
+            <div className={`text-[10px] font-mono uppercase tracking-widest mb-2 ${conditionColor}`}>
+              System Assessment
+            </div>
+            <div className="flex items-center space-x-3 mb-2">
+              <div className={`w-3 h-3 rounded-full ${dotGlow}`} />
+              <h2 className={`text-2xl font-black tracking-widest uppercase ${conditionColor}`}>
+                {conditionLabel}
+              </h2>
+            </div>
+            <p className="text-sm text-white/80 font-medium">
+              {t(`alert_detail.${trafficLight.color.toLowerCase()}_note`)}
+            </p>
+          </div>
+        </div>
+
+        {/* Decision Brief */}
+        <div className="space-y-4">
+          <div className="flex items-center space-x-2">
+            <i className="fas fa-bolt text-white/30 text-xs" />
+            <h3 className="font-mono text-[10px] text-white/50 uppercase tracking-[0.2em]">
+              Decision Brief // {functionTag}
+            </h3>
+          </div>
+          <div className="bg-tactical-800 border border-white/10 rounded-lg p-4">
+            <div className={`text-[10px] font-mono mb-1 uppercase tracking-widest ${tagColor}`}>
+              Operational Meaning
+            </div>
+            <p className="text-white font-medium text-lg mb-4">{meanings[functionTag]}</p>
+
+            <div className="text-[10px] font-mono text-white/40 mb-2 uppercase tracking-widest border-t border-white/10 pt-4">
+              Recommended Actions
+            </div>
+            <ul className="space-y-2 text-sm text-white/70">
+              {actions[functionTag].map((action, i) => (
+                <li key={i} className="flex items-start">
+                  <span className="text-alert-critical mr-2">&rsaquo;</span> {action}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Telemetry Data */}
+        <div className="space-y-4">
+          <div className="flex items-center space-x-2">
+            <i className="fas fa-chart-line text-white/30 text-xs" />
+            <h3 className="font-mono text-[10px] text-white/50 uppercase tracking-[0.2em]">
+              Telemetry Data
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div className="bg-tactical-800 border border-white/5 rounded p-3">
+              <div className="text-[10px] font-mono text-white/40 uppercase mb-1">Co-occurring Types</div>
+              <div className="text-3xl font-black font-mono">{alert.composite_types}</div>
+              <div className="mt-2 text-[9px] text-white/40 font-mono leading-tight uppercase">
+                {alert.composite_types_list.map((type, i) => (
+                  <span key={i}>{type}{i < alert.composite_types_list.length - 1 ? <br /> : ""}</span>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              <div className="bg-tactical-800 border border-white/5 rounded p-3" style={isCritical ? { borderColor: "rgba(255,42,42,0.2)" } : {}}>
+                <div className="text-[10px] font-mono text-white/40 uppercase mb-1">Baseline Multiplier</div>
+                <div className={`text-3xl font-black font-mono ${isCritical ? "text-alert-critical" : ""}`}>
+                  {alert.baseline_multiplier !== null ? alert.baseline_multiplier.toFixed(1) : "--"}
+                  <span className={`text-lg ${isCritical ? "text-alert-critical/50" : "text-white/30"}`}>x</span>
+                </div>
+              </div>
+              <div className="bg-tactical-800 border border-white/5 rounded p-3 flex justify-between items-center">
+                <div>
+                  <div className="text-[10px] font-mono text-white/40 uppercase mb-1">Probability</div>
+                  <div className="text-xl font-black font-mono">
+                    {alert.empirical_probability !== null ? `${(alert.empirical_probability * 100).toFixed(1)}%` : "--"}
+                  </div>
+                </div>
+                {alert.surprise_score !== null && (
+                  <div className="text-right">
+                    <div className="text-[10px] font-mono text-white/40 uppercase mb-1">Surprise</div>
+                    <div className={`text-xs font-black font-mono px-1 rounded border ${
+                      alert.is_novel
+                        ? "bg-alert-elevated/20 text-alert-elevated border-alert-elevated/30"
+                        : "text-white/60 border-white/20"
+                    }`}>
+                      {alert.surprise_score.toFixed(2)}{alert.is_novel ? " NOVEL" : ""}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Spillover Vectors */}
+        {alert.spillover_districts.length > 0 && (
+          <div className="space-y-2">
+            <h3 className="font-mono text-[10px] text-white/50 uppercase tracking-[0.2em]">Spillover Vectors</h3>
+            <div className="flex space-x-2">
+              {alert.spillover_districts.map((d) => (
+                <div
+                  key={`${d.country}-${d.admin2}`}
+                  className="flex-1 bg-tactical-800 border border-alert-elevated/30 rounded p-2 flex justify-between items-center"
+                >
+                  <span className="text-[10px] font-mono uppercase text-white/70">
+                    <i className="fas fa-location-crosshairs text-alert-elevated mr-1" />
+                    {d.admin2}
+                  </span>
+                  <span className="text-[10px] font-mono text-white/40">W={d.transport_cost.toFixed(2)}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </aside>
+  );
+}

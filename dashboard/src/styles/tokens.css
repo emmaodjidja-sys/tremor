@@ -1,58 +1,78 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --tremor-bg: #f8f9fa;
-    --tremor-bg-alt: #ffffff;
-    --tremor-bg-card: #ffffff;
-    --tremor-border: #e2e5ea;
-    --tremor-text: #1a1f2e;
-    --tremor-text-muted: #6b7280;
-    --tremor-warm: #c4704b;
-    --tremor-cool: #2a7d6e;
-    --tremor-blue: #5b8a9a;
-    --tremor-gold: #d4a04a;
-  }
-
-  .dark {
-    --tremor-bg: #212738;
-    --tremor-bg-alt: #1e2435;
-    --tremor-bg-card: #1a1f2e;
-    --tremor-border: #2a3148;
-    --tremor-text: #e5e7eb;
-    --tremor-text-muted: #9ca3af;
-  }
-
   body {
-    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    font-family: "Inter", system-ui, sans-serif;
     font-size: 14px;
-    font-weight: 400;
-    background-color: var(--tremor-bg);
-    color: var(--tremor-text);
+    background-color: #000;
+    color: #e5e5e5;
+    overflow: hidden;
     -webkit-font-smoothing: antialiased;
   }
 }
 
-/* Leaflet dark theme overrides */
-.leaflet-container {
-  font-family: "IBM Plex Sans", system-ui, sans-serif;
+@layer components {
+  .hud-panel {
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .map-bg {
+    background-color: #050505;
+    background-image:
+      radial-gradient(circle at 30% 40%, rgba(255, 42, 42, 0.05) 0%, transparent 40%),
+      radial-gradient(circle at 60% 30%, rgba(245, 158, 11, 0.03) 0%, transparent 30%),
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+  }
+
+  .label {
+    @apply text-[10px] font-mono uppercase tracking-[0.2em] text-white/50;
+  }
 }
 
+.scanlines {
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+  background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.1));
+  background-size: 100% 4px; z-index: 999; pointer-events: none; opacity: 0.3;
+}
+
+.target-reticle {
+  position: absolute; width: 120px; height: 120px;
+  border: 1px solid rgba(255, 42, 42, 0.5); border-radius: 50%;
+  transform: translate(-50%, -50%); animation: pulse-ring 2s infinite;
+  pointer-events: none; z-index: 500;
+}
+.target-reticle::before, .target-reticle::after {
+  content: ''; position: absolute; background: rgba(255, 42, 42, 0.8);
+}
+.target-reticle::before { top: -10px; bottom: -10px; left: 50%; width: 1px; transform: translateX(-50%); }
+.target-reticle::after { left: -10px; right: -10px; top: 50%; height: 1px; transform: translateY(-50%); }
+
+@keyframes pulse-ring {
+  0% { transform: translate(-50%, -50%) scale(0.8); box-shadow: 0 0 0 0 rgba(255, 42, 42, 0.4); }
+  70% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 0 20px rgba(255, 42, 42, 0); }
+  100% { transform: translate(-50%, -50%) scale(0.8); box-shadow: 0 0 0 0 rgba(255, 42, 42, 0); }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.leaflet-container { font-family: "JetBrains Mono", monospace; background: #050505 !important; }
 .leaflet-tooltip.tremor-tooltip {
-  background-color: rgba(26, 31, 46, 0.95);
-  border: 1px solid #2a3148;
-  color: #e5e7eb;
-  font-size: 11px;
-  font-family: "IBM Plex Mono", monospace;
-  padding: 4px 8px;
-  border-radius: 2px;
-  box-shadow: none;
+  background-color: rgba(10, 10, 10, 0.95); border: 1px solid rgba(255,255,255,0.1);
+  color: #e5e5e5; font-size: 10px; font-family: "JetBrains Mono", monospace;
+  padding: 6px 10px; border-radius: 0; box-shadow: 0 4px 20px rgba(0,0,0,0.5);
 }
+.leaflet-tooltip.tremor-tooltip::before { display: none; }
 
-.leaflet-tooltip.tremor-tooltip::before {
-  border-top-color: rgba(26, 31, 46, 0.95);
-}
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); }

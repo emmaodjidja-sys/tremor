@@ -253,26 +253,27 @@ export function Login() {
   // MFA step
   if (mfaFactorId) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[var(--tremor-bg)] px-4">
+      <div className="min-h-screen flex items-center justify-center bg-black px-4 relative">
+        <div className="scanlines" />
         <form
           onSubmit={handleMFA}
-          className="w-full max-w-sm space-y-6 bg-[var(--tremor-bg-card)] border border-[var(--tremor-border)] rounded-panel p-8"
+          className="w-full max-w-sm space-y-6 border border-white/10 p-8"
         >
           <div>
-            <h1 className="font-serif text-xl text-[var(--tremor-text)]">
+            <h1 className="font-mono font-black text-lg tracking-[0.2em] text-white uppercase">
               {t("login.mfa_title")}
             </h1>
-            <p className="mt-2 text-xs text-[var(--tremor-text-muted)]">
+            <p className="mt-2 text-[10px] font-mono uppercase tracking-widest text-white/50">
               {t("login.mfa_prompt")}
             </p>
           </div>
 
           {error && (
-            <p className="text-xs text-severity-critical">{error}</p>
+            <p className="text-[11px] font-mono text-alert-critical">{error}</p>
           )}
 
           <div>
-            <label className="block text-xs font-medium text-[var(--tremor-text-muted)] mb-1">
+            <label className="block text-[10px] font-mono uppercase tracking-[0.2em] text-white/50 mb-2">
               {t("login.mfa_code")}
             </label>
             <input
@@ -283,7 +284,7 @@ export function Login() {
               autoComplete="one-time-code"
               value={mfaCode}
               onChange={(e) => setMfaCode(e.target.value)}
-              className="w-full px-3 py-2 bg-[var(--tremor-bg-alt)] border border-[var(--tremor-border)] rounded-panel text-sm font-mono text-[var(--tremor-text)] tracking-widest text-center focus:outline-none focus:border-tremor-warm"
+              className="w-full px-3 py-2.5 bg-transparent border border-white/10 text-sm font-mono text-white tracking-widest text-center focus:outline-none focus:border-white/30"
               autoFocus
             />
           </div>
@@ -291,7 +292,7 @@ export function Login() {
           <button
             type="submit"
             disabled={loading || mfaCode.length !== 6}
-            className="w-full py-2 text-sm font-medium bg-tremor-warm text-white rounded-panel disabled:opacity-50 transition-opacity duration-150"
+            className="w-full py-2.5 text-sm font-black uppercase tracking-widest bg-white text-black disabled:opacity-50 transition-opacity duration-150"
           >
             {loading ? t("common.loading") : t("login.mfa_submit")}
           </button>
@@ -302,32 +303,28 @@ export function Login() {
 
   // Login step
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[var(--tremor-bg)] px-4">
-      <div className="w-full max-w-sm">
+    <div className="min-h-screen flex items-center justify-center bg-black px-4 relative">
+      <div className="scanlines" />
+      <div className="w-full max-w-sm relative z-10">
         {/* Branding */}
-        <div className="mb-10 text-center">
-          <div className="inline-flex items-center gap-2 mb-3">
-            <div className="w-8 h-8 border border-tremor-warm/30 bg-tremor-warm/5 flex items-center justify-center">
-              <span className="text-tremor-warm font-mono text-xs font-medium">T</span>
-            </div>
-          </div>
-          <h1 className="text-[11px] font-mono tracking-[0.3em] text-[var(--tremor-text)] uppercase">
+        <div className="mb-12 text-center">
+          <h1 className="font-black tracking-[0.3em] text-2xl text-white uppercase font-mono">
             TREMOR
           </h1>
-          <p className="mt-1 text-[10px] text-[var(--tremor-text-muted)] tracking-wide">
-            Threat Recognition & Early Monitoring
+          <p className="mt-3 text-[10px] font-mono uppercase tracking-[0.2em] text-white/50">
+            Overwatch Command // Secure Access
           </p>
         </div>
 
         <form onSubmit={handleSignIn} className="space-y-5">
           {error && (
-            <div className="px-3 py-2 border border-severity-critical/20 bg-severity-critical/5">
-              <p className="text-[11px] text-severity-critical">{error}</p>
+            <div className="px-3 py-2 border border-alert-critical/30">
+              <p className="text-[11px] font-mono text-alert-critical">{error}</p>
             </div>
           )}
 
           <div>
-            <label className="block text-[10px] font-mono tracking-wider text-[var(--tremor-text-muted)] uppercase mb-1.5">
+            <label className="block text-[10px] font-mono uppercase tracking-[0.2em] text-white/50 mb-2">
               {t("login.email")}
             </label>
             <input
@@ -335,13 +332,13 @@ export function Login() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="w-full px-3 py-2.5 bg-transparent border border-[var(--tremor-border)] text-[13px] text-[var(--tremor-text)] focus:outline-none focus:border-tremor-warm/50 transition-colors duration-150"
+              className="w-full px-3 py-2.5 bg-transparent border border-white/10 text-[13px] font-mono text-white focus:outline-none focus:border-white/30 transition-colors duration-150"
               autoFocus
             />
           </div>
 
           <div>
-            <label className="block text-[10px] font-mono tracking-wider text-[var(--tremor-text-muted)] uppercase mb-1.5">
+            <label className="block text-[10px] font-mono uppercase tracking-[0.2em] text-white/50 mb-2">
               {t("login.password")}
             </label>
             <input
@@ -349,19 +346,19 @@ export function Login() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="w-full px-3 py-2.5 bg-transparent border border-[var(--tremor-border)] text-[13px] text-[var(--tremor-text)] focus:outline-none focus:border-tremor-warm/50 transition-colors duration-150"
+              className="w-full px-3 py-2.5 bg-transparent border border-white/10 text-[13px] font-mono text-white focus:outline-none focus:border-white/30 transition-colors duration-150"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 text-[11px] font-mono tracking-wider uppercase bg-tremor-warm text-white disabled:opacity-50 transition-opacity duration-150"
+            className="w-full py-2.5 text-[11px] font-black uppercase tracking-widest bg-white text-black disabled:opacity-50 transition-opacity duration-150"
           >
             {loading ? t("common.loading") : t("login.submit")}
           </button>
 
-          <div className="pt-3 border-t border-[var(--tremor-border)]">
+          <div className="pt-4 text-center">
             <button
               type="button"
               onClick={() => {
@@ -370,15 +367,15 @@ export function Login() {
                 setAlerts(DEMO_ALERTS);
                 navigate("/", { replace: true });
               }}
-              className="w-full py-2 text-[10px] font-mono tracking-wider uppercase text-[var(--tremor-text-muted)] hover:text-[var(--tremor-text)] transition-colors duration-150"
+              className="text-[10px] font-mono uppercase tracking-wider text-white/30 hover:text-white/60 transition-colors duration-150"
             >
               {t("login.demo_mode")}
             </button>
           </div>
         </form>
 
-        <p className="mt-10 text-center text-[9px] text-[var(--tremor-text-muted)]">
-          {t("login.auth_notice")}
+        <p className="mt-12 text-center text-[9px] font-mono uppercase tracking-widest text-white/30">
+          Classification: Restricted // All Access Logged
         </p>
       </div>
     </div>

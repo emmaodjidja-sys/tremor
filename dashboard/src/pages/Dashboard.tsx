@@ -3,14 +3,11 @@ import { useTranslation } from "react-i18next";
 import { useAlerts } from "@/hooks/useAlerts";
 import { useAlertStore } from "@/stores/alertStore";
 import { Navbar } from "@/components/Navbar";
-import { DataStaleBanner } from "@/components/DataStaleBanner";
 import { AlertCard } from "@/components/AlertCard";
 import { DistrictMap } from "@/components/DistrictMap";
+import { Dossier } from "@/components/Dossier";
 import { SentinelFeed } from "@/components/SentinelFeed";
 import type { FeatureCollection } from "geojson";
-import type { Severity } from "@/lib/types";
-
-const SEVERITY_ORDER: Severity[] = ["critical", "high", "elevated", "watch"];
 
 export function Dashboard() {
   const { t } = useTranslation();
@@ -26,7 +23,14 @@ export function Dashboard() {
       .catch(() => {});
   }, []);
 
-  // Scroll to selected card when map polygon is clicked
+  // Auto-select first alert if none selected
+  useEffect(() => {
+    if (!selectedAlertId && alerts.length > 0) {
+      selectAlert(alerts[0].id);
+    }
+  }, [alerts, selectedAlertId, selectAlert]);
+
+  // Scroll to selected card
   useEffect(() => {
     if (selectedAlertId) {
       const el = cardRefs.current.get(selectedAlertId);
@@ -37,27 +41,54 @@ export function Dashboard() {
   }, [selectedAlertId]);
 
   const setCardRef = useCallback((id: string, el: HTMLDivElement | null) => {
-    if (el) {
-      cardRefs.current.set(id, el);
-    } else {
-      cardRefs.current.delete(id);
-    }
+    if (el) cardRefs.current.set(id, el);
+    else cardRefs.current.delete(id);
   }, []);
 
-  const severityCounts = SEVERITY_ORDER.map((s) => ({
-    severity: s,
-    count: alerts.filter((a) => a.severity === s).length,
-  }));
+  const selectedAlert = alerts.find((a) => a.id === selectedAlertId);
 
   return (
-    <div className="h-screen flex flex-col bg-[var(--tremor-bg)] overflow-hidden">
-      <Navbar />
-      <DataStaleBanner />
+    <div className="h-screen w-screen flex flex-col overflow-hidden">
+      {/* Scanlines */}
+      <div className="scanlines" />
 
-      {/* Main content */}
-      <div className="flex-1 flex flex-col md:flex-row min-h-0">
-        {/* Map panel */}
-        <div className="h-[45vh] md:h-auto md:flex-[65] relative">
+      <Navbar />
+
+      <main className="flex-1 flex overflow-hidden relative z-10 p-4 gap-4">
+        {/* LEFT: Alert Sidebar */}
+        <aside className="w-80 hud-panel rounded-lg flex flex-col border border-white/5">
+          <div className="p-4 border-b border-white/5 flex justify-between items-center">
+            <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-white/50">
+              {t("dashboard.title")}
+            </h2>
+            <span className="font-mono text-xs bg-white/10 px-2 py-0.5 rounded">
+              {alerts.length}
+            </span>
+          </div>
+
+          <div className="flex-1 overflow-y-auto p-2 space-y-2">
+            {alerts.length === 0 ? (
+              <div className="flex items-center justify-center h-32">
+                <p className="text-[10px] font-mono text-white/30 uppercase tracking-widest">
+                  {t("dashboard.no_alerts")}
+                </p>
+              </div>
+            ) : (
+              alerts.map((alert) => (
+                <div key={alert.id} ref={(el) => setCardRef(alert.id, el)}>
+                  <AlertCard
+                    alert={alert}
+                    isSelected={alert.id === selectedAlertId}
+                    onSelect={selectAlert}
+                  />
+                </div>
+              ))
+            )}
+          </div>
+        </aside>
+
+        {/* CENTER: Map */}
+        <div className="flex-1 relative map-bg rounded-lg overflow-hidden border border-white/5">
           <DistrictMap
             alerts={alerts}
             selectedAlertId={selectedAlertId}
@@ -66,74 +97,19 @@ export function Dashboard() {
           />
         </div>
 
-        {/* Alert panel */}
-        <div className="flex-1 md:flex-[35] flex flex-col min-h-0 border-l border-[var(--tremor-border)] bg-[var(--tremor-bg)]">
-          {/* Panel header */}
-          <div className="px-4 py-3 border-b border-[var(--tremor-border)] bg-[var(--tremor-bg-alt)]">
-            <div className="flex items-center justify-between">
-              <h1 className="text-[10px] font-mono font-medium tracking-wider text-[var(--tremor-text-muted)] uppercase">
-                {t("dashboard.title")}
-              </h1>
-              <span className="text-[10px] font-mono text-[var(--tremor-text-muted)]">
-                {alerts.length}
-              </span>
-            </div>
-            {alerts.length > 0 && (
-              <div className="flex items-center gap-3 mt-2">
-                {severityCounts.filter((s) => s.count > 0).map(({ severity, count }) => (
-                  <div key={severity} className="flex items-center gap-1">
-                    <span
-                      className="w-1.5 h-1.5 rounded-full"
-                      style={{
-                        backgroundColor: {
-                          critical: "#dc2626",
-                          high: "#c4704b",
-                          elevated: "#d4a04a",
-                          watch: "#6b7280",
-                        }[severity],
-                      }}
-                    />
-                    <span className="text-[10px] font-mono text-[var(--tremor-text-muted)]">
-                      {count}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+        {/* RIGHT: Dossier */}
+        {selectedAlert ? (
+          <Dossier alert={selectedAlert} />
+        ) : (
+          <aside className="w-[450px] hud-panel rounded-lg flex items-center justify-center border border-white/5">
+            <p className="text-[10px] font-mono text-white/30 uppercase tracking-widest">
+              Select an alert
+            </p>
+          </aside>
+        )}
+      </main>
 
-          {/* Alert list */}
-          <div className="flex-1 overflow-y-auto">
-            {alerts.length === 0 ? (
-              <div className="flex items-center justify-center h-full px-4">
-                <p className="text-[11px] text-[var(--tremor-text-muted)]">
-                  {t("dashboard.no_alerts")}
-                </p>
-              </div>
-            ) : (
-              <div className="divide-y divide-[var(--tremor-border)]">
-                {alerts.map((alert) => (
-                  <div
-                    key={alert.id}
-                    ref={(el) => setCardRef(alert.id, el)}
-                  >
-                    <AlertCard
-                      alert={alert}
-                      isSelected={alert.id === selectedAlertId}
-                      onSelect={selectAlert}
-                    />
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* Sentinel strip */}
-      <div className="border-t border-[var(--tremor-border)] bg-[var(--tremor-bg-alt)]">
-        <SentinelFeed />
-      </div>
+      <SentinelFeed />
     </div>
   );
 }

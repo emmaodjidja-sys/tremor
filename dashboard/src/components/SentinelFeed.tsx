@@ -1,97 +1,54 @@
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSentinelData } from "@/hooks/useSentinelData";
-import { Radio, ChevronUp } from "lucide-react";
 
 const TYPE_LABELS: Record<string, string> = {
-  military_movement: "Military movement",
-  road_closure: "Road closure",
-  market_closure: "Market closure",
+  military_movement: "Military Movement",
+  road_closure: "Road Closure",
+  market_closure: "Market Closure",
   displacement: "Displacement",
   recruitment: "Recruitment",
-  governance_disruption: "Governance disruption",
+  governance_disruption: "Gov. Disruption",
   other: "Other",
 };
 
 export function SentinelFeed() {
   const { t } = useTranslation();
   const { aggregates } = useSentinelData();
-  const [expanded, setExpanded] = useState(false);
-
-  if (aggregates.length === 0) {
-    return (
-      <div className="px-4 py-2 flex items-center gap-2">
-        <Radio size={11} className="text-[var(--tremor-text-muted)]" />
-        <span className="text-[10px] font-mono text-[var(--tremor-text-muted)]">
-          {t("dashboard.sentinel_empty")}
-        </span>
-      </div>
-    );
-  }
 
   const total = aggregates.reduce((sum, a) => sum + a.count, 0);
 
-  return (
-    <div>
-      {/* Desktop: horizontal strip */}
-      <div className="hidden md:flex items-center gap-4 px-4 py-2">
-        <div className="flex items-center gap-1.5 flex-shrink-0">
-          <Radio size={11} className="text-tremor-cool" />
-          <span className="text-[10px] font-mono tracking-wider text-[var(--tremor-text-muted)] uppercase">
-            {t("dashboard.sentinel_title")}
-          </span>
-          <span className="text-[10px] font-mono text-[var(--tremor-text-muted)] ml-1">{total}</span>
+  if (aggregates.length === 0) {
+    return (
+      <footer className="hud-panel border-t border-white/10 h-8 flex items-center px-4 z-50 text-[10px] font-mono uppercase tracking-widest text-white/60">
+        <div className="flex items-center space-x-2">
+          <i className="fas fa-eye text-white/30" />
+          <span>{t("dashboard.sentinel_empty")}</span>
         </div>
-        <div className="w-px h-3 bg-[var(--tremor-border)]" />
-        {aggregates.map((agg) => (
-          <div key={agg.observation_type} className="flex-shrink-0 flex items-center gap-1.5">
-            <span className="w-1 h-1 rounded-full bg-tremor-cool" />
-            <span className="text-[10px] text-[var(--tremor-text)]">
-              {TYPE_LABELS[agg.observation_type] || agg.observation_type}
-            </span>
-            <span className="text-[9px] font-mono text-[var(--tremor-text-muted)]">
-              {agg.count}
-            </span>
-          </div>
-        ))}
-      </div>
+      </footer>
+    );
+  }
 
-      {/* Mobile: collapsible drawer */}
-      <div className="md:hidden">
-        <button
-          onClick={() => setExpanded(!expanded)}
-          className="w-full flex items-center justify-between px-4 py-2"
-        >
-          <div className="flex items-center gap-1.5">
-            <Radio size={11} className="text-tremor-cool" />
-            <span className="text-[10px] font-mono tracking-wider text-[var(--tremor-text-muted)] uppercase">
-              {t("dashboard.sentinel_title")}
-            </span>
-            <span className="text-[10px] font-mono text-[var(--tremor-text-muted)]">{total}</span>
-          </div>
-          <ChevronUp
-            size={12}
-            className={`text-[var(--tremor-text-muted)] transition-transform duration-150 ${expanded ? "" : "rotate-180"}`}
-          />
-        </button>
-        {expanded && (
-          <div className="px-4 pb-3 space-y-1.5">
-            {aggregates.map((agg) => (
-              <div key={agg.observation_type} className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-1 h-1 rounded-full bg-tremor-cool" />
-                  <span className="text-[11px] text-[var(--tremor-text)]">
-                    {TYPE_LABELS[agg.observation_type] || agg.observation_type}
-                  </span>
-                </div>
-                <span className="text-[10px] font-mono text-[var(--tremor-text-muted)]">
-                  {agg.count}
-                </span>
-              </div>
-            ))}
-          </div>
-        )}
+  // Duplicate items for seamless loop
+  const items = [...aggregates, ...aggregates];
+
+  return (
+    <footer className="hud-panel border-t border-white/10 h-8 flex items-center px-4 z-50 text-[10px] font-mono uppercase tracking-widest text-white/60">
+      <div className="flex items-center space-x-2 mr-6 text-white flex-shrink-0">
+        <i className="fas fa-eye text-alert-safe" />
+        <span className="font-bold">Community OBS: {total}</span>
       </div>
-    </div>
+      <div className="flex-1 overflow-hidden relative">
+        <div className="flex space-x-8 whitespace-nowrap" style={{ animation: "marquee 20s linear infinite" }}>
+          {items.map((agg, i) => (
+            <span key={`${agg.observation_type}-${i}`}>
+              <span className={agg.observation_type === "displacement" || agg.observation_type === "military_movement" ? "text-alert-critical" : "text-alert-elevated"}>
+                &#9642;
+              </span>{" "}
+              {TYPE_LABELS[agg.observation_type] || agg.observation_type}: {agg.count}
+            </span>
+          ))}
+        </div>
+      </div>
+    </footer>
   );
 }

@@ -2,45 +2,26 @@ import type { Config } from "tailwindcss";
 
 export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
-  darkMode: "class",
   theme: {
     extend: {
       colors: {
-        tremor: {
-          bg: "#212738",
-          "bg-alt": "#1e2435",
-          "bg-card": "#1a1f2e",
-          border: "#2a3148",
-          warm: "#c4704b",
-          cool: "#2a7d6e",
-          blue: "#5b8a9a",
-          gold: "#d4a04a",
+        tactical: {
+          900: "#0a0a0a",
+          800: "#121212",
+          700: "#1e1e1e",
         },
-        traffic: {
-          green: "#22c55e",
-          amber: "#f59e0b",
-          red: "#ef4444",
-        },
-        severity: {
-          critical: "#dc2626",
-          high: "#c4704b",
-          elevated: "#d4a04a",
+        alert: {
+          critical: "#ff2a2a",
+          "critical-bg": "rgba(255, 42, 42, 0.1)",
+          elevated: "#f59e0b",
+          "elevated-bg": "rgba(245, 158, 11, 0.1)",
+          safe: "#10b981",
           watch: "#6b7280",
-        },
-        "tremor-light": {
-          bg: "#f8f9fa",
-          "bg-alt": "#ffffff",
-          "bg-card": "#ffffff",
-          border: "#e2e5ea",
         },
       },
       fontFamily: {
-        sans: ["IBM Plex Sans", "system-ui", "sans-serif"],
-        mono: ["IBM Plex Mono", "monospace"],
-        serif: ["Instrument Serif", "Georgia", "serif"],
-      },
-      borderRadius: {
-        panel: "2px",
+        sans: ["Inter", "system-ui", "sans-serif"],
+        mono: ['"JetBrains Mono"', "monospace"],
       },
     },
   },
