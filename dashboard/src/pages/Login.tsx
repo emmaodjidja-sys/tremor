@@ -303,26 +303,31 @@ export function Login() {
   // Login step
   return (
     <div className="min-h-screen flex items-center justify-center bg-[var(--tremor-bg)] px-4">
-      <form
-        onSubmit={handleSignIn}
-        className="w-full max-w-sm space-y-6 bg-[var(--tremor-bg-card)] border border-[var(--tremor-border)] rounded-panel p-8"
-      >
-        <div>
-          <h1 className="font-serif text-xl text-[var(--tremor-text)]">
-            {t("login.title")}
+      <div className="w-full max-w-sm">
+        {/* Branding */}
+        <div className="mb-10 text-center">
+          <div className="inline-flex items-center gap-2 mb-3">
+            <div className="w-8 h-8 border border-tremor-warm/30 bg-tremor-warm/5 flex items-center justify-center">
+              <span className="text-tremor-warm font-mono text-xs font-medium">T</span>
+            </div>
+          </div>
+          <h1 className="text-[11px] font-mono tracking-[0.3em] text-[var(--tremor-text)] uppercase">
+            TREMOR
           </h1>
-          <p className="mt-1 text-xs text-[var(--tremor-text-muted)]">
-            {t("app.tagline")}
+          <p className="mt-1 text-[10px] text-[var(--tremor-text-muted)] tracking-wide">
+            Threat Recognition & Early Monitoring
           </p>
         </div>
 
-        {error && (
-          <p className="text-xs text-severity-critical">{error}</p>
-        )}
+        <form onSubmit={handleSignIn} className="space-y-5">
+          {error && (
+            <div className="px-3 py-2 border border-severity-critical/20 bg-severity-critical/5">
+              <p className="text-[11px] text-severity-critical">{error}</p>
+            </div>
+          )}
 
-        <div className="space-y-4">
           <div>
-            <label className="block text-xs font-medium text-[var(--tremor-text-muted)] mb-1">
+            <label className="block text-[10px] font-mono tracking-wider text-[var(--tremor-text-muted)] uppercase mb-1.5">
               {t("login.email")}
             </label>
             <input
@@ -330,13 +335,13 @@ export function Login() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="w-full px-3 py-2 bg-[var(--tremor-bg-alt)] border border-[var(--tremor-border)] rounded-panel text-sm text-[var(--tremor-text)] focus:outline-none focus:border-tremor-warm"
+              className="w-full px-3 py-2.5 bg-transparent border border-[var(--tremor-border)] text-[13px] text-[var(--tremor-text)] focus:outline-none focus:border-tremor-warm/50 transition-colors duration-150"
               autoFocus
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[var(--tremor-text-muted)] mb-1">
+            <label className="block text-[10px] font-mono tracking-wider text-[var(--tremor-text-muted)] uppercase mb-1.5">
               {t("login.password")}
             </label>
             <input
@@ -344,41 +349,38 @@ export function Login() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="w-full px-3 py-2 bg-[var(--tremor-bg-alt)] border border-[var(--tremor-border)] rounded-panel text-sm text-[var(--tremor-text)] focus:outline-none focus:border-tremor-warm"
+              className="w-full px-3 py-2.5 bg-transparent border border-[var(--tremor-border)] text-[13px] text-[var(--tremor-text)] focus:outline-none focus:border-tremor-warm/50 transition-colors duration-150"
             />
           </div>
-        </div>
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="w-full py-2 text-sm font-medium bg-tremor-warm text-white rounded-panel disabled:opacity-50 transition-opacity duration-150"
-        >
-          {loading ? t("common.loading") : t("login.submit")}
-        </button>
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full py-2.5 text-[11px] font-mono tracking-wider uppercase bg-tremor-warm text-white disabled:opacity-50 transition-opacity duration-150"
+          >
+            {loading ? t("common.loading") : t("login.submit")}
+          </button>
 
-        <div className="relative">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-[var(--tremor-border)]" />
+          <div className="pt-3 border-t border-[var(--tremor-border)]">
+            <button
+              type="button"
+              onClick={() => {
+                setUser(DEMO_USER);
+                setPreferences(DEMO_PREFS);
+                setAlerts(DEMO_ALERTS);
+                navigate("/", { replace: true });
+              }}
+              className="w-full py-2 text-[10px] font-mono tracking-wider uppercase text-[var(--tremor-text-muted)] hover:text-[var(--tremor-text)] transition-colors duration-150"
+            >
+              Enter demo mode
+            </button>
           </div>
-          <div className="relative flex justify-center">
-            <span className="px-2 bg-[var(--tremor-bg-card)] text-[10px] text-[var(--tremor-text-muted)]">or</span>
-          </div>
-        </div>
+        </form>
 
-        <button
-          type="button"
-          onClick={() => {
-            setUser(DEMO_USER);
-            setPreferences(DEMO_PREFS);
-            setAlerts(DEMO_ALERTS);
-            navigate("/", { replace: true });
-          }}
-          className="w-full py-2 text-xs font-medium border border-[var(--tremor-border)] text-[var(--tremor-text-muted)] rounded-panel hover:text-[var(--tremor-text)] hover:border-tremor-warm/50 transition-colors duration-150"
-        >
-          Enter demo mode
-        </button>
-      </form>
+        <p className="mt-10 text-center text-[9px] text-[var(--tremor-text-muted)]">
+          Authorized personnel only. All sessions are logged.
+        </p>
+      </div>
     </div>
   );
 }

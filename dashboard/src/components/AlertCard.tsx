@@ -4,8 +4,9 @@ import type { Alert } from "@/lib/types";
 import { useTrafficLight } from "@/hooks/useTrafficLight";
 import { TrafficLight } from "./TrafficLight";
 import { SurpriseIndicator } from "./SurpriseIndicator";
+import { ChevronRight } from "lucide-react";
 
-const SEVERITY_COLORS: Record<string, string> = {
+const SEVERITY_BORDER: Record<string, string> = {
   critical: "border-l-severity-critical",
   high: "border-l-severity-high",
   elevated: "border-l-severity-elevated",
@@ -17,6 +18,13 @@ const SEVERITY_TEXT: Record<string, string> = {
   high: "text-severity-high",
   elevated: "text-severity-elevated",
   watch: "text-severity-watch",
+};
+
+const SEVERITY_BG: Record<string, string> = {
+  critical: "bg-severity-critical/10",
+  high: "bg-severity-high/10",
+  elevated: "bg-severity-elevated/10",
+  watch: "bg-severity-watch/10",
 };
 
 interface Props {
@@ -42,46 +50,74 @@ export function AlertCard({ alert, isSelected, onSelect }: Props) {
         onSelect(alert.id);
         navigate(`/alert/${alert.id}`);
       }}
-      className={`w-full text-left px-4 py-3 border-l-2 ${
-        SEVERITY_COLORS[alert.severity]
-      } bg-[var(--tremor-bg-card)] border border-[var(--tremor-border)] rounded-panel transition-colors duration-150 ${
-        isSelected ? "ring-1 ring-tremor-warm" : ""
+      className={`group w-full text-left border-l-[3px] ${SEVERITY_BORDER[alert.severity]} transition-all duration-150 ${
+        isSelected
+          ? "bg-tremor-warm/5"
+          : "hover:bg-[var(--tremor-bg-card)]"
       }`}
     >
-      <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2">
-            <TrafficLight color={trafficLight.color} size="sm" />
-            <span className="text-sm font-medium text-[var(--tremor-text)] truncate">
-              {alert.admin2}
+      <div className="px-4 py-3">
+        {/* Location + severity badge */}
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-2">
+              <TrafficLight color={trafficLight.color} size="sm" />
+              <span className="text-[13px] font-medium text-[var(--tremor-text)] truncate">
+                {alert.admin2}
+              </span>
+            </div>
+            <p className="mt-0.5 text-[11px] text-[var(--tremor-text-muted)] pl-4">
+              {alert.admin1 ? `${alert.admin1}, ` : ""}{alert.country}
+            </p>
+          </div>
+          <div className="flex flex-col items-end gap-1 flex-shrink-0">
+            <span className={`inline-flex px-1.5 py-0.5 text-[9px] font-mono font-medium uppercase tracking-wider ${SEVERITY_BG[alert.severity]} ${SEVERITY_TEXT[alert.severity]}`}>
+              {t(`threshold.${alert.severity}`)}
+            </span>
+            <span className="text-[10px] text-[var(--tremor-text-muted)] font-mono">
+              {detectedDate}
             </span>
           </div>
-          <p className="mt-0.5 text-xs text-[var(--tremor-text-muted)]">
-            {alert.country}{alert.admin1 ? `, ${alert.admin1}` : ""}
-          </p>
         </div>
-        <div className="flex-shrink-0 text-right">
-          <span className={`text-[10px] font-mono font-medium uppercase ${SEVERITY_TEXT[alert.severity] || ""}`}>
-            {t(`threshold.${alert.severity}`)}
-          </span>
-          <p className="text-[10px] text-[var(--tremor-text-muted)]">
-            {detectedDate}
-          </p>
-        </div>
-      </div>
 
-      <div className="mt-2 flex items-center gap-3 text-xs text-[var(--tremor-text-muted)]">
-        <span>{t("dashboard.types", { count: alert.composite_types })}</span>
-        {alert.surprise_score !== null && (
-          <SurpriseIndicator score={alert.surprise_score} isNovel={alert.is_novel} />
+        {/* Metrics strip */}
+        <div className="mt-2.5 flex items-center gap-2 pl-4">
+          <span className="text-[10px] text-[var(--tremor-text-muted)] font-mono">
+            {alert.composite_types} types
+          </span>
+          {alert.surprise_score !== null && (
+            <>
+              <span className="text-[var(--tremor-border)]">·</span>
+              <SurpriseIndicator score={alert.surprise_score} isNovel={alert.is_novel} />
+            </>
+          )}
+          {alert.spillover_districts.length > 0 && (
+            <>
+              <span className="text-[var(--tremor-border)]">·</span>
+              <span className="text-[10px] text-tremor-gold font-mono">
+                +{alert.spillover_districts.length} spillover
+              </span>
+            </>
+          )}
+          <ChevronRight
+            size={12}
+            className="ml-auto text-[var(--tremor-border)] group-hover:text-[var(--tremor-text-muted)] transition-colors"
+          />
+        </div>
+
+        {/* Function tag */}
+        {alert.function_tag && (
+          <div className="mt-2 pl-4">
+            <span className={`text-[9px] font-mono tracking-wider ${
+              alert.function_tag === "STRATEGIC" ? "text-severity-critical/70" :
+              alert.function_tag === "CONCURRENT" ? "text-tremor-gold/70" :
+              "text-tremor-cool/70"
+            }`}>
+              {alert.function_tag}
+            </span>
+          </div>
         )}
       </div>
-
-      {alert.spillover_districts.length > 0 && (
-        <p className="mt-1 text-[10px] text-tremor-gold">
-          {t("dashboard.spillover", { count: alert.spillover_districts.length })}
-        </p>
-      )}
     </button>
   );
 }
