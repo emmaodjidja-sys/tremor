@@ -1,14 +1,14 @@
 import { useTranslation } from "react-i18next";
 import { useSentinelData } from "@/hooks/useSentinelData";
 
-const TYPE_LABELS: Record<string, string> = {
-  military_movement: "Military Movement",
-  road_closure: "Road Closure",
-  market_closure: "Market Closure",
-  displacement: "Displacement",
-  recruitment: "Recruitment",
-  governance_disruption: "Gov. Disruption",
-  other: "Other",
+const TYPE_KEYS: Record<string, string> = {
+  military_movement: "sentinel.military_movement",
+  road_closure: "sentinel.road_closure",
+  market_closure: "sentinel.market_closure",
+  displacement: "sentinel.displacement",
+  recruitment: "sentinel.recruitment",
+  governance_disruption: "sentinel.governance_disruption",
+  other: "sentinel.other",
 };
 
 export function SentinelFeed() {
@@ -35,7 +35,7 @@ export function SentinelFeed() {
     <footer className="hud-panel border-t border-white/10 h-8 flex items-center px-4 z-50 text-[10px] font-mono uppercase tracking-widest text-white/60">
       <div className="flex items-center space-x-2 mr-6 text-white flex-shrink-0">
         <i className="fas fa-eye text-alert-safe" />
-        <span className="font-bold">Community OBS (7D): {total}</span>
+        <span className="font-bold">{t("sentinel.community_obs_7d")} {total}</span>
       </div>
       <div className="flex-1 overflow-hidden relative">
         <div className="flex space-x-8 whitespace-nowrap" style={{ animation: "marquee 20s linear infinite" }}>
@@ -44,7 +44,7 @@ export function SentinelFeed() {
               <span className={agg.observation_type === "displacement" || agg.observation_type === "military_movement" ? "text-alert-critical" : "text-alert-elevated"}>
                 &#9642;
               </span>{" "}
-              {TYPE_LABELS[agg.observation_type] || agg.observation_type}: {agg.count}
+              {t(TYPE_KEYS[agg.observation_type] || agg.observation_type)}: {agg.count}
             </span>
           ))}
         </div>

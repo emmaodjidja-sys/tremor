@@ -10,7 +10,13 @@
     "logout": "Log out",
     "pipeline_healthy": "Pipeline healthy",
     "pipeline_stale": "Pipeline stale",
-    "offline": "Offline"
+    "offline": "Offline",
+    "session": "SESSION:",
+    "status": "STATUS:",
+    "connected": "CONNECTED",
+    "disconnected": "OFFLINE",
+    "zulu": "ZULU",
+    "operator": "OPERATOR"
   },
   "login": {
     "title": "Sign in to TREMOR",
@@ -25,7 +31,10 @@
     "error_mfa": "Invalid verification code",
     "error_inactive": "Account is inactive. Contact your administrator.",
     "demo_mode": "Enter demo mode",
-    "auth_notice": "Authorized personnel only. All sessions are logged."
+    "auth_notice": "Authorized personnel only. All sessions are logged.",
+    "brand": "TREMOR",
+    "subtitle": "Overwatch Command // Secure Access",
+    "classification": "Classification: Restricted // All Access Logged"
   },
   "onboarding": {
     "skip": "Skip for now",
@@ -63,7 +72,8 @@
     "detected": "Detected",
     "types": "{{count}} event types converging",
     "novel": "Novel combination",
-    "spillover": "Spillover risk in {{count}} districts"
+    "spillover": "Spillover risk in {{count}} districts",
+    "select_alert": "Select an alert"
   },
   "alert_detail": {
     "back": "Back to dashboard",
@@ -96,7 +106,13 @@
   },
   "alert_card": {
     "types_count": "{{count}} types",
-    "spillover_count": "+{{count}} spillover"
+    "spillover_count": "+{{count}} spillover",
+    "types_label": "Types",
+    "novel": "NOVEL",
+    "spill": "SPILL",
+    "condition_red": "CONDITION RED",
+    "caution": "CAUTION",
+    "nominal": "NOMINAL"
   },
   "threshold": {
     "watch": "Watch",
@@ -111,6 +127,60 @@
     "elevated_scenario": "At this level, you would have received ~15 alerts — focused on districts with sustained escalation patterns.",
     "high_scenario": "At this level, you would have received ~6 alerts — only when multiple strong signals converge.",
     "critical_scenario": "At this level, you would have received ~2 alerts — only the most severe compound threats."
+  },
+  "dossier": {
+    "target_dossier": "Target Dossier",
+    "system_assessment": "System Assessment",
+    "condition_red": "CONDITION RED",
+    "condition_amber": "CONDITION AMBER",
+    "condition_green": "CONDITION GREEN",
+    "operational_meaning": "Operational Meaning",
+    "recommended_actions": "Recommended Actions",
+    "decision_brief": "Decision Brief //",
+    "telemetry_data": "Telemetry Data",
+    "co_occurring_types": "Co-occurring Types",
+    "baseline_multiplier": "Baseline Multiplier",
+    "probability": "Probability",
+    "surprise": "Surprise",
+    "spillover_vectors": "Spillover Vectors",
+    "intel_fresh": "INTEL FRESH:",
+    "geo": "GEO //",
+    "expires": "EXPIRES:",
+    "meaning_strategic": "Requires policy-level decision. Engage leadership.",
+    "meaning_concurrent": "Violence ongoing. Adapt operations immediately.",
+    "meaning_prospective": "Early signal detected. Prepare contingency plans.",
+    "action_strategic_1": "Convene leadership review",
+    "action_strategic_2": "Assess programme exposure in affected districts",
+    "action_strategic_3": "Prepare stakeholder communication",
+    "action_concurrent_1": "Review field staff locations immediately",
+    "action_concurrent_2": "Activate emergency communication tree",
+    "action_concurrent_3": "Consider temporary programme modifications",
+    "action_prospective_1": "Update contingency plans for affected area",
+    "action_prospective_2": "Increase monitoring frequency",
+    "action_prospective_3": "Pre-position response resources",
+    "surprise_high": "Highly anomalous — rarely observed combination",
+    "surprise_medium": "Unusual pattern — elevated monitoring recommended",
+    "surprise_low": "Within historical norms"
+  },
+  "system": {
+    "classification_banner": "Unclassified // For Official Use Only",
+    "pipeline_healthy": "Pipeline Healthy",
+    "pipeline_degraded": "Pipeline Degraded"
+  },
+  "sentinel": {
+    "community_obs_7d": "Community OBS (7D):",
+    "military_movement": "Military Movement",
+    "road_closure": "Road Closure",
+    "market_closure": "Market Closure",
+    "displacement": "Displacement",
+    "recruitment": "Recruitment",
+    "governance_disruption": "Gov. Disruption",
+    "other": "Other"
+  },
+  "map": {
+    "active": "active //",
+    "countries": "countries",
+    "severity": "Severity"
   },
   "common": {
     "loading": "Loading...",

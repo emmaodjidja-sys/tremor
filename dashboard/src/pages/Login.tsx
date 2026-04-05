@@ -309,10 +309,10 @@ export function Login() {
         {/* Branding */}
         <div className="mb-12 text-center">
           <h1 className="font-black tracking-[0.3em] text-2xl text-white uppercase font-mono">
-            TREMOR
+            {t("login.brand")}
           </h1>
           <p className="mt-3 text-[10px] font-mono uppercase tracking-[0.2em] text-white/50">
-            Overwatch Command // Secure Access
+            {t("login.subtitle")}
           </p>
         </div>
 
@@ -375,7 +375,7 @@ export function Login() {
         </form>
 
         <p className="mt-12 text-center text-[9px] font-mono uppercase tracking-widest text-white/30">
-          Classification: Restricted // All Access Logged
+          {t("login.classification")}
         </p>
       </div>
     </div>

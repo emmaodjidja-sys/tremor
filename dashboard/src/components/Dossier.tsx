@@ -15,10 +15,10 @@ export function Dossier({ alert }: Props) {
   const severityColor = isCritical ? "alert-critical" : isHigh ? "alert-elevated" : "alert-elevated";
 
   const conditionLabel = trafficLight.color === "RED"
-    ? "CONDITION RED"
+    ? t("dossier.condition_red")
     : trafficLight.color === "AMBER"
-    ? "CONDITION AMBER"
-    : "CONDITION GREEN";
+    ? t("dossier.condition_amber")
+    : t("dossier.condition_green");
 
   const conditionColor = trafficLight.color === "RED"
     ? "text-alert-critical"
@@ -46,15 +46,15 @@ export function Dossier({ alert }: Props) {
   const tagColor = functionTag === "STRATEGIC" ? "text-alert-critical" : functionTag === "CONCURRENT" ? "text-alert-elevated" : "text-alert-safe";
 
   const actions: Record<string, string[]> = {
-    STRATEGIC: ["Convene leadership review", "Assess programme exposure in affected districts", "Prepare stakeholder communication"],
-    CONCURRENT: ["Review field staff locations immediately", "Activate emergency communication tree", "Consider temporary programme modifications"],
-    PROSPECTIVE: ["Update contingency plans for affected area", "Increase monitoring frequency", "Pre-position response resources"],
+    STRATEGIC: [t("dossier.action_strategic_1"), t("dossier.action_strategic_2"), t("dossier.action_strategic_3")],
+    CONCURRENT: [t("dossier.action_concurrent_1"), t("dossier.action_concurrent_2"), t("dossier.action_concurrent_3")],
+    PROSPECTIVE: [t("dossier.action_prospective_1"), t("dossier.action_prospective_2"), t("dossier.action_prospective_3")],
   };
 
   const meanings: Record<string, string> = {
-    STRATEGIC: "Requires policy-level decision. Engage leadership.",
-    CONCURRENT: "Violence ongoing. Adapt operations immediately.",
-    PROSPECTIVE: "Early signal detected. Prepare contingency plans.",
+    STRATEGIC: t("dossier.meaning_strategic"),
+    CONCURRENT: t("dossier.meaning_concurrent"),
+    PROSPECTIVE: t("dossier.meaning_prospective"),
   };
 
   return (
@@ -64,7 +64,7 @@ export function Dossier({ alert }: Props) {
         <div className="flex justify-between items-end mb-2">
           <div>
             <div className="text-[10px] font-mono text-white/40 uppercase tracking-[0.3em] mb-1">
-              Target Dossier
+              {t("dossier.target_dossier")}
             </div>
             <h1 className="text-2xl font-black tracking-tight">
               {alert.admin2.toUpperCase()}{" "}
@@ -76,19 +76,19 @@ export function Dossier({ alert }: Props) {
           <div className="text-right">
             <div className="text-[10px] font-mono text-white/40">{detectedDate}</div>
             {expiresDate && (
-              <div className={`text-[10px] font-mono text-${severityColor}`}>EXPIRES: {expiresDate}</div>
+              <div className={`text-[10px] font-mono text-${severityColor}`}>{t("dossier.expires")} {expiresDate}</div>
             )}
           </div>
         </div>
         {/* Data freshness + geo coordinates */}
         <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/5">
           <div className="flex items-center space-x-3 text-[9px] font-mono text-white/30">
-            <span>GEO // {alert.geo_key}</span>
+            <span>{t("dossier.geo")} {alert.geo_key}</span>
           </div>
           <div className="flex items-center space-x-2 text-[9px] font-mono">
             <span className="text-alert-safe">
               <i className="fas fa-database mr-1" />
-              INTEL FRESH: {Math.max(0, Math.floor((Date.now() - new Date(alert.detected_at).getTime()) / (1000 * 60 * 60)))}h
+              {t("dossier.intel_fresh")} {Math.max(0, Math.floor((Date.now() - new Date(alert.detected_at).getTime()) / (1000 * 60 * 60)))}h
             </span>
           </div>
         </div>
@@ -109,7 +109,7 @@ export function Dossier({ alert }: Props) {
           </div>
           <div className="relative z-10">
             <div className={`text-[10px] font-mono uppercase tracking-widest mb-2 ${conditionColor}`}>
-              System Assessment
+              {t("dossier.system_assessment")}
             </div>
             <div className="flex items-center space-x-3 mb-2">
               <div className={`w-3 h-3 rounded-full ${dotGlow}`} />
@@ -128,17 +128,17 @@ export function Dossier({ alert }: Props) {
           <div className="flex items-center space-x-2">
             <i className="fas fa-bolt text-white/30 text-xs" />
             <h3 className="font-mono text-[10px] text-white/50 uppercase tracking-[0.2em]">
-              Decision Brief // {functionTag}
+              {t("dossier.decision_brief")} {functionTag}
             </h3>
           </div>
           <div className="bg-tactical-800 border border-white/10 rounded-lg p-4">
             <div className={`text-[10px] font-mono mb-1 uppercase tracking-widest ${tagColor}`}>
-              Operational Meaning
+              {t("dossier.operational_meaning")}
             </div>
             <p className="text-white font-medium text-lg mb-4">{meanings[functionTag]}</p>
 
             <div className="text-[10px] font-mono text-white/40 mb-2 uppercase tracking-widest border-t border-white/10 pt-4">
-              Recommended Actions
+              {t("dossier.recommended_actions")}
             </div>
             <ul className="space-y-2 text-sm text-white/70">
               {actions[functionTag].map((action, i) => (
@@ -155,13 +155,13 @@ export function Dossier({ alert }: Props) {
           <div className="flex items-center space-x-2">
             <i className="fas fa-chart-line text-white/30 text-xs" />
             <h3 className="font-mono text-[10px] text-white/50 uppercase tracking-[0.2em]">
-              Telemetry Data
+              {t("dossier.telemetry_data")}
             </h3>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div className="bg-tactical-800 border border-white/5 rounded p-3">
-              <div className="text-[10px] font-mono text-white/40 uppercase mb-1">Co-occurring Types</div>
+              <div className="text-[10px] font-mono text-white/40 uppercase mb-1">{t("dossier.co_occurring_types")}</div>
               <div className="text-3xl font-black font-mono">{alert.composite_types}</div>
               <div className="mt-2 text-[9px] text-white/40 font-mono leading-tight uppercase">
                 {alert.composite_types_list.map((type, i) => (
@@ -172,7 +172,7 @@ export function Dossier({ alert }: Props) {
 
             <div className="space-y-3">
               <div className="bg-tactical-800 border border-white/5 rounded p-3" style={isCritical ? { borderColor: "rgba(255,42,42,0.2)" } : {}}>
-                <div className="text-[10px] font-mono text-white/40 uppercase mb-1">Baseline Multiplier</div>
+                <div className="text-[10px] font-mono text-white/40 uppercase mb-1">{t("dossier.baseline_multiplier")}</div>
                 <div className={`text-3xl font-black font-mono ${isCritical ? "text-alert-critical" : ""}`}>
                   {alert.baseline_multiplier !== null ? alert.baseline_multiplier.toFixed(1) : "--"}
                   <span className={`text-lg ${isCritical ? "text-alert-critical/50" : "text-white/30"}`}>x</span>
@@ -192,28 +192,28 @@ export function Dossier({ alert }: Props) {
               </div>
               <div className="bg-tactical-800 border border-white/5 rounded p-3 flex justify-between items-center">
                 <div>
-                  <div className="text-[10px] font-mono text-white/40 uppercase mb-1">Probability</div>
+                  <div className="text-[10px] font-mono text-white/40 uppercase mb-1">{t("dossier.probability")}</div>
                   <div className="text-xl font-black font-mono">
                     {alert.empirical_probability !== null ? `${(alert.empirical_probability * 100).toFixed(1)}%` : "--"}
                   </div>
                 </div>
                 {alert.surprise_score !== null && (
                   <div className="text-right">
-                    <div className="text-[10px] font-mono text-white/40 uppercase mb-1">Surprise</div>
+                    <div className="text-[10px] font-mono text-white/40 uppercase mb-1">{t("dossier.surprise")}</div>
                     <div className={`text-xs font-black font-mono px-1 rounded border ${
                       alert.is_novel
                         ? "bg-alert-elevated/20 text-alert-elevated border-alert-elevated/30"
                         : "text-white/60 border-white/20"
                     }`}>
-                      {alert.surprise_score.toFixed(2)}{alert.is_novel ? " NOVEL" : ""}
+                      {alert.surprise_score.toFixed(2)}{alert.is_novel ? ` ${t("alert_card.novel")}` : ""}
                     </div>
                     {alert.surprise_score !== null && (
                       <div className="text-[9px] font-mono text-white/40 mt-1">
                         {alert.surprise_score >= 0.8
-                          ? "Highly anomalous — rarely observed combination"
+                          ? t("dossier.surprise_high")
                           : alert.surprise_score >= 0.6
-                          ? "Unusual pattern — elevated monitoring recommended"
-                          : "Within historical norms"}
+                          ? t("dossier.surprise_medium")
+                          : t("dossier.surprise_low")}
                       </div>
                     )}
                   </div>
@@ -226,7 +226,7 @@ export function Dossier({ alert }: Props) {
         {/* Spillover Vectors */}
         {alert.spillover_districts.length > 0 && (
           <div className="space-y-2">
-            <h3 className="font-mono text-[10px] text-white/50 uppercase tracking-[0.2em]">Spillover Vectors</h3>
+            <h3 className="font-mono text-[10px] text-white/50 uppercase tracking-[0.2em]">{t("dossier.spillover_vectors")}</h3>
             <div className="flex space-x-2">
               {alert.spillover_districts.map((d) => (
                 <div

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useCallback, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { MapContainer, TileLayer, GeoJSON, useMap, CircleMarker, Polyline } from "react-leaflet";
 import type { FeatureCollection, Feature } from "geojson";
 import L from "leaflet";
@@ -90,6 +91,7 @@ function severityRank(s: string): number {
 }
 
 export function DistrictMap({ alerts, selectedAlertId, onSelectAlert, boundaries }: Props) {
+  const { t } = useTranslation();
   const geoJsonRef = useRef<L.GeoJSON | null>(null);
   const [alertCentroids, setAlertCentroids] = useState<Map<string, [number, number]>>(new Map());
 
@@ -262,13 +264,13 @@ export function DistrictMap({ alerts, selectedAlertId, onSelectAlert, boundaries
       {/* Alert count overlay */}
       <div className="absolute top-3 left-3 z-[1000] hud-panel px-3 py-1.5 rounded">
         <span className="text-[10px] font-mono text-white/60 uppercase tracking-widest">
-          {alerts.length} active // {new Set(alerts.map((a) => a.country)).size} countries
+          {alerts.length} {t("map.active")} {new Set(alerts.map((a) => a.country)).size} {t("map.countries")}
         </span>
       </div>
 
       {/* Severity legend */}
       <div className="absolute bottom-3 left-3 z-[1000] hud-panel p-2.5 rounded">
-        <p className="text-[8px] font-mono tracking-widest text-white/40 uppercase mb-1.5">Severity</p>
+        <p className="text-[8px] font-mono tracking-widest text-white/40 uppercase mb-1.5">{t("map.severity")}</p>
         <div className="space-y-1">
           {(["critical", "high", "elevated", "watch"] as const).map((s) => (
             <div key={s} className="flex items-center gap-2">

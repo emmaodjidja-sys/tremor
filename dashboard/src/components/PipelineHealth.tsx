@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { supabase } from "@/lib/supabase";
 
 export function PipelineHealth() {
+  const { t } = useTranslation();
   const [staleDays, setStaleDays] = useState<number | null>(null);
 
   useEffect(() => {
@@ -30,7 +32,7 @@ export function PipelineHealth() {
     <div className="flex items-center space-x-2 text-[10px] font-mono uppercase tracking-widest">
       <div className={`w-2 h-2 rounded-full ${isStale ? "bg-alert-critical" : "bg-alert-safe"} animate-pulse`} />
       <span className={isStale ? "text-alert-critical" : "text-alert-safe"}>
-        {isStale ? "Pipeline Degraded" : "Pipeline Healthy"}
+        {isStale ? t("system.pipeline_degraded") : t("system.pipeline_healthy")}
       </span>
     </div>
   );

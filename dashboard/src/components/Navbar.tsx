@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { signOut } from "@/lib/auth";
 import { useUserStore } from "@/stores/userStore";
 import { PipelineHealth } from "./PipelineHealth";
 
 export function Navbar() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { user, clear } = useUserStore();
   const [time, setTime] = useState(getZuluTime());
@@ -41,9 +43,9 @@ export function Navbar() {
 
       <div className="flex items-center space-x-6 text-[10px] font-mono text-white/50">
         <div className="flex space-x-4">
-          <span>SESSION: {uptime}</span>
-          <span>STATUS: {navigator.onLine ? "CONNECTED" : "OFFLINE"}</span>
-          <span className="text-white font-bold">{time} ZULU</span>
+          <span>{t("nav.session")} {uptime}</span>
+          <span>{t("nav.status")} {navigator.onLine ? t("nav.connected") : t("nav.disconnected")}</span>
+          <span className="text-white font-bold">{time} {t("nav.zulu")}</span>
         </div>
         <div className="h-4 w-px bg-white/20" />
         <button onClick={handleLogout} className="flex items-center space-x-2 text-white hover:text-white/70 transition-colors">
@@ -51,7 +53,7 @@ export function Navbar() {
             <i className="fas fa-user text-xs" />
           </div>
           <span className="font-sans font-bold text-xs uppercase tracking-wider">
-            {user?.name ? formatName(user.name) : "OPERATOR"}
+            {user?.name ? formatName(user.name) : t("nav.operator")}
           </span>
         </button>
       </div>

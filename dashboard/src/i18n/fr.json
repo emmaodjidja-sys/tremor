@@ -10,7 +10,13 @@
     "logout": "Déconnexion",
     "pipeline_healthy": "Pipeline actif",
     "pipeline_stale": "Pipeline inactif",
-    "offline": "Hors ligne"
+    "offline": "Hors ligne",
+    "session": "[FR] SESSION:",
+    "status": "[FR] STATUS:",
+    "connected": "[FR] CONNECTED",
+    "disconnected": "[FR] OFFLINE",
+    "zulu": "[FR] ZULU",
+    "operator": "[FR] OPERATOR"
   },
   "login": {
     "title": "Connexion à TREMOR",
@@ -25,7 +31,10 @@
     "error_mfa": "Code de vérification invalide",
     "error_inactive": "[FR] Account is inactive. Contact your administrator.",
     "demo_mode": "[FR] Enter demo mode",
-    "auth_notice": "[FR] Authorized personnel only. All sessions are logged."
+    "auth_notice": "[FR] Authorized personnel only. All sessions are logged.",
+    "brand": "TREMOR",
+    "subtitle": "[FR] Overwatch Command // Secure Access",
+    "classification": "[FR] Classification: Restricted // All Access Logged"
   },
   "onboarding": {
     "skip": "Passer",
@@ -63,7 +72,8 @@
     "detected": "Détecté",
     "types": "{{count}} types d'événements convergents",
     "novel": "Combinaison inédite",
-    "spillover": "Risque de débordement dans {{count}} districts"
+    "spillover": "Risque de débordement dans {{count}} districts",
+    "select_alert": "[FR] Select an alert"
   },
   "alert_detail": {
     "back": "Retour au tableau de bord",
@@ -96,7 +106,13 @@
   },
   "alert_card": {
     "types_count": "[FR] {{count}} types",
-    "spillover_count": "[FR] +{{count}} spillover"
+    "spillover_count": "[FR] +{{count}} spillover",
+    "types_label": "[FR] Types",
+    "novel": "[FR] NOVEL",
+    "spill": "[FR] SPILL",
+    "condition_red": "[FR] CONDITION RED",
+    "caution": "[FR] CAUTION",
+    "nominal": "[FR] NOMINAL"
   },
   "threshold": {
     "watch": "Surveillance",
@@ -111,6 +127,60 @@
     "elevated_scenario": "[FR] At this level, you would have received ~15 alerts — focused on districts with sustained escalation patterns.",
     "high_scenario": "[FR] At this level, you would have received ~6 alerts — only when multiple strong signals converge.",
     "critical_scenario": "[FR] At this level, you would have received ~2 alerts — only the most severe compound threats."
+  },
+  "dossier": {
+    "target_dossier": "[FR] Target Dossier",
+    "system_assessment": "[FR] System Assessment",
+    "condition_red": "[FR] CONDITION RED",
+    "condition_amber": "[FR] CONDITION AMBER",
+    "condition_green": "[FR] CONDITION GREEN",
+    "operational_meaning": "[FR] Operational Meaning",
+    "recommended_actions": "[FR] Recommended Actions",
+    "decision_brief": "[FR] Decision Brief //",
+    "telemetry_data": "[FR] Telemetry Data",
+    "co_occurring_types": "[FR] Co-occurring Types",
+    "baseline_multiplier": "[FR] Baseline Multiplier",
+    "probability": "[FR] Probability",
+    "surprise": "[FR] Surprise",
+    "spillover_vectors": "[FR] Spillover Vectors",
+    "intel_fresh": "[FR] INTEL FRESH:",
+    "geo": "[FR] GEO //",
+    "expires": "[FR] EXPIRES:",
+    "meaning_strategic": "[FR] Requires policy-level decision. Engage leadership.",
+    "meaning_concurrent": "[FR] Violence ongoing. Adapt operations immediately.",
+    "meaning_prospective": "[FR] Early signal detected. Prepare contingency plans.",
+    "action_strategic_1": "[FR] Convene leadership review",
+    "action_strategic_2": "[FR] Assess programme exposure in affected districts",
+    "action_strategic_3": "[FR] Prepare stakeholder communication",
+    "action_concurrent_1": "[FR] Review field staff locations immediately",
+    "action_concurrent_2": "[FR] Activate emergency communication tree",
+    "action_concurrent_3": "[FR] Consider temporary programme modifications",
+    "action_prospective_1": "[FR] Update contingency plans for affected area",
+    "action_prospective_2": "[FR] Increase monitoring frequency",
+    "action_prospective_3": "[FR] Pre-position response resources",
+    "surprise_high": "[FR] Highly anomalous — rarely observed combination",
+    "surprise_medium": "[FR] Unusual pattern — elevated monitoring recommended",
+    "surprise_low": "[FR] Within historical norms"
+  },
+  "system": {
+    "classification_banner": "[FR] Unclassified // For Official Use Only",
+    "pipeline_healthy": "[FR] Pipeline Healthy",
+    "pipeline_degraded": "[FR] Pipeline Degraded"
+  },
+  "sentinel": {
+    "community_obs_7d": "[FR] Community OBS (7D):",
+    "military_movement": "[FR] Military Movement",
+    "road_closure": "[FR] Road Closure",
+    "market_closure": "[FR] Market Closure",
+    "displacement": "[FR] Displacement",
+    "recruitment": "[FR] Recruitment",
+    "governance_disruption": "[FR] Gov. Disruption",
+    "other": "[FR] Other"
+  },
+  "map": {
+    "active": "[FR] active //",
+    "countries": "[FR] countries",
+    "severity": "[FR] Severity"
   },
   "common": {
     "loading": "Chargement...",

@@ -69,16 +69,16 @@ export function AlertCard({ alert, isSelected, onSelect }: Props) {
 
       <div className="pl-2 mt-3 flex space-x-3 text-[10px] font-mono">
         <span className={`${severityColor} border ${borderColor} px-1`}>
-          {alert.composite_types} Types
+          {alert.composite_types} {t("alert_card.types_label")}
         </span>
         {alert.surprise_score !== null && (
           <span className={`${alert.is_novel ? "text-alert-elevated border border-alert-elevated/30" : "text-white/70 border border-white/20"} px-1`}>
-            {alert.surprise_score.toFixed(2)}{alert.is_novel ? " NOVEL" : ""}
+            {alert.surprise_score.toFixed(2)}{alert.is_novel ? ` ${t("alert_card.novel")}` : ""}
           </span>
         )}
         {alert.spillover_districts.length > 0 && (
           <span className="text-alert-elevated/70 border border-alert-elevated/20 px-1">
-            +{alert.spillover_districts.length} SPILL
+            +{alert.spillover_districts.length} {t("alert_card.spill")}
           </span>
         )}
       </div>
@@ -90,7 +90,7 @@ export function AlertCard({ alert, isSelected, onSelect }: Props) {
           : "bg-alert-safe"
         }`} />
         <span className="text-[9px] font-mono text-white/40 uppercase">
-          {trafficLight.color === "RED" ? "CONDITION RED" : trafficLight.color === "AMBER" ? "CAUTION" : "NOMINAL"}
+          {trafficLight.color === "RED" ? t("alert_card.condition_red") : trafficLight.color === "AMBER" ? t("alert_card.caution") : t("alert_card.nominal")}
         </span>
       </div>
     </button>
