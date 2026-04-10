@@ -57,29 +57,62 @@ function FlyToSelected({
     const selectedAlert = alerts.find((a) => a.id === selectedAlertId);
     if (!selectedAlert) return;
 
-    geoJsonRef.current.eachLayer((layer) => {
-      const feature = (layer as L.GeoJSON & { feature: Feature }).feature;
-      if (feature?.properties?.geo_key === selectedAlert.geo_key) {
-        const bounds = (layer as L.Polygon).getBounds();
-        map.flyToBounds(bounds, { padding: [80, 80], duration: 0.4, maxZoom: 8 });
-        (layer as L.Path).setStyle({
-          weight: 2,
-          color: SEVERITY_FILL[selectedAlert.severity],
-          fillOpacity: 0.6,
-        });
-      } else {
+    let cancelled = false;
+
+    // Re-style every layer synchronously (safe — no projection math).
+    const restyleAll = () => {
+      geoJsonRef.current?.eachLayer((layer) => {
+        const feature = (layer as L.GeoJSON & { feature: Feature }).feature;
         const key = feature?.properties?.geo_key as string | undefined;
-        const alert = key ? alerts.find((a) => a.geo_key === key) : undefined;
-        if (alert) {
+        if (key === selectedAlert.geo_key) {
           (layer as L.Path).setStyle({
-            fillColor: SEVERITY_FILL[alert.severity],
-            fillOpacity: alert.severity === "critical" ? 0.5 : 0.3,
-            color: "rgba(255,255,255,0.1)",
-            weight: 0.5,
+            weight: 2,
+            color: SEVERITY_FILL[selectedAlert.severity],
+            fillOpacity: 0.6,
           });
+        } else {
+          const alert = key ? alerts.find((a) => a.geo_key === key) : undefined;
+          if (alert) {
+            (layer as L.Path).setStyle({
+              fillColor: SEVERITY_FILL[alert.severity],
+              fillOpacity: alert.severity === "critical" ? 0.5 : 0.3,
+              color: "rgba(255,255,255,0.1)",
+              weight: 0.5,
+            });
+          }
         }
+      });
+    };
+
+    restyleAll();
+
+    // Fly to the matched layer — but only once the map container has a
+    // valid size. On first mount (especially in demo mode where alerts are
+    // available synchronously) the container can still be 0×0, which makes
+    // Leaflet's flyToBounds produce (NaN, NaN) LatLngs and crash.
+    const tryFly = () => {
+      if (cancelled || !geoJsonRef.current) return;
+      const size = map.getSize();
+      if (size.x === 0 || size.y === 0) {
+        // Not laid out yet — nudge and retry next frame.
+        map.invalidateSize();
+        requestAnimationFrame(tryFly);
+        return;
       }
-    });
+      let targetBounds: L.LatLngBounds | null = null;
+      geoJsonRef.current.eachLayer((layer) => {
+        const feature = (layer as L.GeoJSON & { feature: Feature }).feature;
+        if (feature?.properties?.geo_key === selectedAlert.geo_key) {
+          targetBounds = (layer as L.Polygon).getBounds();
+        }
+      });
+      if (targetBounds && (targetBounds as L.LatLngBounds).isValid()) {
+        map.flyToBounds(targetBounds, { padding: [80, 80], duration: 0.4, maxZoom: 8 });
+      }
+    };
+
+    const raf = requestAnimationFrame(tryFly);
+    return () => { cancelled = true; cancelAnimationFrame(raf); };
   }, [selectedAlertId, alerts, map, geoJsonRef]);
 
   return null;

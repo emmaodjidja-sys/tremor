@@ -5,7 +5,11 @@ import { signOut } from "@/lib/auth";
 import { useUserStore } from "@/stores/userStore";
 import { PipelineHealth } from "./PipelineHealth";
 
-export function Navbar() {
+interface NavbarProps {
+  onOpenPreferences?: () => void;
+}
+
+export function Navbar({ onOpenPreferences }: NavbarProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { user, clear } = useUserStore();
@@ -48,13 +52,20 @@ export function Navbar() {
           <span className="text-white font-bold">{time} {t("nav.zulu")}</span>
         </div>
         <div className="h-4 w-px bg-white/20" />
-        <button onClick={handleLogout} className="flex items-center space-x-2 text-white hover:text-white/70 transition-colors">
+        <button
+          onClick={onOpenPreferences}
+          className="flex items-center space-x-2 text-white hover:text-white/70 transition-colors"
+          title={t("nav.settings")}
+        >
           <div className="w-6 h-6 bg-white/10 flex items-center justify-center border border-white/20">
             <i className="fas fa-user text-xs" />
           </div>
           <span className="font-sans font-bold text-xs uppercase tracking-wider">
             {user?.name ? formatName(user.name) : t("nav.operator")}
           </span>
+        </button>
+        <button onClick={handleLogout} className="text-white/30 hover:text-white/60 transition-colors text-[9px] font-mono uppercase tracking-widest">
+          {t("nav.logout")}
         </button>
       </div>
     </header>

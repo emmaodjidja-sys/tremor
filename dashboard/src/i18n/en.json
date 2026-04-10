@@ -182,6 +182,20 @@
     "countries": "countries",
     "severity": "Severity"
   },
+  "prefs": {
+    "title": "Operator Preferences",
+    "onboarding_title": "Configure Your Scope",
+    "onboarding_desc": "Select the countries and alert threshold for your operational area. The dashboard will filter to your scope.",
+    "country_scope": "Country Scope",
+    "no_countries": "Select at least one country to receive alerts",
+    "severity_threshold": "Severity Threshold",
+    "briefing_type": "Briefing Type",
+    "advanced": "Advanced Parameters",
+    "risk_tolerance": "Risk Tolerance",
+    "pause_cost": "Programme Pause Cost",
+    "cancel": "Cancel",
+    "apply": "Apply"
+  },
   "common": {
     "loading": "Loading...",
     "error": "Something went wrong",

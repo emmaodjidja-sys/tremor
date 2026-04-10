@@ -8,16 +8,29 @@ import { DistrictMap } from "@/components/DistrictMap";
 import { Dossier } from "@/components/Dossier";
 import { SentinelFeed } from "@/components/SentinelFeed";
 import { ClassificationBanner } from "@/components/ClassificationBanner";
+import { PreferencesDrawer } from "@/components/PreferencesDrawer";
+import { useUserStore } from "@/stores/userStore";
 import type { FeatureCollection } from "geojson";
 
 export function Dashboard() {
   const { t } = useTranslation();
   const { alerts } = useAlerts();
   const { selectedAlertId, selectAlert } = useAlertStore();
+  const { user } = useUserStore();
   const [boundaries, setBoundaries] = useState<FeatureCollection | null>(null);
   const [scanlines, setScanlines] = useState(true);
   const [mobileView, setMobileView] = useState<"map" | "alerts" | "dossier">("map");
+  const [prefsOpen, setPrefsOpen] = useState(false);
+  const [onboardingShown, setOnboardingShown] = useState(false);
   const cardRefs = useRef<Map<string, HTMLDivElement>>(new Map());
+
+  // Auto-open drawer for onboarding
+  useEffect(() => {
+    if (user && !user.onboarding_complete && !onboardingShown) {
+      setPrefsOpen(true);
+      setOnboardingShown(true);
+    }
+  }, [user, onboardingShown]);
 
   useEffect(() => {
     fetch("/boundaries.json")
@@ -81,7 +94,12 @@ export function Dashboard() {
       {scanlines && <div className="scanlines" />}
 
       <ClassificationBanner />
-      <Navbar />
+      <Navbar onOpenPreferences={() => setPrefsOpen(true)} />
+      <PreferencesDrawer
+        open={prefsOpen}
+        onClose={() => setPrefsOpen(false)}
+        isOnboarding={!user?.onboarding_complete}
+      />
 
       {/* Mobile tab bar — visible only on small screens */}
       <div className="lg:hidden flex border-b border-white/10 bg-tactical-900">

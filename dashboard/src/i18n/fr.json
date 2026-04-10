@@ -182,6 +182,20 @@
     "countries": "[FR] countries",
     "severity": "[FR] Severity"
   },
+  "prefs": {
+    "title": "Préférences opérateur",
+    "onboarding_title": "Configurer votre périmètre",
+    "onboarding_desc": "Sélectionnez les pays et le seuil d'alerte pour votre zone opérationnelle. Le tableau de bord s'adaptera à votre périmètre.",
+    "country_scope": "Périmètre pays",
+    "no_countries": "Sélectionnez au moins un pays pour recevoir des alertes",
+    "severity_threshold": "Seuil de sévérité",
+    "briefing_type": "Type de briefing",
+    "advanced": "Paramètres avancés",
+    "risk_tolerance": "Tolérance au risque",
+    "pause_cost": "Coût de pause programme",
+    "cancel": "Annuler",
+    "apply": "Appliquer"
+  },
   "common": {
     "loading": "Chargement...",
     "error": "Une erreur est survenue",

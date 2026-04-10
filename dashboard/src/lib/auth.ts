@@ -49,3 +49,24 @@ export async function fetchUserPreferences(userId: string): Promise<UserPreferen
   if (error) return null;
   return data;
 }
+
+export async function updateUserPreferences(
+  userId: string,
+  prefs: Partial<UserPreferences>,
+): Promise<UserPreferences | null> {
+  const { data, error } = await supabase
+    .from("user_preferences")
+    .upsert({ user_id: userId, ...prefs }, { onConflict: "user_id" })
+    .select()
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+export async function completeOnboarding(userId: string): Promise<void> {
+  const { error } = await supabase
+    .from("users")
+    .update({ onboarding_complete: true })
+    .eq("id", userId);
+  if (error) throw error;
+}
