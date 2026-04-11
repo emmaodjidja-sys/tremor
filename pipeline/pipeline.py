@@ -23,6 +23,9 @@ from src.analysis.actor_profiles import (
     build_actor_weekly, compute_tactical_profiles,
     compute_jnim_ratios, compute_signal_by_actor,
 )
+from src.analysis.panel_regression import (
+    build_panel_df, estimate_panel_regression,
+)
 
 
 def run(acled_path):
@@ -91,6 +94,21 @@ def run(acled_path):
     )
     print(f"  Ident sweep N=2: lift={ident_result['ident_robustness'][2]['lift']:.2f}x, "
           f"flagged={ident_result['ident_robustness'][2]['flagged']} districts")
+
+    # ── STEP 4b: PANEL REGRESSION (C4) ──────────────────────────
+    print("\n[4b/8] Running Poisson PPML panel regression (C4)...")
+    panel_df = build_panel_df(weekly, composite, outcome_incl, COUNTRIES)
+    panel_result = estimate_panel_regression(panel_df)
+    print(f"  beta (is_composite) = {panel_result['beta']}")
+    print(f"  SE (cluster-robust) = {panel_result['se']}")
+    print(f"  p-value             = {panel_result['p_value']}")
+    print(f"  IRR (exp(beta))     = {panel_result['irr']}")
+    print(f"  95% CI              = [{panel_result['ci_lo']}, {panel_result['ci_hi']}]")
+    print(f"  N = {panel_result['n']}, clusters = {panel_result['n_clusters']}")
+    print(f"  pseudo R²           = {panel_result['pseudo_r2']}")
+    print(f"  ┌─────────────────────────────────────────────────────┐")
+    print(f"  │ TEMPORAL SIGNAL STATUS: {panel_result['status']:<28}│")
+    print(f"  └─────────────────────────────────────────────────────┘")
 
     # ── STEP 5: EXCLUSIVE SIGNAL TEST ──────────────────────────
     print("\n[5/8] Running exclusive signal test...")
@@ -182,6 +200,7 @@ def run(acled_path):
         },
         "lead_lag_exclusive": {str(k): v for k, v in ll_excl.items()},
         "lead_lag_inclusive": {str(k): v for k, v in ll_incl.items()},
+        "panel_regression_c4": panel_result,
         "exclusive_signal_test": excl_results,
         "sensitivity_threshold": thresh_sens,
         "sensitivity_region": region_sens,
@@ -220,6 +239,8 @@ def run(acled_path):
          all(r["district_id"] > 1.5 for r in region_sens if r["region"] in ["Central Sahel", "Lake Chad Basin", "Coastal"])),
         ("P1.9  Clean baseline ~0.24 (excl)",
          0.20 <= metrics_excl["baseline"] <= 0.28),
+        ("C4    Panel regression: temporal signal CONFIRMED",
+         panel_result.get("status") == "CONFIRMED"),
     ]
 
     passed = 0
