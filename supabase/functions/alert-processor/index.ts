@@ -4,6 +4,10 @@ import { serve } from "https://deno.land/std@0.177.0/http/server.ts";
 const WEBHOOK_SECRET = Deno.env.get("WEBHOOK_SECRET")!;
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const AT_API_KEY = Deno.env.get("AT_API_KEY") || "";
+const AT_USERNAME = Deno.env.get("AT_USERNAME") || "";
+const AT_ADMIN_PHONE = Deno.env.get("AT_ADMIN_PHONE") || "";
+const AT_SENDER_ID = Deno.env.get("AT_SENDER_ID") || "TREMOR";
 
 // M15: Rate limiting — max 20 alerts per hour
 const RATE_LIMIT = 20;
@@ -200,14 +204,27 @@ serve(async (req) => {
       });
     }
 
-    // SMS (CRITICAL only)
-    if (alert.severity === "critical") {
+    // SMS (CRITICAL only) — via Africa's Talking
+    if (alert.severity === "critical" && AT_API_KEY && AT_USERNAME && AT_ADMIN_PHONE) {
+      const smsMessage = `TREMOR CRITICAL: ${alert.admin2}, ${alert.country}. ${alert.composite_types} event types converging. Assessment: ${trafficLight.color}. ${trafficLight.note}`;
       dispatches.push({
         channel: "sms",
-        promise: Promise.resolve({
-          ok: true,
-          error: "SMS: phone not yet configured on user profile",
-        }),
+        promise: fetch("https://api.africastalking.com/version1/messaging", {
+          method: "POST",
+          headers: {
+            apiKey: AT_API_KEY,
+            "Content-Type": "application/x-www-form-urlencoded",
+            Accept: "application/json",
+          },
+          body: new URLSearchParams({
+            username: AT_USERNAME,
+            to: AT_ADMIN_PHONE,
+            message: smsMessage,
+            from: AT_SENDER_ID,
+          }),
+        })
+          .then((r) => ({ ok: r.ok, error: r.ok ? undefined : `AT SMS: ${r.status}` }))
+          .catch((e: Error) => ({ ok: false, error: e.message })),
       });
     }
 
