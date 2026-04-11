@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { supabase } from "@/lib/supabase";
 import { useAlertStore } from "@/stores/alertStore";
 import { useUserStore } from "@/stores/userStore";
@@ -7,10 +7,25 @@ import type { Alert } from "@/lib/types";
 export function useAlerts() {
   const { setAlerts, addAlert, sortedAlerts, alerts: existingAlerts } = useAlertStore();
   const { preferences, user } = useUserStore();
+  const demoAlertsRef = useRef<Alert[] | null>(null);
+
+  // Capture the full demo alert set on first load so we can re-filter
+  // without losing alerts that were temporarily deselected.
+  if (user?.id === "demo-user-001" && existingAlerts.length > 0 && !demoAlertsRef.current) {
+    demoAlertsRef.current = existingAlerts;
+  }
 
   useEffect(() => {
-    // Skip fetch if demo mode (alerts already loaded in store)
-    if (user?.id === "demo-user-001" && existingAlerts.length > 0) return;
+    if (user?.id === "demo-user-001") {
+      const source = demoAlertsRef.current ?? existingAlerts;
+      if (source.length > 0 && preferences?.countries?.length) {
+        const filtered = source.filter((a) =>
+          preferences.countries.includes(a.country),
+        );
+        setAlerts(filtered);
+      }
+      return;
+    }
 
     const fetchAlerts = async () => {
       let query = supabase
@@ -19,7 +34,6 @@ export function useAlerts() {
         .eq("status", "active")
         .order("created_at", { ascending: false });
 
-      // Filter by country if preferences exist
       if (preferences?.countries?.length) {
         query = query.in("country", preferences.countries);
       }

@@ -160,12 +160,12 @@ export function PreferencesDrawer({ open, onClose, isOnboarding }: Props) {
                   key={c}
                   onClick={() => toggleCountry(c)}
                   className={`
-                    px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider
+                    px-2.5 py-1.5 text-[10px] font-mono uppercase tracking-wider
                     border transition-all duration-150
                     ${
                       active
-                        ? "bg-alert-critical/15 border-alert-critical/40 text-alert-critical"
-                        : "bg-white/[0.03] border-white/10 text-white/30 hover:border-white/20 hover:text-white/50"
+                        ? "bg-alert-critical/30 border-alert-critical text-alert-critical font-bold"
+                        : "bg-transparent border-white/10 text-white/20 hover:border-white/30 hover:text-white/40"
                     }
                   `}
                 >
@@ -193,23 +193,20 @@ export function PreferencesDrawer({ open, onClose, isOnboarding }: Props) {
                 <button
                   key={s}
                   onClick={() => setSeverity(s)}
-                  className={`
-                    flex-1 py-1.5 text-[9px] font-mono uppercase tracking-wider
-                    border transition-all duration-150
-                    ${
-                      active
-                        ? "border-opacity-60 text-opacity-100"
-                        : "bg-white/[0.03] border-white/10 text-white/30 hover:text-white/50"
-                    }
-                  `}
+                  className="flex-1 py-2 text-[9px] font-mono uppercase tracking-wider border transition-all duration-150"
                   style={
                     active
                       ? {
-                          backgroundColor: `${SEVERITY_COLORS[s]}20`,
-                          borderColor: `${SEVERITY_COLORS[s]}60`,
+                          backgroundColor: `${SEVERITY_COLORS[s]}40`,
+                          borderColor: SEVERITY_COLORS[s],
                           color: SEVERITY_COLORS[s],
+                          fontWeight: 700,
                         }
-                      : undefined
+                      : {
+                          backgroundColor: "transparent",
+                          borderColor: "rgba(255,255,255,0.08)",
+                          color: "rgba(255,255,255,0.2)",
+                        }
                   }
                 >
                   {s}
@@ -232,12 +229,12 @@ export function PreferencesDrawer({ open, onClose, isOnboarding }: Props) {
                   key={b}
                   onClick={() => setBriefing(b)}
                   className={`
-                    flex-1 py-1.5 text-[9px] font-mono uppercase tracking-wider
+                    flex-1 py-2 text-[9px] font-mono uppercase tracking-wider
                     border transition-all duration-150
                     ${
                       active
-                        ? "bg-white/10 border-white/30 text-white"
-                        : "bg-white/[0.03] border-white/10 text-white/30 hover:text-white/50"
+                        ? "bg-white/20 border-white/60 text-white font-bold"
+                        : "bg-transparent border-white/8 text-white/20 hover:text-white/40"
                     }
                   `}
                 >
@@ -298,12 +295,12 @@ export function PreferencesDrawer({ open, onClose, isOnboarding }: Props) {
                       key={p}
                       onClick={() => setPauseCost(p)}
                       className={`
-                        flex-1 py-1.5 text-[9px] font-mono uppercase tracking-wider
+                        flex-1 py-2 text-[9px] font-mono uppercase tracking-wider
                         border transition-all duration-150
                         ${
                           active
-                            ? "bg-white/10 border-white/30 text-white"
-                            : "bg-white/[0.03] border-white/10 text-white/30 hover:text-white/50"
+                            ? "bg-white/20 border-white/60 text-white font-bold"
+                            : "bg-transparent border-white/8 text-white/20 hover:text-white/40"
                         }
                       `}
                     >
