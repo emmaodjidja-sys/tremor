@@ -1,5 +1,5 @@
 import { supabase } from "./supabase";
-import type { User, UserPreferences } from "./types";
+import type { User, UserPreferences, ResponseType } from "./types";
 
 export async function signIn(email: string, password: string) {
   const { data, error } = await supabase.auth.signInWithPassword({
@@ -61,6 +61,34 @@ export async function updateUserPreferences(
     .single();
   if (error) throw error;
   return data;
+}
+
+export async function submitAlertResponse(
+  alertId: string,
+  userId: string,
+  response: {
+    response_type: ResponseType;
+    actions_taken: string[];
+    notes: string | null;
+  },
+): Promise<void> {
+  const { error: responseError } = await supabase
+    .from("alert_responses")
+    .insert({
+      alert_id: alertId,
+      responded_by: userId,
+      response_type: response.response_type,
+      actions_taken: response.actions_taken,
+      notes: response.notes,
+      first_action_at: new Date().toISOString(),
+    });
+  if (responseError) throw responseError;
+
+  const { error: statusError } = await supabase
+    .from("alerts")
+    .update({ status: "responded" })
+    .eq("id", alertId);
+  if (statusError) throw statusError;
 }
 
 export async function completeOnboarding(userId: string): Promise<void> {

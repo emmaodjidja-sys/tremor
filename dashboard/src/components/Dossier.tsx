@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import type { Alert, BriefingType } from "@/lib/types";
 import { useTrafficLight } from "@/hooks/useTrafficLight";
 import { useUserStore } from "@/stores/userStore";
+import { ResponseForm } from "@/components/ResponseForm";
 
 interface Props {
   alert: Alert;
@@ -264,6 +265,9 @@ export function Dossier({ alert }: Props) {
             </div>
           </div>
         )}
+
+        {/* Response form (L3) */}
+        <ResponseForm alert={alert} actions={actions} />
 
         {/* Data source attribution */}
         <div className="mt-4 pt-3 border-t border-white/5">

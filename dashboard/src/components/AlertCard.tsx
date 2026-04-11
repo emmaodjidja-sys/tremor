@@ -90,14 +90,25 @@ export function AlertCard({ alert, isSelected, onSelect }: Props) {
       </div>
 
       <div className="pl-2 mt-2 flex items-center space-x-2">
-        <div className={`w-2 h-2 rounded-full ${
-          trafficLight.color === "RED" ? "bg-alert-critical animate-pulse shadow-[0_0_6px_rgba(255,42,42,0.5)]"
-          : trafficLight.color === "AMBER" ? "bg-alert-elevated"
-          : "bg-alert-safe"
-        }`} />
-        <span className="text-[9px] font-mono text-white/40 uppercase">
-          {trafficLight.color === "RED" ? t("alert_card.condition_red") : trafficLight.color === "AMBER" ? t("alert_card.caution") : t("alert_card.nominal")}
-        </span>
+        {alert.status === "responded" ? (
+          <>
+            <div className="w-2 h-2 rounded-full bg-alert-safe" />
+            <span className="text-[9px] font-mono text-alert-safe uppercase">
+              {t("alert_card.responded")}
+            </span>
+          </>
+        ) : (
+          <>
+            <div className={`w-2 h-2 rounded-full ${
+              trafficLight.color === "RED" ? "bg-alert-critical"
+              : trafficLight.color === "AMBER" ? "bg-alert-elevated"
+              : "bg-alert-safe"
+            }`} />
+            <span className="text-[9px] font-mono text-white/40 uppercase">
+              {trafficLight.color === "RED" ? t("alert_card.condition_red") : trafficLight.color === "AMBER" ? t("alert_card.caution") : t("alert_card.nominal")}
+            </span>
+          </>
+        )}
       </div>
     </button>
   );

@@ -112,7 +112,8 @@
     "spill": "SPILL",
     "condition_red": "CONDITION RED",
     "caution": "CAUTION",
-    "nominal": "NOMINAL"
+    "nominal": "NOMINAL",
+    "responded": "RESPONDED"
   },
   "threshold": {
     "watch": "Watch",
@@ -207,6 +208,17 @@
     "active": "active //",
     "countries": "countries",
     "severity": "Severity"
+  },
+  "response": {
+    "title": "Your Response",
+    "type_label": "Response Type",
+    "actions_label": "Actions Taken",
+    "notes_label": "Notes",
+    "notes_placeholder": "Optional notes on your decision...",
+    "submit": "Submit Response",
+    "submitted": "Response Logged",
+    "actions_logged": "actions logged",
+    "already_responded": "Response already recorded"
   },
   "prefs": {
     "title": "Preferences",

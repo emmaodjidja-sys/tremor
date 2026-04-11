@@ -112,7 +112,8 @@
     "spill": "[FR] SPILL",
     "condition_red": "[FR] CONDITION RED",
     "caution": "[FR] CAUTION",
-    "nominal": "[FR] NOMINAL"
+    "nominal": "[FR] NOMINAL",
+    "responded": "RÉPONDU"
   },
   "threshold": {
     "watch": "Surveillance",
@@ -207,6 +208,17 @@
     "active": "[FR] active //",
     "countries": "[FR] countries",
     "severity": "[FR] Severity"
+  },
+  "response": {
+    "title": "Votre réponse",
+    "type_label": "Type de réponse",
+    "actions_label": "Actions entreprises",
+    "notes_label": "Notes",
+    "notes_placeholder": "Notes optionnelles sur votre décision...",
+    "submit": "Soumettre la réponse",
+    "submitted": "Réponse enregistrée",
+    "actions_logged": "actions enregistrées",
+    "already_responded": "Réponse déjà enregistrée"
   },
   "prefs": {
     "title": "Préférences opérateur",
