@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
-import type { Alert } from "@/lib/types";
+import type { Alert, BriefingType } from "@/lib/types";
 import { useTrafficLight } from "@/hooks/useTrafficLight";
+import { useUserStore } from "@/stores/userStore";
 
 interface Props {
   alert: Alert;
@@ -9,6 +10,8 @@ interface Props {
 export function Dossier({ alert }: Props) {
   const { t } = useTranslation();
   const trafficLight = useTrafficLight(alert);
+  const { preferences } = useUserStore();
+  const briefingType: BriefingType = preferences?.briefing_type ?? "programme";
 
   const isCritical = alert.severity === "critical";
   const isHigh = alert.severity === "high";
@@ -45,17 +48,35 @@ export function Dossier({ alert }: Props) {
   const functionTag = alert.function_tag || "CONCURRENT";
   const tagColor = functionTag === "STRATEGIC" ? "text-alert-critical" : functionTag === "CONCURRENT" ? "text-alert-elevated" : "text-alert-safe";
 
-  const actions: Record<string, string[]> = {
-    STRATEGIC: [t("dossier.action_strategic_1"), t("dossier.action_strategic_2"), t("dossier.action_strategic_3")],
-    CONCURRENT: [t("dossier.action_concurrent_1"), t("dossier.action_concurrent_2"), t("dossier.action_concurrent_3")],
-    PROSPECTIVE: [t("dossier.action_prospective_1"), t("dossier.action_prospective_2"), t("dossier.action_prospective_3")],
+  const actionKey = `${functionTag}_${briefingType}`;
+  const actionsMap: Record<string, string[]> = {
+    // Programme briefing (field operations focus)
+    STRATEGIC_programme: [t("dossier.action_strategic_1"), t("dossier.action_strategic_2"), t("dossier.action_strategic_3")],
+    CONCURRENT_programme: [t("dossier.action_concurrent_1"), t("dossier.action_concurrent_2"), t("dossier.action_concurrent_3")],
+    PROSPECTIVE_programme: [t("dossier.action_prospective_1"), t("dossier.action_prospective_2"), t("dossier.action_prospective_3")],
+    // Security briefing (force protection focus)
+    STRATEGIC_security: [t("dossier.sec_strategic_1"), t("dossier.sec_strategic_2"), t("dossier.sec_strategic_3")],
+    CONCURRENT_security: [t("dossier.sec_concurrent_1"), t("dossier.sec_concurrent_2"), t("dossier.sec_concurrent_3")],
+    PROSPECTIVE_security: [t("dossier.sec_prospective_1"), t("dossier.sec_prospective_2"), t("dossier.sec_prospective_3")],
+    // Executive briefing (leadership decision focus)
+    STRATEGIC_executive: [t("dossier.exec_strategic_1"), t("dossier.exec_strategic_2"), t("dossier.exec_strategic_3")],
+    CONCURRENT_executive: [t("dossier.exec_concurrent_1"), t("dossier.exec_concurrent_2"), t("dossier.exec_concurrent_3")],
+    PROSPECTIVE_executive: [t("dossier.exec_prospective_1"), t("dossier.exec_prospective_2"), t("dossier.exec_prospective_3")],
   };
+  const actions = actionsMap[actionKey] ?? actionsMap[`${functionTag}_programme`]!;
 
-  const meanings: Record<string, string> = {
-    STRATEGIC: t("dossier.meaning_strategic"),
-    CONCURRENT: t("dossier.meaning_concurrent"),
-    PROSPECTIVE: t("dossier.meaning_prospective"),
+  const meaningsMap: Record<string, string> = {
+    STRATEGIC_programme: t("dossier.meaning_strategic"),
+    CONCURRENT_programme: t("dossier.meaning_concurrent"),
+    PROSPECTIVE_programme: t("dossier.meaning_prospective"),
+    STRATEGIC_security: t("dossier.sec_meaning_strategic"),
+    CONCURRENT_security: t("dossier.sec_meaning_concurrent"),
+    PROSPECTIVE_security: t("dossier.sec_meaning_prospective"),
+    STRATEGIC_executive: t("dossier.exec_meaning_strategic"),
+    CONCURRENT_executive: t("dossier.exec_meaning_concurrent"),
+    PROSPECTIVE_executive: t("dossier.exec_meaning_prospective"),
   };
+  const meaning = meaningsMap[actionKey] ?? meaningsMap[`${functionTag}_programme`]!;
 
   return (
     <aside className="w-[450px] hud-panel rounded-lg flex flex-col border border-white/5">
@@ -128,20 +149,20 @@ export function Dossier({ alert }: Props) {
           <div className="flex items-center space-x-2">
             <i className="fas fa-bolt text-white/30 text-xs" />
             <h3 className="font-mono text-[10px] text-white/50 uppercase tracking-[0.2em]">
-              {t("dossier.decision_brief")} {functionTag}
+              {t("dossier.decision_brief")} {functionTag} // {briefingType.toUpperCase()}
             </h3>
           </div>
           <div className="bg-tactical-800 border border-white/10 rounded-lg p-4">
             <div className={`text-[10px] font-mono mb-1 uppercase tracking-widest ${tagColor}`}>
               {t("dossier.operational_meaning")}
             </div>
-            <p className="text-white font-medium text-lg mb-4">{meanings[functionTag]}</p>
+            <p className="text-white font-medium text-lg mb-4">{meaning}</p>
 
             <div className="text-[10px] font-mono text-white/40 mb-2 uppercase tracking-widest border-t border-white/10 pt-4">
               {t("dossier.recommended_actions")}
             </div>
             <ul className="space-y-2 text-sm text-white/70">
-              {actions[functionTag].map((action, i) => (
+              {actions.map((action, i) => (
                 <li key={i} className="flex items-start">
                   <span className="text-alert-critical mr-2">&rsaquo;</span> {action}
                 </li>
