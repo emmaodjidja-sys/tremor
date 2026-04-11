@@ -16,7 +16,7 @@
     "connected": "[FR] CONNECTED",
     "disconnected": "[FR] OFFLINE",
     "zulu": "[FR] ZULU",
-    "operator": "[FR] OPERATOR"
+    "operator": "ANALYSTE"
   },
   "login": {
     "title": "Connexion à TREMOR",
@@ -33,8 +33,8 @@
     "demo_mode": "[FR] Enter demo mode",
     "auth_notice": "[FR] Authorized personnel only. All sessions are logged.",
     "brand": "TREMOR",
-    "subtitle": "[FR] Overwatch Command // Secure Access",
-    "classification": "[FR] Classification: Restricted // All Access Logged"
+    "subtitle": "Système d'alerte précoce // Accès sécurisé",
+    "classification": "Personnel autorisé uniquement // Sessions enregistrées"
   },
   "onboarding": {
     "skip": "Passer",
@@ -129,7 +129,7 @@
     "critical_scenario": "[FR] At this level, you would have received ~2 alerts — only the most severe compound threats."
   },
   "dossier": {
-    "target_dossier": "[FR] Target Dossier",
+    "target_dossier": "Note de situation",
     "system_assessment": "[FR] System Assessment",
     "condition_red": "[FR] CONDITION RED",
     "condition_amber": "[FR] CONDITION AMBER",
@@ -137,14 +137,14 @@
     "operational_meaning": "[FR] Operational Meaning",
     "recommended_actions": "[FR] Recommended Actions",
     "decision_brief": "[FR] Decision Brief //",
-    "telemetry_data": "[FR] Telemetry Data",
+    "telemetry_data": "Synthèse des signaux",
     "co_occurring_types": "[FR] Co-occurring Types",
     "baseline_multiplier": "[FR] Baseline Multiplier",
     "probability": "[FR] Probability",
     "surprise": "[FR] Surprise",
     "spillover_vectors": "[FR] Spillover Vectors",
-    "intel_fresh": "[FR] INTEL FRESH:",
-    "geo": "[FR] GEO //",
+    "intel_fresh": "MIS À JOUR :",
+    "geo": "ZONE :",
     "expires": "[FR] EXPIRES:",
     "meaning_strategic": "[FR] Requires policy-level decision. Engage leadership.",
     "meaning_concurrent": "[FR] Violence ongoing. Adapt operations immediately.",

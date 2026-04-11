@@ -18,7 +18,6 @@ export function Dashboard() {
   const { selectedAlertId, selectAlert } = useAlertStore();
   const { user } = useUserStore();
   const [boundaries, setBoundaries] = useState<FeatureCollection | null>(null);
-  const [scanlines, setScanlines] = useState(true);
   const [mobileView, setMobileView] = useState<"map" | "alerts" | "dossier">("map");
   const [prefsOpen, setPrefsOpen] = useState(false);
   const [onboardingShown, setOnboardingShown] = useState(false);
@@ -41,10 +40,6 @@ export function Dashboard() {
 
   useEffect(() => {
     function handleKey(e: KeyboardEvent) {
-      if (e.key === "S" && e.shiftKey) {
-        setScanlines((v) => !v);
-        return;
-      }
       if ((e.key === "ArrowDown" || e.key === "ArrowUp") && alerts.length > 0) {
         e.preventDefault();
         const currentIdx = alerts.findIndex((a) => a.id === selectedAlertId);
@@ -91,8 +86,6 @@ export function Dashboard() {
 
   return (
     <div className="h-screen w-screen flex flex-col overflow-hidden">
-      {scanlines && <div className="scanlines" />}
-
       <ClassificationBanner />
       <Navbar onOpenPreferences={() => setPrefsOpen(true)} />
       <PreferencesDrawer
@@ -138,7 +131,7 @@ export function Dashboard() {
                 {(["critical", "high", "elevated", "watch"] as const).map((s) => {
                   const count = alerts.filter((a) => a.severity === s).length;
                   if (count === 0) return null;
-                  const color = { critical: "#ff2a2a", high: "#f59e0b", elevated: "#f59e0b", watch: "#6b7280" }[s];
+                  const color = { critical: "#ff2a2a", high: "#f59e0b", elevated: "#eab308", watch: "#6b7280" }[s];
                   return (
                     <div key={s} className="flex items-center gap-1" title={`${count} ${s}`}>
                       <div

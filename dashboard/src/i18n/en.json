@@ -16,7 +16,7 @@
     "connected": "CONNECTED",
     "disconnected": "OFFLINE",
     "zulu": "ZULU",
-    "operator": "OPERATOR"
+    "operator": "ANALYST"
   },
   "login": {
     "title": "Sign in to TREMOR",
@@ -33,8 +33,8 @@
     "demo_mode": "Enter demo mode",
     "auth_notice": "Authorized personnel only. All sessions are logged.",
     "brand": "TREMOR",
-    "subtitle": "Overwatch Command // Secure Access",
-    "classification": "Classification: Restricted // All Access Logged"
+    "subtitle": "Early Warning System // Secure Access",
+    "classification": "Authorized Personnel Only // All Sessions Logged"
   },
   "onboarding": {
     "skip": "Skip for now",
@@ -129,7 +129,7 @@
     "critical_scenario": "At this level, you would have received ~2 alerts — only the most severe compound threats."
   },
   "dossier": {
-    "target_dossier": "Target Dossier",
+    "target_dossier": "Situation Brief",
     "system_assessment": "System Assessment",
     "condition_red": "CONDITION RED",
     "condition_amber": "CONDITION AMBER",
@@ -137,14 +137,14 @@
     "operational_meaning": "Operational Meaning",
     "recommended_actions": "Recommended Actions",
     "decision_brief": "Decision Brief //",
-    "telemetry_data": "Telemetry Data",
+    "telemetry_data": "Signal Summary",
     "co_occurring_types": "Co-occurring Types",
     "baseline_multiplier": "Baseline Multiplier",
     "probability": "Probability",
     "surprise": "Surprise",
     "spillover_vectors": "Spillover Vectors",
-    "intel_fresh": "INTEL FRESH:",
-    "geo": "GEO //",
+    "intel_fresh": "UPDATED:",
+    "geo": "LOCATION:",
     "expires": "EXPIRES:",
     "meaning_strategic": "Requires policy-level decision. Engage leadership.",
     "meaning_concurrent": "Violence ongoing. Adapt operations immediately.",
@@ -189,7 +189,7 @@
     "exec_prospective_3": "Allocate contingency budget for potential scale-down"
   },
   "system": {
-    "classification_banner": "Unclassified // For Official Use Only",
+    "classification_banner": "For Official Use Only",
     "pipeline_healthy": "Pipeline Healthy",
     "pipeline_degraded": "Pipeline Degraded"
   },
@@ -209,7 +209,7 @@
     "severity": "Severity"
   },
   "prefs": {
-    "title": "Operator Preferences",
+    "title": "Preferences",
     "onboarding_title": "Configure Your Scope",
     "onboarding_desc": "Select the countries and alert threshold for your operational area. The dashboard will filter to your scope.",
     "country_scope": "Country Scope",

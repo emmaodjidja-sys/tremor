@@ -9,7 +9,7 @@ import "leaflet/dist/leaflet.css";
 const SEVERITY_FILL: Record<string, string> = {
   critical: "#ff2a2a",
   high: "#f59e0b",
-  elevated: "#f59e0b",
+  elevated: "#eab308",
   watch: "#6b7280",
 };
 
@@ -275,22 +275,19 @@ export function DistrictMap({ alerts, selectedAlertId, onSelectAlert, boundaries
         <FlyToSelected alerts={alerts} selectedAlertId={selectedAlertId} geoJsonRef={geoJsonRef} />
       </MapContainer>
 
-      {/* Targeting reticle on selected alert */}
+      {/* Selected alert info overlay */}
       {reticleCenter && selectedAlert && (
         <div
-          className="target-reticle"
-          style={{
-            position: "absolute",
-            top: "40%",
-            left: "45%",
-            zIndex: 500,
-          }}
+          className="absolute font-mono text-[10px] bg-tactical-900/90 px-3 py-2 border border-white/10 whitespace-nowrap"
+          style={{ top: "12px", right: "12px", zIndex: 500 }}
         >
-          <div className="absolute -right-36 top-0 text-alert-critical font-mono text-[10px] bg-tactical-900 px-2 py-1 border border-alert-critical/30 whitespace-nowrap">
-            LOC // {selectedAlert.admin2.toUpperCase()}, {selectedAlert.country.substring(0, 2).toUpperCase()}<br />
-            GEO // {selectedAlert.geo_key}<br />
-            SEV // {selectedAlert.severity.toUpperCase()}
-          </div>
+          <span className="text-white/40">LOC</span>{" "}
+          <span className="text-white/80">{selectedAlert.admin2.toUpperCase()}, {selectedAlert.country.substring(0, 2).toUpperCase()}</span>
+          <span className="mx-2 text-white/20">|</span>
+          <span className="text-white/40">SEV</span>{" "}
+          <span style={{ color: selectedAlert.severity === "critical" ? "#ff2a2a" : "#f59e0b" }}>
+            {selectedAlert.severity.toUpperCase()}
+          </span>
         </div>
       )}
 

@@ -15,16 +15,22 @@ export function AlertCard({ alert, isSelected, onSelect }: Props) {
   const isCritical = alert.severity === "critical";
   const isHigh = alert.severity === "high";
 
+  const isElevated = alert.severity === "elevated";
+
   const severityColor = isCritical
     ? "text-alert-critical"
-    : isHigh || alert.severity === "elevated"
+    : isHigh
+    ? "text-alert-high"
+    : isElevated
     ? "text-alert-elevated"
     : "text-white/50";
 
   const borderColor = isCritical
     ? "border-alert-critical/30"
     : isHigh
-    ? "border-alert-elevated/30"
+    ? "border-alert-high/30"
+    : isElevated
+    ? "border-alert-elevated/20"
     : "border-white/5";
 
   const bgClass = isCritical

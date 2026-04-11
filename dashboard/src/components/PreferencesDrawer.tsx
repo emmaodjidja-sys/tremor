@@ -30,7 +30,7 @@ const BRIEFING_TYPES: BriefingType[] = ["programme", "security", "executive"];
 
 const SEVERITY_COLORS: Record<Severity, string> = {
   watch: "#6b7280",
-  elevated: "#f59e0b",
+  elevated: "#eab308",
   high: "#f59e0b",
   critical: "#ff2a2a",
 };

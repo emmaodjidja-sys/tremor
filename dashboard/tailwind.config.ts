@@ -13,8 +13,10 @@ export default {
         alert: {
           critical: "#ff2a2a",
           "critical-bg": "rgba(255, 42, 42, 0.1)",
-          elevated: "#f59e0b",
-          "elevated-bg": "rgba(245, 158, 11, 0.1)",
+          high: "#f59e0b",
+          "high-bg": "rgba(245, 158, 11, 0.1)",
+          elevated: "#eab308",
+          "elevated-bg": "rgba(234, 179, 8, 0.1)",
           safe: "#10b981",
           watch: "#6b7280",
         },

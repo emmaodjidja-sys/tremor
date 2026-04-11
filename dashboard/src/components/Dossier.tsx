@@ -30,7 +30,7 @@ export function Dossier({ alert }: Props) {
     : "text-alert-safe";
 
   const dotGlow = trafficLight.color === "RED"
-    ? "bg-alert-critical animate-pulse shadow-[0_0_10px_red]"
+    ? "bg-alert-critical"
     : trafficLight.color === "AMBER"
     ? "bg-alert-elevated"
     : "bg-alert-safe";
@@ -121,8 +121,8 @@ export function Dossier({ alert }: Props) {
         <div
           className="rounded-lg p-4 relative overflow-hidden"
           style={{
-            border: `1px solid ${trafficLight.color === "RED" ? "rgba(255,42,42,0.4)" : trafficLight.color === "AMBER" ? "rgba(245,158,11,0.3)" : "rgba(16,185,129,0.3)"}`,
-            background: trafficLight.color === "RED" ? "rgba(255,42,42,0.1)" : trafficLight.color === "AMBER" ? "rgba(245,158,11,0.1)" : "rgba(16,185,129,0.1)",
+            border: `1px solid ${trafficLight.color === "RED" ? "rgba(255,42,42,0.25)" : trafficLight.color === "AMBER" ? "rgba(245,158,11,0.25)" : "rgba(16,185,129,0.25)"}`,
+            background: trafficLight.color === "RED" ? "rgba(255,42,42,0.06)" : trafficLight.color === "AMBER" ? "rgba(245,158,11,0.06)" : "rgba(16,185,129,0.06)",
           }}
         >
           <div className="absolute right-[-20px] top-[-20px] opacity-10">
@@ -161,7 +161,7 @@ export function Dossier({ alert }: Props) {
             <div className="text-[10px] font-mono text-white/40 mb-2 uppercase tracking-widest border-t border-white/10 pt-4">
               {t("dossier.recommended_actions")}
             </div>
-            <ul className="space-y-2 text-sm text-white/70">
+            <ul className="space-y-2 text-sm text-white/80">
               {actions.map((action, i) => (
                 <li key={i} className="flex items-start">
                   <span className="text-alert-critical mr-2">&rsaquo;</span> {action}
@@ -264,6 +264,14 @@ export function Dossier({ alert }: Props) {
             </div>
           </div>
         )}
+
+        {/* Data source attribution */}
+        <div className="mt-4 pt-3 border-t border-white/5">
+          <p className="text-[9px] font-mono text-white/25 leading-relaxed">
+            Source: ACLED (Armed Conflict Location &amp; Event Data). Co-occurrence detection via TREMOR L1 pipeline.
+            Baseline period: rolling 52-week window. Methodology: event-type co-occurrence with Bonferroni-corrected significance thresholds.
+          </p>
+        </div>
       </div>
     </aside>
   );
