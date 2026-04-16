@@ -9,7 +9,7 @@ import "leaflet/dist/leaflet.css";
 const SEVERITY_FILL: Record<string, string> = {
   critical: "#ff2a2a",
   high: "#f59e0b",
-  elevated: "#eab308",
+  elevated: "#facc15",
   watch: "#6b7280",
 };
 
