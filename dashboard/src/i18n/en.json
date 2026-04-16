@@ -113,7 +113,9 @@
     "condition_red": "CONDITION RED",
     "caution": "CAUTION",
     "nominal": "NOMINAL",
-    "responded": "RESPONDED"
+    "responded": "RESPONDED",
+    "expires_in": "{{days}}d left",
+    "expired": "EXPIRED"
   },
   "threshold": {
     "watch": "Watch",
@@ -162,6 +164,7 @@
     "surprise_high": "Highly anomalous — rarely observed combination",
     "surprise_medium": "Unusual pattern — elevated monitoring recommended",
     "surprise_low": "Within historical norms",
+    "baseline_reference": "vs. district 52-week average",
 
     "sec_meaning_strategic": "Threat pattern requires immediate security posture review.",
     "sec_meaning_concurrent": "Active threat environment. Restrict movement, harden facilities.",
@@ -218,7 +221,33 @@
     "submit": "Submit Response",
     "submitted": "Response Logged",
     "actions_logged": "actions logged",
-    "already_responded": "Response already recorded"
+    "already_responded": "Response already recorded",
+    "confirm_title": "Confirm Response",
+    "confirm_body": "Record {{type}} for {{district}}, {{country}}?",
+    "confirm_yes": "Confirm",
+    "confirm_cancel": "Cancel"
+  },
+  "outcome": {
+    "title": "Record Outcome",
+    "violence_outcome_label": "Violence Outcome",
+    "materialised": "Materialised",
+    "did_not_materialise": "Did Not Materialise",
+    "too_early": "Too Early to Assess",
+    "undetermined": "Undetermined",
+    "contamination_label": "Outcome Contamination",
+    "clean": "Clean",
+    "intervention_present": "Intervention Present",
+    "contamination_undetermined": "Undetermined",
+    "beneficiary_label": "Estimated Beneficiaries Affected",
+    "submit": "Record Outcome",
+    "submitted": "Outcome Recorded",
+    "outcome_summary": "{{outcome}} — {{impact}} beneficiaries — {{date}}"
+  },
+  "programme": {
+    "title": "Programme Exposure",
+    "total_beneficiaries": "Total Beneficiaries at Risk",
+    "no_presence": "No registered programme presence",
+    "count": "{{count}} active programmes"
   },
   "prefs": {
     "title": "Preferences",
@@ -238,5 +267,11 @@
     "loading": "Loading...",
     "error": "Something went wrong",
     "retry": "Try again"
+  },
+  "errors": {
+    "response_failed": "Response could not be saved. Check your connection and try again.",
+    "preferences_failed": "Preferences could not be saved. Check your connection and try again.",
+    "outcome_failed": "Outcome could not be saved. Check your connection and try again.",
+    "pipeline_unknown": "Pipeline Unknown"
   }
 }

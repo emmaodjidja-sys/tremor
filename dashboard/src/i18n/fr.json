@@ -113,7 +113,9 @@
     "condition_red": "[FR] CONDITION RED",
     "caution": "[FR] CAUTION",
     "nominal": "[FR] NOMINAL",
-    "responded": "RÉPONDU"
+    "responded": "RÉPONDU",
+    "expires_in": "{{days}}j restants",
+    "expired": "EXPIRÉ"
   },
   "threshold": {
     "watch": "Surveillance",
@@ -162,6 +164,7 @@
     "surprise_high": "[FR] Highly anomalous — rarely observed combination",
     "surprise_medium": "[FR] Unusual pattern — elevated monitoring recommended",
     "surprise_low": "[FR] Within historical norms",
+    "baseline_reference": "vs. moyenne district sur 52 semaines",
 
     "sec_meaning_strategic": "[FR] Threat pattern requires immediate security posture review.",
     "sec_meaning_concurrent": "[FR] Active threat environment. Restrict movement, harden facilities.",
@@ -218,7 +221,33 @@
     "submit": "Soumettre la réponse",
     "submitted": "Réponse enregistrée",
     "actions_logged": "actions enregistrées",
-    "already_responded": "Réponse déjà enregistrée"
+    "already_responded": "Réponse déjà enregistrée",
+    "confirm_title": "Confirmer la réponse",
+    "confirm_body": "Enregistrer {{type}} pour {{district}}, {{country}} ?",
+    "confirm_yes": "Confirmer",
+    "confirm_cancel": "Annuler"
+  },
+  "outcome": {
+    "title": "Enregistrer le résultat",
+    "violence_outcome_label": "Issue de la violence",
+    "materialised": "Matérialisée",
+    "did_not_materialise": "Ne s'est pas matérialisée",
+    "too_early": "Trop tôt pour évaluer",
+    "undetermined": "Indéterminé",
+    "contamination_label": "Contamination du résultat",
+    "clean": "Propre",
+    "intervention_present": "Intervention présente",
+    "contamination_undetermined": "Indéterminé",
+    "beneficiary_label": "Bénéficiaires affectés estimés",
+    "submit": "Enregistrer le résultat",
+    "submitted": "Résultat enregistré",
+    "outcome_summary": "{{outcome}} — {{impact}} bénéficiaires — {{date}}"
+  },
+  "programme": {
+    "title": "Exposition programme",
+    "total_beneficiaries": "Total bénéficiaires à risque",
+    "no_presence": "Aucune présence programme enregistrée",
+    "count": "{{count}} programmes actifs"
   },
   "prefs": {
     "title": "Préférences opérateur",
@@ -238,5 +267,11 @@
     "loading": "Chargement...",
     "error": "Une erreur est survenue",
     "retry": "Réessayer"
+  },
+  "errors": {
+    "response_failed": "La réponse n'a pas pu être enregistrée. Vérifiez votre connexion.",
+    "preferences_failed": "Les préférences n'ont pas pu être enregistrées. Vérifiez votre connexion.",
+    "outcome_failed": "Le résultat n'a pas pu être enregistré. Vérifiez votre connexion.",
+    "pipeline_unknown": "Pipeline inconnu"
   }
 }
