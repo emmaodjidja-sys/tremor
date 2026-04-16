@@ -109,6 +109,23 @@ export interface SentinelObservation {
   created_at: string;
 }
 
+export interface ProgrammePresence {
+  id: string;
+  country: string;
+  admin2: string;
+  admin1: string | null;
+  grantee_name: string;
+  programme_type: string | null;
+  beneficiary_count: number | null;
+  status: string;
+}
+
+export interface AlertOutcome {
+  violence_outcome: "materialised" | "did_not_materialise" | "too_early" | "undetermined";
+  outcome_contamination: "clean" | "intervention_present" | "undetermined";
+  beneficiary_impact: number;
+}
+
 export interface PipelineRun {
   id: string;
   run_type: "weekly" | "quarterly" | "manual";

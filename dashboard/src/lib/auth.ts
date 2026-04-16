@@ -1,5 +1,5 @@
 import { supabase } from "./supabase";
-import type { User, UserPreferences, ResponseType } from "./types";
+import type { User, UserPreferences, ResponseType, ProgrammePresence } from "./types";
 
 export async function signIn(email: string, password: string) {
   const { data, error } = await supabase.auth.signInWithPassword({
@@ -97,4 +97,38 @@ export async function completeOnboarding(userId: string): Promise<void> {
     .update({ onboarding_complete: true })
     .eq("id", userId);
   if (error) throw error;
+}
+
+export async function updateAlertOutcome(
+  responseId: string,
+  outcome: {
+    violence_outcome: string;
+    outcome_contamination: string;
+    beneficiary_impact: number;
+  },
+): Promise<void> {
+  const { error } = await supabase
+    .from("alert_responses")
+    .update({
+      violence_outcome: outcome.violence_outcome,
+      outcome_contamination: outcome.outcome_contamination,
+      beneficiary_impact: outcome.beneficiary_impact,
+      response_complete_at: new Date().toISOString(),
+    })
+    .eq("id", responseId);
+  if (error) throw error;
+}
+
+export async function fetchProgrammePresence(
+  country: string,
+  admin2: string,
+): Promise<ProgrammePresence[]> {
+  const { data, error } = await supabase
+    .from("programme_presence")
+    .select("*")
+    .eq("country", country)
+    .eq("admin2", admin2)
+    .eq("status", "active");
+  if (error) return [];
+  return data as ProgrammePresence[];
 }
