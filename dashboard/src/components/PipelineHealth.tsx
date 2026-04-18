@@ -8,31 +8,36 @@ export function PipelineHealth() {
 
   useEffect(() => {
     const check = async () => {
-      const { data } = await supabase
-        .from("pipeline_runs")
-        .select("completed_at")
-        .not("completed_at", "is", null)
-        .order("completed_at", { ascending: false })
-        .limit(1)
-        .single();
+      try {
+        const { data } = await supabase
+          .from("pipeline_runs")
+          .select("completed_at")
+          .not("completed_at", "is", null)
+          .order("completed_at", { ascending: false })
+          .limit(1)
+          .single();
 
-      if (data?.completed_at) {
-        const days = Math.floor(
-          (Date.now() - new Date(data.completed_at).getTime()) / (1000 * 60 * 60 * 24)
-        );
-        setStaleDays(days);
+        if (data?.completed_at) {
+          const days = Math.floor(
+            (Date.now() - new Date(data.completed_at).getTime()) / (1000 * 60 * 60 * 24)
+          );
+          setStaleDays(days);
+        }
+      } catch {
+        setStaleDays(-1);
       }
     };
     check();
   }, []);
 
   const isStale = staleDays !== null && staleDays > 8;
+  const isUnknown = staleDays === -1;
 
   return (
     <div className="flex items-center space-x-2 text-[10px] font-mono uppercase tracking-widest">
-      <div className={`w-2 h-2 rounded-full ${isStale ? "bg-alert-critical" : "bg-alert-safe"} animate-pulse`} />
-      <span className={isStale ? "text-alert-critical" : "text-alert-safe"}>
-        {isStale ? t("system.pipeline_degraded") : t("system.pipeline_healthy")}
+      <div className={`w-2 h-2 rounded-full ${isUnknown ? "bg-white/30" : isStale ? "bg-alert-critical" : "bg-alert-safe"} ${isUnknown ? "" : "animate-pulse"}`} />
+      <span className={isUnknown ? "text-white/30" : isStale ? "text-alert-critical" : "text-alert-safe"}>
+        {isUnknown ? t("errors.pipeline_unknown") : isStale ? t("system.pipeline_degraded") : t("system.pipeline_healthy")}
       </span>
     </div>
   );

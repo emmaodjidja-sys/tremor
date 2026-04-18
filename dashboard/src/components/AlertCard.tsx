@@ -8,6 +8,14 @@ interface Props {
   onSelect: (id: string) => void;
 }
 
+function expiryInfo(expiresAt: string | null): { label: string; urgent: boolean; expired: boolean } | null {
+  if (!expiresAt) return null;
+  const daysLeft = Math.ceil((new Date(expiresAt).getTime() - Date.now()) / (1000 * 60 * 60 * 24));
+  if (daysLeft < 0) return { label: "EXPIRED", urgent: true, expired: true };
+  if (daysLeft <= 7) return { label: `${daysLeft}d`, urgent: daysLeft <= 3, expired: false };
+  return null;
+}
+
 export function AlertCard({ alert, isSelected, onSelect }: Props) {
   const { t } = useTranslation();
   const trafficLight = useTrafficLight(alert);
@@ -47,11 +55,13 @@ export function AlertCard({ alert, isSelected, onSelect }: Props) {
     ? "bg-alert-elevated/50"
     : "bg-white/20";
 
+  const expiry = expiryInfo(alert.expires_at);
+
   return (
     <button
       type="button"
       onClick={() => onSelect(alert.id)}
-      className={`w-full text-left ${bgClass} border ${borderColor} rounded ${isCritical ? "p-4" : "p-3"} cursor-pointer hover:bg-white/5 transition relative overflow-hidden`}
+      className={`w-full text-left ${bgClass} border ${borderColor} rounded ${isCritical ? "p-4" : "p-3"} cursor-pointer hover:bg-white/5 transition relative overflow-hidden ${expiry?.expired ? "opacity-60" : ""}`}
     >
       <div className={`absolute left-0 top-0 bottom-0 w-1 ${leftBorder}`} />
 
@@ -62,15 +72,28 @@ export function AlertCard({ alert, isSelected, onSelect }: Props) {
             {alert.admin1 ? `${alert.admin1}, ` : ""}{alert.country}
           </p>
         </div>
-        <span
-          className={`text-[9px] font-black px-1.5 py-0.5 rounded uppercase tracking-widest ${
-            isCritical
-              ? "bg-alert-critical text-white"
-              : `${severityColor} border ${borderColor}`
-          }`}
-        >
-          {t(`threshold.${alert.severity}`)}
-        </span>
+        <div className="flex items-center gap-2">
+          {expiry && (
+            <span className={`text-[9px] font-mono font-bold px-1.5 py-0.5 ${
+              expiry.expired
+                ? "text-alert-critical bg-alert-critical/20 border border-alert-critical/30"
+                : expiry.urgent
+                ? "text-alert-critical"
+                : "text-white/40"
+            }`}>
+              {expiry.expired ? t("alert_card.expired") : t("alert_card.expires_in", { days: expiry.label })}
+            </span>
+          )}
+          <span
+            className={`text-[9px] font-black px-1.5 py-0.5 rounded uppercase tracking-widest ${
+              isCritical
+                ? "bg-alert-critical text-white"
+                : `${severityColor} border ${borderColor}`
+            }`}
+          >
+            {t(`threshold.${alert.severity}`)}
+          </span>
+        </div>
       </div>
 
       <div className="pl-2 mt-3 flex space-x-3 text-[10px] font-mono">
@@ -92,8 +115,8 @@ export function AlertCard({ alert, isSelected, onSelect }: Props) {
       <div className="pl-2 mt-2 flex items-center space-x-2">
         {alert.status === "responded" ? (
           <>
-            <div className="w-2 h-2 rounded-full bg-alert-safe" />
-            <span className="text-[9px] font-mono text-alert-safe uppercase">
+            <div className="w-2 h-2 rounded-full bg-alert-responded" />
+            <span className="text-[9px] font-mono text-alert-responded uppercase">
               {t("alert_card.responded")}
             </span>
           </>

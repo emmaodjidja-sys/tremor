@@ -225,7 +225,8 @@
     "confirm_title": "Confirmer la réponse",
     "confirm_body": "Enregistrer {{type}} pour {{district}}, {{country}} ?",
     "confirm_yes": "Confirmer",
-    "confirm_cancel": "Annuler"
+    "confirm_cancel": "Annuler",
+    "edit": "Modifier"
   },
   "outcome": {
     "title": "Enregistrer le résultat",
@@ -261,7 +262,11 @@
     "risk_tolerance": "Tolérance au risque",
     "pause_cost": "Coût de pause programme",
     "cancel": "Annuler",
-    "apply": "Appliquer"
+    "apply": "Appliquer",
+    "discard_title": "Modifications non enregistrées",
+    "discard_body": "Vous avez des modifications non enregistrées. Les abandonner ?",
+    "discard_cancel": "Continuer",
+    "discard_confirm": "Abandonner"
   },
   "common": {
     "loading": "Chargement...",

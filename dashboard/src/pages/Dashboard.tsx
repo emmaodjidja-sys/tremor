@@ -14,7 +14,7 @@ import type { FeatureCollection } from "geojson";
 
 export function Dashboard() {
   const { t } = useTranslation();
-  const { alerts } = useAlerts();
+  const { alerts, loading } = useAlerts();
   const { selectedAlertId, selectAlert } = useAlertStore();
   const { user } = useUserStore();
   const [boundaries, setBoundaries] = useState<FeatureCollection | null>(null);
@@ -146,7 +146,25 @@ export function Dashboard() {
             )}
           </div>
           <div className="flex-1 overflow-y-auto p-2 space-y-2">
-            {alerts.length === 0 ? (
+            {loading ? (
+              <div className="space-y-2">
+                {[1, 2, 3, 4].map((i) => (
+                  <div key={i} className="bg-tactical-800 border border-white/5 rounded p-3 animate-pulse">
+                    <div className="flex justify-between mb-2">
+                      <div>
+                        <div className="h-4 w-24 bg-white/10 rounded" />
+                        <div className="h-2.5 w-32 bg-white/5 rounded mt-1.5" />
+                      </div>
+                      <div className="h-4 w-14 bg-white/10 rounded" />
+                    </div>
+                    <div className="flex gap-2 mt-3">
+                      <div className="h-3 w-16 bg-white/5 rounded" />
+                      <div className="h-3 w-12 bg-white/5 rounded" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : alerts.length === 0 ? (
               <div className="flex items-center justify-center h-32">
                 <p className="text-[10px] font-mono text-white/30 uppercase tracking-widest">
                   {t("dashboard.no_alerts")}
@@ -171,10 +189,44 @@ export function Dashboard() {
         {selectedAlert ? (
           <Dossier alert={selectedAlert} />
         ) : (
-          <aside className="w-[450px] hud-panel rounded-lg flex items-center justify-center border border-white/5">
-            <p className="text-[10px] font-mono text-white/30 uppercase tracking-widest">
-              {t("dashboard.select_alert")}
-            </p>
+          <aside className="w-[400px] xl:w-[450px] hud-panel rounded-lg flex flex-col border border-white/5">
+            {loading ? (
+              <div className="p-5 animate-pulse space-y-6">
+                <div>
+                  <div className="h-2.5 w-28 bg-white/5 rounded mb-2" />
+                  <div className="h-6 w-48 bg-white/10 rounded" />
+                  <div className="h-3 w-36 bg-white/5 rounded mt-2" />
+                </div>
+                <div className="rounded-lg border border-white/5 p-4 space-y-3">
+                  <div className="h-2.5 w-20 bg-white/5 rounded" />
+                  <div className="h-6 w-36 bg-white/10 rounded" />
+                  <div className="h-3 w-full bg-white/5 rounded" />
+                </div>
+                <div className="space-y-3">
+                  <div className="h-2.5 w-24 bg-white/5 rounded" />
+                  <div className="bg-tactical-800 border border-white/5 rounded p-4 space-y-2">
+                    <div className="h-3 w-full bg-white/5 rounded" />
+                    <div className="h-3 w-3/4 bg-white/5 rounded" />
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="bg-tactical-800 border border-white/5 rounded p-3 space-y-2">
+                    <div className="h-2.5 w-20 bg-white/5 rounded" />
+                    <div className="h-8 w-10 bg-white/10 rounded" />
+                  </div>
+                  <div className="bg-tactical-800 border border-white/5 rounded p-3 space-y-2">
+                    <div className="h-2.5 w-20 bg-white/5 rounded" />
+                    <div className="h-8 w-14 bg-white/10 rounded" />
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="flex-1 flex items-center justify-center">
+                <p className="text-[10px] font-mono text-white/30 uppercase tracking-widest">
+                  {t("dashboard.select_alert")}
+                </p>
+              </div>
+            )}
           </aside>
         )}
       </main>
@@ -191,7 +243,23 @@ export function Dashboard() {
         {/* Alerts view */}
         {mobileView === "alerts" && (
           <div className="h-full overflow-y-auto p-3 space-y-2">
-            {alerts.length === 0 ? (
+            {loading ? (
+              [1, 2, 3].map((i) => (
+                <div key={i} className="bg-tactical-800 border border-white/5 rounded p-3 animate-pulse">
+                  <div className="flex justify-between mb-2">
+                    <div>
+                      <div className="h-4 w-24 bg-white/10 rounded" />
+                      <div className="h-2.5 w-32 bg-white/5 rounded mt-1.5" />
+                    </div>
+                    <div className="h-4 w-14 bg-white/10 rounded" />
+                  </div>
+                  <div className="flex gap-2 mt-3">
+                    <div className="h-3 w-16 bg-white/5 rounded" />
+                    <div className="h-3 w-12 bg-white/5 rounded" />
+                  </div>
+                </div>
+              ))
+            ) : alerts.length === 0 ? (
               <div className="flex items-center justify-center h-32">
                 <p className="text-[10px] font-mono text-white/30 uppercase tracking-widest">
                   {t("dashboard.no_alerts")}

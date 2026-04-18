@@ -58,6 +58,8 @@ export function PreferencesDrawer({ open, onClose, isOnboarding }: Props) {
   const [pauseCost, setPauseCost] = useState<"minimal" | "moderate" | "severe">("moderate");
   const [advancedOpen, setAdvancedOpen] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [showDiscard, setShowDiscard] = useState(false);
 
   useEffect(() => {
     if (open && preferences) {
@@ -66,8 +68,26 @@ export function PreferencesDrawer({ open, onClose, isOnboarding }: Props) {
       setBriefing(preferences.briefing_type || "programme");
       setRiskTolerance(preferences.risk_tolerance ?? 0.05);
       setPauseCost(preferences.pause_cost || "moderate");
+      setShowDiscard(false);
     }
   }, [open, preferences]);
+
+  const isDirty =
+    preferences != null && (
+      JSON.stringify(countries.slice().sort()) !== JSON.stringify((preferences.countries || []).slice().sort()) ||
+      severity !== (preferences.severity_threshold || "elevated") ||
+      briefing !== (preferences.briefing_type || "programme") ||
+      riskTolerance !== (preferences.risk_tolerance ?? 0.05) ||
+      pauseCost !== (preferences.pause_cost || "moderate")
+    );
+
+  function handleBackdropClick() {
+    if (isDirty) {
+      setShowDiscard(true);
+    } else {
+      onClose();
+    }
+  }
 
   const toggleCountry = useCallback((c: string) => {
     setCountries((prev) =>
@@ -78,6 +98,7 @@ export function PreferencesDrawer({ open, onClose, isOnboarding }: Props) {
   async function handleApply() {
     if (!user) return;
     setSaving(true);
+    setError(null);
 
     const updated: Partial<UserPreferences> = {
       countries,
@@ -107,7 +128,7 @@ export function PreferencesDrawer({ open, onClose, isOnboarding }: Props) {
       }
       onClose();
     } catch {
-      // Silently fail — the drawer stays open so the user can retry
+      setError(t("errors.preferences_failed"));
     } finally {
       setSaving(false);
     }
@@ -117,10 +138,39 @@ export function PreferencesDrawer({ open, onClose, isOnboarding }: Props) {
 
   return (
     <>
+      {/* Discard confirmation */}
+      {showDiscard && (
+        <div className="fixed inset-0 z-[950] flex items-center justify-center">
+          <div className="absolute inset-0 bg-black/70" onClick={() => setShowDiscard(false)} />
+          <div className="relative z-10 hud-panel border border-white/10 p-6 max-w-sm w-full mx-4">
+            <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-white mb-3">
+              {t("prefs.discard_title")}
+            </h3>
+            <p className="text-[12px] text-white/70 mb-6">
+              {t("prefs.discard_body")}
+            </p>
+            <div className="flex gap-3">
+              <button
+                onClick={() => setShowDiscard(false)}
+                className="flex-1 py-2 text-[10px] font-mono uppercase tracking-widest bg-white/[0.06] text-white/40 hover:text-white/60 transition-colors"
+              >
+                {t("prefs.discard_cancel")}
+              </button>
+              <button
+                onClick={() => { setShowDiscard(false); onClose(); }}
+                className="flex-1 py-2 text-[10px] font-mono uppercase tracking-widest bg-alert-critical/20 border border-alert-critical/40 text-alert-critical hover:bg-alert-critical/30 transition-colors"
+              >
+                {t("prefs.discard_confirm")}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-black/60 z-[900] transition-opacity"
-        onClick={onClose}
+        onClick={handleBackdropClick}
       />
 
       {/* Drawer */}
@@ -315,6 +365,13 @@ export function PreferencesDrawer({ open, onClose, isOnboarding }: Props) {
 
         {/* Spacer */}
         <div className="flex-1" />
+
+        {/* Error */}
+        {error && (
+          <div className="mx-6 mb-2 px-3 py-2 border border-alert-critical/30 bg-alert-critical-bg">
+            <p className="text-[10px] font-mono text-alert-critical">{error}</p>
+          </div>
+        )}
 
         {/* Actions */}
         <div className="p-6 border-t border-white/5 flex gap-3">

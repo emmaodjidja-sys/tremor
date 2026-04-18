@@ -225,7 +225,8 @@
     "confirm_title": "Confirm Response",
     "confirm_body": "Record {{type}} for {{district}}, {{country}}?",
     "confirm_yes": "Confirm",
-    "confirm_cancel": "Cancel"
+    "confirm_cancel": "Cancel",
+    "edit": "Edit"
   },
   "outcome": {
     "title": "Record Outcome",
@@ -261,7 +262,11 @@
     "risk_tolerance": "Risk Tolerance",
     "pause_cost": "Programme Pause Cost",
     "cancel": "Cancel",
-    "apply": "Apply"
+    "apply": "Apply",
+    "discard_title": "Unsaved Changes",
+    "discard_body": "You have unsaved preference changes. Discard them?",
+    "discard_cancel": "Keep Editing",
+    "discard_confirm": "Discard"
   },
   "common": {
     "loading": "Loading...",

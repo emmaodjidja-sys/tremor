@@ -3,9 +3,20 @@ import type { Alert, BriefingType } from "@/lib/types";
 import { useTrafficLight } from "@/hooks/useTrafficLight";
 import { useUserStore } from "@/stores/userStore";
 import { ResponseForm } from "@/components/ResponseForm";
+import { ProgrammeExposure } from "@/components/ProgrammeExposure";
 
 interface Props {
   alert: Alert;
+}
+
+function timeRemaining(expiresAt: string | null): { label: string; urgent: boolean; expired: boolean } {
+  if (!expiresAt) return { label: "", urgent: false, expired: false };
+  const now = Date.now();
+  const exp = new Date(expiresAt).getTime();
+  const daysLeft = Math.ceil((exp - now) / (1000 * 60 * 60 * 24));
+  if (daysLeft < 0) return { label: "EXPIRED", urgent: true, expired: true };
+  if (daysLeft <= 3) return { label: `${daysLeft}d left`, urgent: true, expired: false };
+  return { label: `${daysLeft}d left`, urgent: false, expired: false };
 }
 
 export function Dossier({ alert }: Props) {
@@ -15,8 +26,9 @@ export function Dossier({ alert }: Props) {
   const briefingType: BriefingType = preferences?.briefing_type ?? "programme";
 
   const isCritical = alert.severity === "critical";
-  const isHigh = alert.severity === "high";
-  const severityColor = isCritical ? "alert-critical" : isHigh ? "alert-elevated" : "alert-elevated";
+  const severityColor = isCritical ? "alert-critical" : "alert-elevated";
+
+  const expiry = timeRemaining(alert.expires_at);
 
   const conditionLabel = trafficLight.color === "RED"
     ? t("dossier.condition_red")
@@ -35,10 +47,6 @@ export function Dossier({ alert }: Props) {
     : trafficLight.color === "AMBER"
     ? "bg-alert-elevated"
     : "bg-alert-safe";
-
-  const expiresDate = alert.expires_at
-    ? new Date(alert.expires_at).toLocaleDateString("en-US", { day: "numeric", month: "short" }).toUpperCase()
-    : null;
 
   const detectedDate = new Date(alert.detected_at).toLocaleDateString("en-US", {
     day: "numeric",
@@ -80,9 +88,9 @@ export function Dossier({ alert }: Props) {
   const meaning = meaningsMap[actionKey] ?? meaningsMap[`${functionTag}_programme`]!;
 
   return (
-    <aside className="w-[450px] hud-panel rounded-lg flex flex-col border border-white/5">
+    <aside className={`w-[400px] xl:w-[450px] hud-panel rounded-lg flex flex-col border border-white/5 ${expiry.expired ? "opacity-70" : ""}`}>
       {/* Header */}
-      <div className="p-5 border-b border-white/5">
+      <div className="p-5 border-b border-white/8">
         <div className="flex justify-between items-end mb-2">
           <div>
             <div className="text-[10px] font-mono text-white/40 uppercase tracking-[0.3em] mb-1">
@@ -97,13 +105,15 @@ export function Dossier({ alert }: Props) {
           </div>
           <div className="text-right">
             <div className="text-[10px] font-mono text-white/40">{detectedDate}</div>
-            {expiresDate && (
-              <div className={`text-[10px] font-mono text-${severityColor}`}>{t("dossier.expires")} {expiresDate}</div>
+            {expiry.label && (
+              <div className={`text-[10px] font-mono font-bold ${expiry.expired || expiry.urgent ? "text-alert-critical" : `text-${severityColor}`}`}>
+                {expiry.label}
+              </div>
             )}
           </div>
         </div>
         {/* Data freshness + geo coordinates */}
-        <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/5">
+        <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/8">
           <div className="flex items-center space-x-3 text-[9px] font-mono text-white/30">
             <span>{t("dossier.geo")} {alert.geo_key}</span>
           </div>
@@ -116,161 +126,180 @@ export function Dossier({ alert }: Props) {
         </div>
       </div>
 
-      {/* Scrollable content */}
-      <div className="flex-1 overflow-y-auto p-5 space-y-6">
-        {/* Assessment panel */}
-        <div
-          className="rounded-lg p-4 relative overflow-hidden"
-          style={{
-            border: `1px solid ${trafficLight.color === "RED" ? "rgba(255,42,42,0.25)" : trafficLight.color === "AMBER" ? "rgba(245,158,11,0.25)" : "rgba(16,185,129,0.25)"}`,
-            background: trafficLight.color === "RED" ? "rgba(255,42,42,0.06)" : trafficLight.color === "AMBER" ? "rgba(245,158,11,0.06)" : "rgba(16,185,129,0.06)",
-          }}
-        >
-          <div className="absolute right-[-20px] top-[-20px] opacity-10">
-            <i className="fas fa-triangle-exclamation text-[80px]" style={{ color: trafficLight.color === "RED" ? "#ff2a2a" : trafficLight.color === "AMBER" ? "#f59e0b" : "#10b981" }} />
-          </div>
-          <div className="relative z-10">
-            <div className={`text-[10px] font-mono uppercase tracking-widest mb-2 ${conditionColor}`}>
-              {t("dossier.system_assessment")}
-            </div>
-            <div className="flex items-center space-x-3 mb-2">
-              <div className={`w-3 h-3 rounded-full ${dotGlow}`} />
-              <h2 className={`text-2xl font-black tracking-widest uppercase ${conditionColor}`}>
-                {conditionLabel}
-              </h2>
-            </div>
-            <p className="text-sm text-white/80 font-medium">
-              {t(`alert_detail.${trafficLight.color.toLowerCase()}_note`)}
-            </p>
-          </div>
-        </div>
+      {/* Scrollable content — 4-step staged flow */}
+      <div className="flex-1 overflow-y-auto p-5">
+        <div className="relative pl-8">
+          {/* Connecting vertical line */}
+          <div className="absolute left-[11px] top-2 bottom-0 w-px bg-white/8" />
 
-        {/* Decision Brief */}
-        <div className="space-y-4">
-          <div className="flex items-center space-x-2">
-            <i className="fas fa-bolt text-white/30 text-xs" />
-            <h3 className="font-mono text-[10px] text-white/50 uppercase tracking-[0.2em]">
-              {t("dossier.decision_brief")} {functionTag} // {briefingType.toUpperCase()}
-            </h3>
-          </div>
-          <div className="bg-tactical-800 border border-white/10 rounded-lg p-4">
-            <div className={`text-[10px] font-mono mb-1 uppercase tracking-widest ${tagColor}`}>
-              {t("dossier.operational_meaning")}
+          {/* STEP 1: SITUATION */}
+          <div className="relative pb-6">
+            <div className="absolute left-[-21px] top-0.5 w-[22px] h-[22px] rounded-full bg-tactical-900 border border-white/20 flex items-center justify-center">
+              <span className="text-[9px] font-mono font-bold text-white/60">1</span>
             </div>
-            <p className="text-white font-medium text-lg mb-4">{meaning}</p>
-
-            <div className="text-[10px] font-mono text-white/40 mb-2 uppercase tracking-widest border-t border-white/10 pt-4">
-              {t("dossier.recommended_actions")}
-            </div>
-            <ul className="space-y-2 text-sm text-white/80">
-              {actions.map((action, i) => (
-                <li key={i} className="flex items-start">
-                  <span className="text-alert-critical mr-2">&rsaquo;</span> {action}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        {/* Telemetry Data */}
-        <div className="space-y-4">
-          <div className="flex items-center space-x-2">
-            <i className="fas fa-chart-line text-white/30 text-xs" />
-            <h3 className="font-mono text-[10px] text-white/50 uppercase tracking-[0.2em]">
-              {t("dossier.telemetry_data")}
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            <div className="bg-tactical-800 border border-white/5 rounded p-3">
-              <div className="text-[10px] font-mono text-white/40 uppercase mb-1">{t("dossier.co_occurring_types")}</div>
-              <div className="text-3xl font-black font-mono">{alert.composite_types}</div>
-              <div className="mt-2 text-[9px] text-white/40 font-mono leading-tight uppercase">
-                {alert.composite_types_list.map((type, i) => (
-                  <span key={i}>{type}{i < alert.composite_types_list.length - 1 ? <br /> : ""}</span>
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-3">
-              <div className="bg-tactical-800 border border-white/5 rounded p-3" style={isCritical ? { borderColor: "rgba(255,42,42,0.2)" } : {}}>
-                <div className="text-[10px] font-mono text-white/40 uppercase mb-1">{t("dossier.baseline_multiplier")}</div>
-                <div className={`text-3xl font-black font-mono ${isCritical ? "text-alert-critical" : ""}`}>
-                  {alert.baseline_multiplier !== null ? alert.baseline_multiplier.toFixed(1) : "--"}
-                  <span className={`text-lg ${isCritical ? "text-alert-critical/50" : "text-white/30"}`}>x</span>
+            <div className="text-[9px] font-mono uppercase tracking-[0.2em] text-white/30 mb-3">Situation</div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="bg-tactical-800 border border-white/5 rounded p-3">
+                <div className="text-[10px] font-mono text-white/40 uppercase mb-1">{t("dossier.co_occurring_types")}</div>
+                <div className="text-3xl font-black font-mono">{alert.composite_types}</div>
+                <div className="mt-2 text-[9px] text-white/40 font-mono leading-tight uppercase">
+                  {alert.composite_types_list.map((type, i) => (
+                    <span key={i}>{type}{i < alert.composite_types_list.length - 1 ? <br /> : ""}</span>
+                  ))}
                 </div>
-                {/* Visual bar: normal range vs current */}
-                {alert.baseline_multiplier !== null && (
-                  <div className="mt-2 relative h-2 bg-white/5 rounded-sm overflow-hidden">
-                    <div className="absolute left-0 top-0 h-full bg-white/10" style={{ width: `${Math.min(100 / alert.baseline_multiplier * 100, 100)}%` }} />
-                    <div className="absolute left-0 top-0 h-full rounded-sm" style={{
-                      width: `${Math.min(alert.baseline_multiplier / 6 * 100, 100)}%`,
-                      backgroundColor: isCritical ? "#ff2a2a" : alert.baseline_multiplier > 3 ? "#f59e0b" : "#10b981",
-                      opacity: 0.8,
-                    }} />
-                    <div className="absolute top-0 h-full w-px bg-white/40" style={{ left: `${100 / 6 * 100}%` }} title="1x baseline" />
-                  </div>
-                )}
               </div>
-              <div className="bg-tactical-800 border border-white/5 rounded p-3 flex justify-between items-center">
-                <div>
-                  <div className="text-[10px] font-mono text-white/40 uppercase mb-1">{t("dossier.probability")}</div>
-                  <div className="text-xl font-black font-mono">
-                    {alert.empirical_probability !== null ? `${(alert.empirical_probability * 100).toFixed(1)}%` : "--"}
+              <div className="space-y-3">
+                <div className="bg-tactical-800 border border-white/5 rounded p-3" style={isCritical ? { borderColor: "rgba(255,42,42,0.2)" } : {}}>
+                  <div className="text-[10px] font-mono text-white/40 uppercase mb-1">{t("dossier.baseline_multiplier")}</div>
+                  <div className={`text-3xl font-black font-mono ${isCritical ? "text-alert-critical" : ""}`}>
+                    {alert.baseline_multiplier !== null ? alert.baseline_multiplier.toFixed(1) : "--"}
+                    <span className={`text-lg ${isCritical ? "text-alert-critical/50" : "text-white/30"}`}>x</span>
                   </div>
-                </div>
-                {alert.surprise_score !== null && (
-                  <div className="text-right">
-                    <div className="text-[10px] font-mono text-white/40 uppercase mb-1">{t("dossier.surprise")}</div>
-                    <div className={`text-xs font-black font-mono px-1 rounded border ${
-                      alert.is_novel
-                        ? "bg-alert-elevated/20 text-alert-elevated border-alert-elevated/30"
-                        : "text-white/60 border-white/20"
-                    }`}>
-                      {alert.surprise_score.toFixed(2)}{alert.is_novel ? ` ${t("alert_card.novel")}` : ""}
+                  <div className="text-[9px] font-mono text-white/25 mt-1">{t("dossier.baseline_reference")}</div>
+                  {alert.baseline_multiplier !== null && (
+                    <div className="mt-2 relative h-2 bg-white/5 rounded-sm overflow-hidden">
+                      <div className="absolute left-0 top-0 h-full bg-white/10" style={{ width: `${Math.min(100 / alert.baseline_multiplier * 100, 100)}%` }} />
+                      <div className="absolute left-0 top-0 h-full rounded-sm" style={{
+                        width: `${Math.min(alert.baseline_multiplier / 6 * 100, 100)}%`,
+                        backgroundColor: isCritical ? "#ff2a2a" : alert.baseline_multiplier > 3 ? "#f59e0b" : "#10b981",
+                        opacity: 0.8,
+                      }} />
+                      <div className="absolute top-0 h-full w-px bg-white/40" style={{ left: `${100 / 6 * 100}%` }} title="1x baseline" />
                     </div>
-                    {alert.surprise_score !== null && (
-                      <div className="text-[9px] font-mono text-white/40 mt-1">
-                        {alert.surprise_score >= 0.8
-                          ? t("dossier.surprise_high")
-                          : alert.surprise_score >= 0.6
-                          ? t("dossier.surprise_medium")
-                          : t("dossier.surprise_low")}
-                      </div>
-                    )}
+                  )}
+                </div>
+                <div className="bg-tactical-800 border border-white/5 rounded p-3 flex justify-between items-center">
+                  <div>
+                    <div className="text-[10px] font-mono text-white/40 uppercase mb-1">{t("dossier.probability")}</div>
+                    <div className="text-xl font-black font-mono">
+                      {alert.empirical_probability !== null ? `${(alert.empirical_probability * 100).toFixed(1)}%` : "--"}
+                    </div>
                   </div>
-                )}
+                  {alert.surprise_score !== null && (
+                    <div className="text-right">
+                      <div className="text-[10px] font-mono text-white/40 uppercase mb-1">{t("dossier.surprise")}</div>
+                      <div className={`text-xs font-black font-mono px-1 rounded border ${
+                        alert.is_novel
+                          ? "bg-alert-elevated/20 text-alert-elevated border-alert-elevated/30"
+                          : "text-white/60 border-white/20"
+                      }`}>
+                        {alert.surprise_score.toFixed(2)}{alert.is_novel ? ` ${t("alert_card.novel")}` : ""}
+                      </div>
+                      {alert.surprise_score !== null && (
+                        <div className="text-[9px] font-mono text-white/40 mt-1">
+                          {alert.surprise_score >= 0.8
+                            ? t("dossier.surprise_high")
+                            : alert.surprise_score >= 0.6
+                            ? t("dossier.surprise_medium")
+                            : t("dossier.surprise_low")}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* Spillover Vectors */}
-        {alert.spillover_districts.length > 0 && (
-          <div className="space-y-2">
-            <h3 className="font-mono text-[10px] text-white/50 uppercase tracking-[0.2em]">{t("dossier.spillover_vectors")}</h3>
-            <div className="flex space-x-2">
-              {alert.spillover_districts.map((d) => (
-                <div
-                  key={`${d.country}-${d.admin2}`}
-                  className="flex-1 bg-tactical-800 border border-alert-elevated/30 rounded p-2 flex justify-between items-center"
-                >
-                  <span className="text-[10px] font-mono uppercase text-white/70">
-                    <i className="fas fa-location-crosshairs text-alert-elevated mr-1" />
-                    {d.admin2}
-                  </span>
-                  <span className="text-[10px] font-mono text-white/40">W={d.transport_cost.toFixed(2)}</span>
+            {alert.spillover_districts.length > 0 && (
+              <div className="mt-3 space-y-2">
+                <h3 className="font-mono text-[10px] text-white/50 uppercase tracking-[0.2em]">{t("dossier.spillover_vectors")}</h3>
+                <div className="flex space-x-2">
+                  {alert.spillover_districts.map((d) => (
+                    <div
+                      key={`${d.country}-${d.admin2}`}
+                      className="flex-1 bg-tactical-800 border border-alert-elevated/30 rounded p-2 flex justify-between items-center"
+                    >
+                      <span className="text-[10px] font-mono uppercase text-white/70">
+                        <i className="fas fa-location-crosshairs text-alert-elevated mr-1" />
+                        {d.admin2}
+                      </span>
+                      <span className="text-[10px] font-mono text-white/40">W={d.transport_cost.toFixed(2)}</span>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              </div>
+            )}
+          </div>
+
+          {/* STEP 2: ASSESSMENT */}
+          <div className="relative pb-6">
+            <div className="absolute left-[-21px] top-0.5 w-[22px] h-[22px] rounded-full bg-tactical-900 border border-white/20 flex items-center justify-center">
+              <span className="text-[9px] font-mono font-bold text-white/60">2</span>
+            </div>
+            <div className="text-[9px] font-mono uppercase tracking-[0.2em] text-white/30 mb-3">Assessment</div>
+            <div
+              className="rounded-lg p-4 relative overflow-hidden"
+              style={{
+                border: `1px solid ${trafficLight.color === "RED" ? "rgba(255,42,42,0.25)" : trafficLight.color === "AMBER" ? "rgba(245,158,11,0.25)" : "rgba(16,185,129,0.25)"}`,
+                background: trafficLight.color === "RED" ? "rgba(255,42,42,0.06)" : trafficLight.color === "AMBER" ? "rgba(245,158,11,0.06)" : "rgba(16,185,129,0.06)",
+              }}
+            >
+              <div className="absolute right-[-20px] top-[-20px] opacity-10">
+                <i className="fas fa-triangle-exclamation text-[80px]" style={{ color: trafficLight.color === "RED" ? "#ff2a2a" : trafficLight.color === "AMBER" ? "#f59e0b" : "#10b981" }} />
+              </div>
+              <div className="relative z-10">
+                <div className={`text-[10px] font-mono uppercase tracking-widest mb-2 ${conditionColor}`}>
+                  {t("dossier.system_assessment")}
+                </div>
+                <div className="flex items-center space-x-3 mb-2">
+                  <div className={`w-3 h-3 rounded-full ${dotGlow}`} />
+                  <h2 className={`text-2xl font-black tracking-widest uppercase ${conditionColor}`}>
+                    {conditionLabel}
+                  </h2>
+                </div>
+                <p className="text-[13px] font-sans text-white/70">
+                  {t(`alert_detail.${trafficLight.color.toLowerCase()}_note`)}
+                </p>
+              </div>
+            </div>
+            <div className="mt-3 bg-tactical-800 border border-white/10 rounded-lg p-4">
+              <div className={`text-[10px] font-mono mb-1 uppercase tracking-widest ${tagColor}`}>
+                {t("dossier.operational_meaning")}
+              </div>
+              <p className="text-white font-sans font-medium text-base">{meaning}</p>
             </div>
           </div>
-        )}
 
-        {/* Response form (L3) */}
-        <ResponseForm alert={alert} actions={actions} />
+          {/* STEP 3: CONTEXT */}
+          <div className="relative pb-6">
+            <div className="absolute left-[-21px] top-0.5 w-[22px] h-[22px] rounded-full bg-tactical-900 border border-white/20 flex items-center justify-center">
+              <span className="text-[9px] font-mono font-bold text-white/60">3</span>
+            </div>
+            <div className="text-[9px] font-mono uppercase tracking-[0.2em] text-white/30 mb-3">Context</div>
+            <div className="bg-tactical-800 border border-white/10 rounded-lg p-4 mb-3">
+              <div className="text-[10px] font-mono text-white/40 mb-2 uppercase tracking-widest">
+                {t("dossier.recommended_actions")} // {functionTag} / {briefingType.toUpperCase()}
+              </div>
+              <ul className="space-y-2 text-[13px] font-sans text-white/70">
+                {actions.map((action, i) => (
+                  <li key={i} className="flex items-start">
+                    <span className="text-alert-critical mr-2">&rsaquo;</span> {action}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <ProgrammeExposure
+              country={alert.country}
+              admin2={alert.admin2}
+              geoKey={alert.geo_key}
+            />
+          </div>
+
+          {/* STEP 4: RESPOND */}
+          <div className="relative pb-2">
+            <div className={`absolute left-[-21px] top-0.5 w-[22px] h-[22px] rounded-full flex items-center justify-center ${
+              alert.status === "responded"
+                ? "bg-alert-responded/20 border border-alert-responded/40"
+                : "bg-tactical-900 border border-alert-critical/40"
+            }`}>
+              <span className={`text-[9px] font-mono font-bold ${alert.status === "responded" ? "text-alert-responded" : "text-alert-critical"}`}>4</span>
+            </div>
+            <div className="text-[9px] font-mono uppercase tracking-[0.2em] text-white/30 mb-3">Respond</div>
+            <ResponseForm alert={alert} actions={actions} />
+          </div>
+        </div>
 
         {/* Data source attribution */}
-        <div className="mt-4 pt-3 border-t border-white/5">
+        <div className="mt-4 pt-3 border-t border-white/8">
           <p className="text-[9px] font-mono text-white/25 leading-relaxed">
             Source: ACLED (Armed Conflict Location &amp; Event Data). Co-occurrence detection via TREMOR L1 pipeline.
             Baseline period: rolling 52-week window. Methodology: event-type co-occurrence with Bonferroni-corrected significance thresholds.

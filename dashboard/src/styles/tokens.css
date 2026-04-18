@@ -21,6 +21,12 @@
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
   }
 
+  .hud-chrome {
+    background: rgba(8, 8, 8, 0.95);
+    backdrop-filter: blur(12px);
+    border-color: rgba(255, 255, 255, 0.04);
+  }
+
   .map-bg {
     background-color: #050505;
     background-image:
@@ -59,6 +65,12 @@
   padding: 6px 10px; border-radius: 0; box-shadow: 0 4px 20px rgba(0,0,0,0.5);
 }
 .leaflet-tooltip.tremor-tooltip::before { display: none; }
+
+@media (pointer: coarse) {
+  button, [role="button"], input, select, textarea {
+    min-height: 44px;
+  }
+}
 
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
