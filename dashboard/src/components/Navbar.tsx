@@ -35,7 +35,7 @@ export function Navbar({ onOpenPreferences }: NavbarProps) {
   }
 
   return (
-    <header className="hud-panel border-b border-white/10 h-14 flex items-center justify-between px-6 z-50">
+    <header className="hud-chrome border-b border-white/10 h-14 flex items-center justify-between px-6 z-50">
       <div className="flex items-center space-x-6">
         <div className="flex items-center space-x-3">
           <i className="fas fa-satellite-dish text-white/50" />

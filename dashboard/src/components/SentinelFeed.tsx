@@ -19,7 +19,7 @@ export function SentinelFeed() {
 
   if (aggregates.length === 0) {
     return (
-      <footer className="hud-panel border-t border-white/10 h-8 flex items-center px-4 z-50 text-[10px] font-mono uppercase tracking-widest text-white/60">
+      <footer className="hud-chrome border-t border-white/10 h-8 flex items-center px-4 z-50 text-[10px] font-mono uppercase tracking-widest text-white/60">
         <div className="flex items-center space-x-2">
           <i className="fas fa-eye text-white/30" />
           <span>{t("dashboard.sentinel_empty")}</span>
@@ -32,7 +32,7 @@ export function SentinelFeed() {
   const items = [...aggregates, ...aggregates];
 
   return (
-    <footer className="hud-panel border-t border-white/10 h-8 flex items-center px-4 z-50 text-[10px] font-mono uppercase tracking-widest text-white/60">
+    <footer className="hud-chrome border-t border-white/10 h-8 flex items-center px-4 z-50 text-[10px] font-mono uppercase tracking-widest text-white/60">
       <div className="flex items-center space-x-2 mr-6 text-white flex-shrink-0">
         <i className="fas fa-eye text-alert-safe" />
         <span className="font-bold">{t("sentinel.community_obs_7d")} {total}</span>

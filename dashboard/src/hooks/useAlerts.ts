@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { useAlertStore } from "@/stores/alertStore";
 import { useUserStore } from "@/stores/userStore";
@@ -19,6 +19,7 @@ export function useAlerts() {
   const { setAlerts, addAlert, sortedAlerts, alerts: existingAlerts, setResponseData, setOutcomeData } = useAlertStore();
   const { preferences, user } = useUserStore();
   const demoAlertsRef = useRef<Alert[] | null>(null);
+  const [loading, setLoading] = useState(true);
 
   if (user?.id === "demo-user-001" && existingAlerts.length > 0 && !demoAlertsRef.current) {
     demoAlertsRef.current = existingAlerts;
@@ -37,9 +38,11 @@ export function useAlerts() {
         );
         setAlerts(filtered);
       }
+      setLoading(false);
       return;
     }
 
+    setLoading(true);
     const fetchAlerts = async () => {
       let query = supabase
         .from("alerts")
@@ -82,7 +85,7 @@ export function useAlerts() {
       }
     };
 
-    fetchAlerts();
+    fetchAlerts().finally(() => setLoading(false));
 
     const channel = supabase
       .channel("alerts-realtime")
@@ -127,5 +130,5 @@ export function useAlerts() {
     };
   }, [preferences?.countries, threshold, setAlerts, addAlert, setResponseData, setOutcomeData]);
 
-  return { alerts: sortedAlerts() };
+  return { alerts: sortedAlerts(), loading };
 }
