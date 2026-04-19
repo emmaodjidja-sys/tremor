@@ -78,18 +78,22 @@ serve(async (req) => {
     const priority = severity === "CRITICAL" ? "5" : severity === "HIGH" ? "4" : "3";
     const tags = severity === "CRITICAL" ? "rotating_light,warning" : "warning";
 
-    const dashboardUrl = "https://app.tremor.emmanuelneneodjidja.org";
+    const dashboardUrl = "https://www.emmanuelneneodjidja.org/tremor-app";
 
-    const ntfyResp = await fetch(`https://ntfy.sh/${NTFY_TOPIC}`, {
+    const ntfyResp = await fetch("https://ntfy.sh", {
       method: "POST",
-      headers: {
-        Title: title,
-        Priority: priority,
-        Tags: tags,
-        Click: dashboardUrl,
-        Actions: `view, Open Dashboard, ${dashboardUrl}`,
-      },
-      body: body,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        topic: NTFY_TOPIC,
+        title,
+        message: body,
+        priority: Number(priority),
+        tags: tags.split(","),
+        click: dashboardUrl,
+        actions: [
+          { action: "view", label: "Open Dashboard", url: dashboardUrl, clear: true },
+        ],
+      }),
     });
 
     results.ntfy_sent = ntfyResp.ok;
