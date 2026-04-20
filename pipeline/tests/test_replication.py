@@ -63,3 +63,41 @@ def test_temporal_escalation_exclusive(output):
 
 def test_kafd_ied_sample_size(output):
     assert output["kafd_ied_weeks"] >= 250, f"KAFD+IED weeks: {output['kafd_ied_weeks']}"
+
+
+def test_ident_robustness_present(output):
+    assert "ident_robustness" in output
+    assert "ident_pr_curve" in output
+    # Keys come back as strings because JSON.
+    assert set(output["ident_robustness"].keys()) == {"1", "2", "3", "4", "5"}
+    assert len(output["ident_pr_curve"]) == 5
+
+
+def test_ident_robustness_n2_lift_in_range(output):
+    """
+    N=2 lift is a district-level, non-flagged-weeks quantity — distinct from
+    the page's 8.8x headline (which is a week-level t+1 effect). First-pass
+    value on real data: ~7.6x. Tolerance ±0.9 accommodates clean-baseline
+    sampling drift (seed=42, n_sample=8000). See spec §3.6.
+    """
+    lift = output["ident_robustness"]["2"]["lift"]
+    assert 7.0 <= lift <= 8.5, f"N=2 lift={lift:.3f}, expected ~7.6x in [7.0, 8.5]"
+
+
+def test_ident_robustness_sanity(output):
+    for n in ["1", "2", "3", "4", "5"]:
+        row = output["ident_robustness"][n]
+        assert 0.0 <= row["precision"] <= 1.0
+        assert 0.0 <= row["recall"] <= 1.0
+        # F1 algebra
+        p, r = row["precision"], row["recall"]
+        expected_f1 = 2 * p * r / (p + r) if (p + r) else 0.0
+        assert abs(row["f1"] - expected_f1) < 1e-6
+        # TP+FP+TN+FN+excluded = total districts (expected near 1,510)
+        total = row["tp"] + row["fp"] + row["tn"] + row["fn"] + row["excluded"]
+        assert 1400 <= total <= 1600, f"N={n} total={total}"
+
+
+def test_bonferroni_bumped_to_49():
+    from src.config import BONFERRONI_TESTS
+    assert BONFERRONI_TESTS == 49
