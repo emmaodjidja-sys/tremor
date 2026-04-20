@@ -62,7 +62,7 @@ def compute_identification_robustness(weekly, clean_baseline_rate, n_values=(1, 
     FLAGGED(N):       district had >=1 district-week with KAFD>=N AND IED>=N.
     HIGH_VIOLENCE(N): district's attack-rate on *non-flagged weeks only*
                      is >= 8.8x the clean_baseline_rate. Excludes KAFD/IED
-                     from the numerator via weekly[k]['attacks_excl_kafd_ied'].
+                     from the numerator via weekly[k]['attacks_excl'].
 
     Districts with zero non-flagged weeks at a given N are excluded from
     the confusion matrix at that N.
@@ -111,7 +111,7 @@ def compute_identification_robustness(weekly, clean_baseline_rate, n_values=(1, 
                 excluded += 1
                 continue
 
-            attacks = sum(d["attacks_excl_kafd_ied"] for _, d in non_flagged)
+            attacks = sum(d["attacks_excl"] for _, d in non_flagged)
             rate = attacks / len(non_flagged)
             high = rate >= hv_threshold
             flagged = district_key in flagged_set

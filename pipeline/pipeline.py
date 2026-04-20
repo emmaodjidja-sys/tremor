@@ -18,6 +18,7 @@ from src.analysis.cooccurrence import (
     compute_sensitivity_threshold, compute_sensitivity_region,
     compute_concentration,
 )
+from src.analysis.sensitivity import compute_identification_robustness
 from src.analysis.actor_profiles import (
     build_actor_weekly, compute_tactical_profiles,
     compute_jnim_ratios, compute_signal_by_actor,
@@ -82,6 +83,14 @@ def run(acled_path):
     print(f"  │ Pre-signal corridor (excl):      {metrics_excl['pre_signal_corridor']}           │")
     print(f"  │ Pre-signal corridor (incl):      {metrics_incl['pre_signal_corridor']}           │")
     print(f"  └─────────────────────────────────────────────────────┘")
+
+    # ── STEP 4a: IDENTIFICATION ROBUSTNESS SWEEP ───────────────
+    print("\n[4a/8] Computing identification robustness sweep...")
+    ident_result = compute_identification_robustness(
+        weekly, clean_baseline_rate=baseline_excl, n_values=[1, 2, 3, 4, 5]
+    )
+    print(f"  Ident sweep N=2: lift={ident_result['ident_robustness'][2]['lift']:.2f}x, "
+          f"flagged={ident_result['ident_robustness'][2]['flagged']} districts")
 
     # ── STEP 5: EXCLUSIVE SIGNAL TEST ──────────────────────────
     print("\n[5/8] Running exclusive signal test...")
@@ -155,6 +164,8 @@ def run(acled_path):
         "districts_with_composite": concentration["districts_with_composite"],
         "composite_weeks": len(composite),
         "kafd_ied_weeks": len(ki_keys),
+        "ident_robustness": ident_result["ident_robustness"],
+        "ident_pr_curve":   ident_result["ident_pr_curve"],
         "headline_exclusive": {
             "district_identification": metrics_excl["district_identification"],
             "temporal_escalation_t0": metrics_excl["temporal_escalation_t0"],

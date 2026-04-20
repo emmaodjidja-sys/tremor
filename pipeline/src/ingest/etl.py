@@ -27,7 +27,7 @@ def build_weekly_panel(raw, countries, outcome_types, tracked_types):
     """
     Build admin2 x week panel from event-level data.
     Returns:
-      weekly: dict of (country, admin2, iso_week) -> {types, attacks, attacks_excl_kafd_ied, fatalities}
+      weekly: dict of (country, admin2, iso_week) -> {types, attacks, attacks_excl, fatalities}
       outcome_lookup: dict of (country, admin2, iso_week) -> attack count
       outcome_excl_lookup: dict excluding KAFD+IED from outcome
     """

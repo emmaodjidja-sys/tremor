@@ -15,24 +15,24 @@ def _make_weekly():
                       "Remote explosive/landmine/IED": 2 if w == 0 else 0,
                       "Attack": 3 if w > 0 else 0},
             "n_distinct_types": 2 if w == 0 else 1,
-            "attacks_excl_kafd_ied": 3 if w > 0 else 0,
+            "attacks_excl": 3 if w > 0 else 0,
         }
         weekly[("X", "B", w)] = {
             "types": {"Abduction/forced disappearance": 2 if w == 0 else 0,
                       "Remote explosive/landmine/IED": 2 if w == 0 else 0,
                       "Attack": 0},
             "n_distinct_types": 2 if w == 0 else 0,
-            "attacks_excl_kafd_ied": 0,
+            "attacks_excl": 0,
         }
         weekly[("X", "C", w)] = {
             "types": {"Attack": 4},
             "n_distinct_types": 1,
-            "attacks_excl_kafd_ied": 4,
+            "attacks_excl": 4,
         }
         weekly[("X", "D", w)] = {
             "types": {"Attack": 0},
             "n_distinct_types": 0,
-            "attacks_excl_kafd_ied": 0,
+            "attacks_excl": 0,
         }
     return weekly
 
@@ -97,7 +97,7 @@ def test_ident_robustness_excluded_counted():
                       "Remote explosive/landmine/IED": 2,
                       "Attack": 5},
             "n_distinct_types": 2,
-            "attacks_excl_kafd_ied": 5,
+            "attacks_excl": 5,
         }
     }
     result = compute_identification_robustness(weekly, clean_baseline_rate=0.5, n_values=[1])
