@@ -54,6 +54,35 @@ def run_full_sensitivity(weekly, outcome_lookup, baseline):
     return results
 
 
+def compute_identification_robustness(weekly, clean_baseline_rate, n_values=(1, 2, 3, 4, 5)):
+    """
+    Robustness sweep: for each N, cross-tab FLAGGED(N) x HIGH_VIOLENCE(N)
+    at admin2-district level.
+
+    FLAGGED(N):       district had >=1 district-week with KAFD>=N AND IED>=N.
+    HIGH_VIOLENCE(N): district's attack-rate on *non-flagged weeks only*
+                     is >= 8.8x the clean_baseline_rate. Excludes KAFD/IED
+                     from the numerator via weekly[k]['attacks_excl_kafd_ied'].
+
+    Districts with zero non-flagged weeks at a given N are excluded from
+    the confusion matrix at that N.
+
+    Returns {"ident_robustness": {N: {tp, fp, tn, fn, precision, recall, f1,
+                                      lift, flagged, high_violence, excluded,
+                                      p_value}},
+             "ident_pr_curve":   [{n, precision, recall}, ...]}.
+    """
+    # Placeholder returning the schema; real logic arrives in Task 2.
+    ident = {}
+    for n in n_values:
+        ident[n] = {"tp": 0, "fp": 0, "tn": 0, "fn": 0,
+                    "precision": 0.0, "recall": 0.0, "f1": 0.0, "lift": 0.0,
+                    "flagged": 0, "high_violence": 0, "excluded": 0,
+                    "p_value": 1.0}
+    pr_curve = [{"n": n, "precision": 0.0, "recall": 0.0} for n in n_values]
+    return {"ident_robustness": ident, "ident_pr_curve": pr_curve}
+
+
 def _compute_sensitivity_period(weekly, outcome_lookup, baseline, periods):
     """Signal stability across time periods."""
     results = []
