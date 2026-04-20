@@ -72,14 +72,85 @@ def compute_identification_robustness(weekly, clean_baseline_rate, n_values=(1, 
                                       p_value}},
              "ident_pr_curve":   [{n, precision, recall}, ...]}.
     """
-    # Placeholder returning the schema; real logic arrives in Task 2.
+    from collections import defaultdict
+
+    # Pre-index weekly by district for repeated access.
+    by_district = defaultdict(list)
+    for (country, admin2, week), data in weekly.items():
+        by_district[(country, admin2)].append(((country, admin2, week), data))
+
+    HIGH_VIOLENCE_MULTIPLIER = 8.8
+    hv_threshold = HIGH_VIOLENCE_MULTIPLIER * clean_baseline_rate
+
     ident = {}
+    pr_curve = []
+
     for n in n_values:
-        ident[n] = {"tp": 0, "fp": 0, "tn": 0, "fn": 0,
-                    "precision": 0.0, "recall": 0.0, "f1": 0.0, "lift": 0.0,
-                    "flagged": 0, "high_violence": 0, "excluded": 0,
+        flagged_set = set()
+        # Pass 1: determine flagged districts and flagged weeks.
+        flagged_weeks_per_district = defaultdict(set)
+        for district_key, rows in by_district.items():
+            for week_key, d in rows:
+                if (d["types"].get("Abduction/forced disappearance", 0) >= n
+                        and d["types"].get("Remote explosive/landmine/IED", 0) >= n):
+                    flagged_set.add(district_key)
+                    flagged_weeks_per_district[district_key].add(week_key)
+
+        # Pass 2: compute non-flagged-week attack rate per district; exclude
+        # districts with zero non-flagged weeks.
+        tp = fp = tn = fn = 0
+        excluded = 0
+        high_violence_count = 0
+        flagged_attacks = 0
+        flagged_non_flagged_weeks = 0
+
+        for district_key, rows in by_district.items():
+            non_flagged = [(wk, d) for wk, d in rows
+                            if wk not in flagged_weeks_per_district[district_key]]
+            if not non_flagged:
+                excluded += 1
+                continue
+
+            attacks = sum(d["attacks_excl_kafd_ied"] for _, d in non_flagged)
+            rate = attacks / len(non_flagged)
+            high = rate >= hv_threshold
+            flagged = district_key in flagged_set
+
+            if high:
+                high_violence_count += 1
+            if flagged:
+                flagged_attacks += attacks
+                flagged_non_flagged_weeks += len(non_flagged)
+
+            if flagged and high:
+                tp += 1
+            elif flagged and not high:
+                fp += 1
+            elif not flagged and high:
+                fn += 1
+            else:
+                tn += 1
+
+        precision = tp / (tp + fp) if (tp + fp) else 0.0
+        recall = tp / (tp + fn) if (tp + fn) else 0.0
+        f1 = (2 * precision * recall / (precision + recall)
+              if (precision + recall) else 0.0)
+        flagged_rate = (flagged_attacks / flagged_non_flagged_weeks
+                        if flagged_non_flagged_weeks else 0.0)
+        lift = flagged_rate / clean_baseline_rate if clean_baseline_rate else 0.0
+
+        # p-value placeholder: permutation / Mann-Whitney to be wired in a later
+        # task if exact significance is required. Leave 1.0 for now, assert a
+        # Bonferroni-friendly threshold only in the replication test.
+        ident[n] = {"tp": tp, "fp": fp, "tn": tn, "fn": fn,
+                    "precision": precision, "recall": recall, "f1": f1,
+                    "lift": lift,
+                    "flagged": len(flagged_set),
+                    "high_violence": high_violence_count,
+                    "excluded": excluded,
                     "p_value": 1.0}
-    pr_curve = [{"n": n, "precision": 0.0, "recall": 0.0} for n in n_values]
+        pr_curve.append({"n": n, "precision": precision, "recall": recall})
+
     return {"ident_robustness": ident, "ident_pr_curve": pr_curve}
 
 
