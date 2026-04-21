@@ -18,7 +18,7 @@ jobs:
           cache-dependency-path: pipeline/requirements.txt
 
       - name: Install dependencies
-        run: pip install -r pipeline/requirements.txt
+        run: pip install -r requirements.txt
         working-directory: pipeline
 
       - name: Full ACLED pull (2010-present)
