@@ -91,3 +91,24 @@ def test_injector_fails_without_markers(tmp_path):
     )
     assert result.returncode != 0
     assert "marker" in result.stderr.lower()
+
+
+def test_injector_preserves_crlf_line_endings(tmp_path):
+    """Windows-authored HTML often has CRLF. The injector must not silently
+    convert to LF — that would produce massive git-diff noise on first run
+    and break byte-level idempotence against the original file."""
+    html = tmp_path / "index.html"
+    crlf = FIXTURE_HTML.replace("\n", "\r\n")
+    # Write bytes directly so we control the line endings.
+    html.write_bytes(crlf.encode("utf-8"))
+    js = tmp_path / "pipeline.json"
+    js.write_text(json.dumps(FIXTURE_JSON), encoding="utf-8")
+
+    _run_injector(js, html)
+
+    raw = html.read_bytes()
+    # Confirm every newline is still CRLF (no bare LFs introduced).
+    assert b"\r\n" in raw, "expected CRLF line endings preserved"
+    assert raw.count(b"\n") == raw.count(b"\r\n"), (
+        "injector introduced bare LFs; line endings were partially converted"
+    )

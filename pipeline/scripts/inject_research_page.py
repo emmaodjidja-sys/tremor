@@ -44,6 +44,10 @@ def inject(html, data):
         )
     indent = match.group(1)
     replacement = build_block(data, indent=indent)
+    # Match the surrounding file's line-ending style so splicing LF-only JSON
+    # into a CRLF HTML does not leave mixed newlines.
+    if "\r\n" in html:
+        replacement = replacement.replace("\n", "\r\n")
     return html[: match.start()] + replacement + html[match.end():]
 
 
@@ -54,7 +58,9 @@ def main(argv):
     _, json_path, html_path = argv
     with open(json_path, encoding="utf-8") as f:
         data = json.load(f)
-    with open(html_path, encoding="utf-8") as f:
+    # newline="" on the read preserves CRLF vs LF byte-for-byte so idempotent
+    # rewrites do not silently convert line endings (Windows-authored HTML).
+    with open(html_path, encoding="utf-8", newline="") as f:
         html = f.read()
     try:
         updated = inject(html, data)
