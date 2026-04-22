@@ -23,7 +23,7 @@ from pathlib import Path
 
 from src.config import COUNTRIES, RAW
 
-ACLED_EXPORT_URL = "https://api.acleddata.com/acled/read"
+ACLED_EXPORT_URL = "https://acleddata.com/api/acled/read"
 
 
 def download(mode="incremental", days=60):
