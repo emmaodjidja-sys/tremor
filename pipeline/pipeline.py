@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from src.config import (
     COUNTRIES, REGIONS, OUTCOME_TYPES, TRACKED_TYPES,
     COMPOSITE_MIN_TYPES, CLEAN_BASELINE_SAMPLE, CLEAN_BASELINE_SEED,
-    LAGS, PRE_SIGNAL_LAGS, BONFERRONI_THRESHOLD,
+    LAGS, PRE_SIGNAL_LAGS, BONFERRONI_THRESHOLD, RAW,
 )
 from src.ingest.etl import load_acled, build_weekly_panel
 from src.analysis.cooccurrence import (
@@ -255,7 +255,15 @@ def run(acled_path):
     return output
 
 
+def _latest_acled_csv():
+    csvs = sorted(RAW.glob("ACLED_Data_*.csv"))
+    if not csvs:
+        raise FileNotFoundError(
+            f"No ACLED_Data_*.csv in {RAW}. Run `python -m src.ingest.acled_client` first."
+        )
+    return csvs[-1]
+
+
 if __name__ == "__main__":
-    import sys
-    acled_path = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/acled_data/ACLED Data_2026-03-26.csv"
+    acled_path = sys.argv[1] if len(sys.argv) > 1 else str(_latest_acled_csv())
     run(acled_path)
