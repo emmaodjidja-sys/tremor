@@ -13,6 +13,11 @@ env/
 # Node
 node_modules/
 dashboard/dist/
+dashboard/.vite/
+dashboard/node_modules/.vite/
+
+# Claude / Superpowers
+.superpowers/
 
 # Environment
 .env
