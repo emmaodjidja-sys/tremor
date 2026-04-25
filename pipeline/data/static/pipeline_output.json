@@ -1,1 +1,421 @@
-{"version":"L1-pipeline-v1","data_source":"/home/claude/acled_data/ACLED Data_2026-03-26.csv","total_events":100184,"countries":13,"districts":1503,"districts_with_composite":896,"composite_weeks":13984,"kafd_ied_weeks":292,"headline_exclusive":{"district_identification":8.8,"temporal_escalation_t0":1.18,"temporal_escalation_t1":1.04,"baseline":0.2412,"pre_signal_corridor":2.042},"headline_inclusive":{"district_identification":9.4,"temporal_escalation_t0":1.58,"temporal_escalation_t1":1.07,"baseline":0.2625,"pre_signal_corridor":2.286},"lead_lag_exclusive":{"-4":{"mean":2.0068,"ci_lo":1.7344,"ci_hi":2.2793,"n":292},"-3":{"mean":1.9897,"ci_lo":1.7071,"ci_hi":2.2724,"n":292},"-2":{"mean":2.0719,"ci_lo":1.7944,"ci_hi":2.3494,"n":292},"-1":{"mean":2.0993,"ci_lo":1.8151,"ci_hi":2.3835,"n":292},"0":{"mean":2.4007,"ci_lo":2.0926,"ci_hi":2.7088,"n":292},"1":{"mean":2.1199,"ci_lo":1.8422,"ci_hi":2.3975,"n":292},"2":{"mean":1.9692,"ci_lo":1.7115,"ci_hi":2.2269,"n":292},"3":{"mean":1.9349,"ci_lo":1.6728,"ci_hi":2.1971,"n":292},"4":{"mean":1.9795,"ci_lo":1.7082,"ci_hi":2.2507,"n":292},"5":{"mean":1.9007,"ci_lo":1.6167,"ci_hi":2.1847,"n":292}},"lead_lag_inclusive":{"-4":{"mean":2.1918,"ci_lo":1.9047,"ci_hi":2.4789,"n":292},"-3":{"mean":2.2774,"ci_lo":1.9691,"ci_hi":2.5857,"n":292},"-2":{"mean":2.3048,"ci_lo":2.0099,"ci_hi":2.5997,"n":292},"-1":{"mean":2.3699,"ci_lo":2.0629,"ci_hi":2.6768,"n":292},"0":{"mean":3.6027,"ci_lo":3.2803,"ci_hi":3.9252,"n":292},"1":{"mean":2.4555,"ci_lo":2.1602,"ci_hi":2.7507,"n":292},"2":{"mean":2.1815,"ci_lo":1.9103,"ci_hi":2.4528,"n":292},"3":{"mean":2.2158,"ci_lo":1.923,"ci_hi":2.5085,"n":292},"4":{"mean":2.1952,"ci_lo":1.9045,"ci_hi":2.486,"n":292},"5":{"mean":2.1747,"ci_lo":1.8725,"ci_hi":2.4769,"n":292}},"exclusive_signal_test":[{"type":"Abduction/forced disappearance","alone_rate":0.367,"alone_ratio":1.4,"concurrent_rate":1.684,"concurrent_ratio":6.4,"n_alone":3881,"n_concurrent":2765},{"type":"Remote explosive/landmine/IED","alone_rate":0.601,"alone_ratio":2.3,"concurrent_rate":1.696,"concurrent_ratio":6.5,"n_alone":1458,"n_concurrent":1269},{"type":"Armed clash","alone_rate":0.48,"alone_ratio":1.8,"concurrent_rate":1.676,"concurrent_ratio":6.4,"n_alone":12485,"n_concurrent":4510},{"type":"Attack","alone_rate":0.452,"alone_ratio":1.7,"concurrent_rate":1.686,"concurrent_ratio":6.4,"n_alone":13103,"n_concurrent":4336},{"type":"Looting/property destruction","alone_rate":0.449,"alone_ratio":1.7,"concurrent_rate":1.887,"concurrent_ratio":7.2,"n_alone":2416,"n_concurrent":2668},{"type":"Suicide bomb","alone_rate":0.461,"alone_ratio":1.8,"concurrent_rate":1.527,"concurrent_ratio":5.8,"n_alone":219,"n_concurrent":146}],"sensitivity_threshold":[{"threshold":2,"n":13984,"district_id":3.9,"temporal_t0":1.81},{"threshold":3,"n":4312,"district_id":6.8,"temporal_t0":1.63},{"threshold":4,"n":1477,"district_id":9.7,"temporal_t0":1.53},{"threshold":5,"n":482,"district_id":12.8,"temporal_t0":1.52}],"sensitivity_region":[{"region":"Central Sahel","n":5206,"district_id":4.1,"temporal_t0":1.77},{"region":"Coastal","n":782,"district_id":1.6,"temporal_t0":2.65},{"region":"Lake Chad Basin","n":7326,"district_id":4.3,"temporal_t0":1.8},{"region":"Western","n":670,"district_id":0.3,"temporal_t0":3.43}],"concentration":{"districts_total":1503,"districts_with_composite":896,"pct_with_composite":59.6,"total_composite_weeks":13984,"top50_composite_weeks":7244,"top50_pct":52.0},"actor_signal":{"JNIM":{"n_composite":3169,"pre_signal":1.1,"t0":1.91,"t1":1.14,"incremental_t0":1.73,"district_id_t1":4.3},"ISWAP":{"n_composite":1355,"pre_signal":1.13,"t0":2.1,"t1":1.21,"incremental_t0":1.86,"district_id_t1":4.6},"MULTI":{"n_composite":849,"pre_signal":1.37,"t0":2.6,"t1":1.52,"incremental_t0":1.9,"district_id_t1":5.8},"COMM":{"n_composite":1737,"pre_signal":0.53,"t0":1.82,"t1":0.58,"incremental_t0":3.45,"district_id_t1":2.2},"AMBA":{"n_composite":1607,"pre_signal":2.34,"t0":2.91,"t1":2.43,"incremental_t0":1.24,"district_id_t1":9.3},"BH":{"n_composite":619,"pre_signal":2.08,"t0":2.92,"t1":2.12,"incremental_t0":1.4,"district_id_t1":8.1},"ISSP":{"n_composite":398,"pre_signal":1.06,"t0":1.65,"t1":1.03,"incremental_t0":1.55,"district_id_t1":3.9}}}
+{
+  "version": "L1-pipeline-v1",
+  "data_source": "C:/Users/emmao/OneDrive/Desktop/Projects/KAFD-VE Project/Updated Littorals state data/ACLED Data_2026-03-26.csv",
+  "total_events": 100184,
+  "countries": 13,
+  "districts": 1503,
+  "districts_with_composite": 896,
+  "composite_weeks": 13984,
+  "kafd_ied_weeks": 292,
+  "ident_robustness": {
+    "1": {
+      "tp": 4,
+      "fp": 68,
+      "tn": 1431,
+      "fn": 0,
+      "precision": 0.05555555555555555,
+      "recall": 1.0,
+      "f1": 0.10526315789473684,
+      "lift": 5.585482958761688,
+      "flagged": 72,
+      "high_violence": 4,
+      "excluded": 0,
+      "p_value": 1.0
+    },
+    "2": {
+      "tp": 2,
+      "fp": 7,
+      "tn": 1492,
+      "fn": 2,
+      "precision": 0.2222222222222222,
+      "recall": 0.5,
+      "f1": 0.30769230769230765,
+      "lift": 7.610097659848904,
+      "flagged": 9,
+      "high_violence": 4,
+      "excluded": 0,
+      "p_value": 1.0
+    },
+    "3": {
+      "tp": 0,
+      "fp": 1,
+      "tn": 1498,
+      "fn": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "lift": 4.693116481888358,
+      "flagged": 1,
+      "high_violence": 4,
+      "excluded": 0,
+      "p_value": 1.0
+    },
+    "4": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 1499,
+      "fn": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "lift": 0.0,
+      "flagged": 0,
+      "high_violence": 4,
+      "excluded": 0,
+      "p_value": 1.0
+    },
+    "5": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 1499,
+      "fn": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "lift": 0.0,
+      "flagged": 0,
+      "high_violence": 4,
+      "excluded": 0,
+      "p_value": 1.0
+    }
+  },
+  "ident_pr_curve": [
+    {
+      "n": 1,
+      "precision": 0.05555555555555555,
+      "recall": 1.0
+    },
+    {
+      "n": 2,
+      "precision": 0.2222222222222222,
+      "recall": 0.5
+    },
+    {
+      "n": 3,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "n": 4,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "n": 5,
+      "precision": 0.0,
+      "recall": 0.0
+    }
+  ],
+  "headline_exclusive": {
+    "district_identification": 8.8,
+    "temporal_escalation_t0": 1.18,
+    "temporal_escalation_t1": 1.04,
+    "baseline": 0.2412,
+    "pre_signal_corridor": 2.042
+  },
+  "headline_inclusive": {
+    "district_identification": 9.4,
+    "temporal_escalation_t0": 1.58,
+    "temporal_escalation_t1": 1.07,
+    "baseline": 0.2625,
+    "pre_signal_corridor": 2.286
+  },
+  "lead_lag_exclusive": {
+    "-4": {
+      "mean": 2.0068,
+      "ci_lo": 1.7344,
+      "ci_hi": 2.2793,
+      "n": 292
+    },
+    "-3": {
+      "mean": 1.9897,
+      "ci_lo": 1.7071,
+      "ci_hi": 2.2724,
+      "n": 292
+    },
+    "-2": {
+      "mean": 2.0719,
+      "ci_lo": 1.7944,
+      "ci_hi": 2.3494,
+      "n": 292
+    },
+    "-1": {
+      "mean": 2.0993,
+      "ci_lo": 1.8151,
+      "ci_hi": 2.3835,
+      "n": 292
+    },
+    "0": {
+      "mean": 2.4007,
+      "ci_lo": 2.0926,
+      "ci_hi": 2.7088,
+      "n": 292
+    },
+    "1": {
+      "mean": 2.1199,
+      "ci_lo": 1.8422,
+      "ci_hi": 2.3975,
+      "n": 292
+    },
+    "2": {
+      "mean": 1.9692,
+      "ci_lo": 1.7115,
+      "ci_hi": 2.2269,
+      "n": 292
+    },
+    "3": {
+      "mean": 1.9349,
+      "ci_lo": 1.6728,
+      "ci_hi": 2.1971,
+      "n": 292
+    },
+    "4": {
+      "mean": 1.9795,
+      "ci_lo": 1.7082,
+      "ci_hi": 2.2507,
+      "n": 292
+    },
+    "5": {
+      "mean": 1.9007,
+      "ci_lo": 1.6167,
+      "ci_hi": 2.1847,
+      "n": 292
+    }
+  },
+  "lead_lag_inclusive": {
+    "-4": {
+      "mean": 2.1918,
+      "ci_lo": 1.9047,
+      "ci_hi": 2.4789,
+      "n": 292
+    },
+    "-3": {
+      "mean": 2.2774,
+      "ci_lo": 1.9691,
+      "ci_hi": 2.5857,
+      "n": 292
+    },
+    "-2": {
+      "mean": 2.3048,
+      "ci_lo": 2.0099,
+      "ci_hi": 2.5997,
+      "n": 292
+    },
+    "-1": {
+      "mean": 2.3699,
+      "ci_lo": 2.0629,
+      "ci_hi": 2.6768,
+      "n": 292
+    },
+    "0": {
+      "mean": 3.6027,
+      "ci_lo": 3.2803,
+      "ci_hi": 3.9252,
+      "n": 292
+    },
+    "1": {
+      "mean": 2.4555,
+      "ci_lo": 2.1602,
+      "ci_hi": 2.7507,
+      "n": 292
+    },
+    "2": {
+      "mean": 2.1815,
+      "ci_lo": 1.9103,
+      "ci_hi": 2.4528,
+      "n": 292
+    },
+    "3": {
+      "mean": 2.2158,
+      "ci_lo": 1.923,
+      "ci_hi": 2.5085,
+      "n": 292
+    },
+    "4": {
+      "mean": 2.1952,
+      "ci_lo": 1.9045,
+      "ci_hi": 2.486,
+      "n": 292
+    },
+    "5": {
+      "mean": 2.1747,
+      "ci_lo": 1.8725,
+      "ci_hi": 2.4769,
+      "n": 292
+    }
+  },
+  "exclusive_signal_test": [
+    {
+      "type": "Abduction/forced disappearance",
+      "alone_rate": 0.367,
+      "alone_ratio": 1.4,
+      "concurrent_rate": 1.684,
+      "concurrent_ratio": 6.4,
+      "n_alone": 3881,
+      "n_concurrent": 2765
+    },
+    {
+      "type": "Remote explosive/landmine/IED",
+      "alone_rate": 0.601,
+      "alone_ratio": 2.3,
+      "concurrent_rate": 1.696,
+      "concurrent_ratio": 6.5,
+      "n_alone": 1458,
+      "n_concurrent": 1269
+    },
+    {
+      "type": "Armed clash",
+      "alone_rate": 0.48,
+      "alone_ratio": 1.8,
+      "concurrent_rate": 1.676,
+      "concurrent_ratio": 6.4,
+      "n_alone": 12485,
+      "n_concurrent": 4510
+    },
+    {
+      "type": "Attack",
+      "alone_rate": 0.452,
+      "alone_ratio": 1.7,
+      "concurrent_rate": 1.686,
+      "concurrent_ratio": 6.4,
+      "n_alone": 13103,
+      "n_concurrent": 4336
+    },
+    {
+      "type": "Looting/property destruction",
+      "alone_rate": 0.449,
+      "alone_ratio": 1.7,
+      "concurrent_rate": 1.887,
+      "concurrent_ratio": 7.2,
+      "n_alone": 2416,
+      "n_concurrent": 2668
+    },
+    {
+      "type": "Suicide bomb",
+      "alone_rate": 0.461,
+      "alone_ratio": 1.8,
+      "concurrent_rate": 1.527,
+      "concurrent_ratio": 5.8,
+      "n_alone": 219,
+      "n_concurrent": 146
+    }
+  ],
+  "sensitivity_threshold": [
+    {
+      "threshold": 2,
+      "n": 13984,
+      "district_id": 3.9,
+      "temporal_t0": 1.81
+    },
+    {
+      "threshold": 3,
+      "n": 4312,
+      "district_id": 6.8,
+      "temporal_t0": 1.63
+    },
+    {
+      "threshold": 4,
+      "n": 1477,
+      "district_id": 9.7,
+      "temporal_t0": 1.53
+    },
+    {
+      "threshold": 5,
+      "n": 482,
+      "district_id": 12.8,
+      "temporal_t0": 1.52
+    }
+  ],
+  "sensitivity_region": [
+    {
+      "region": "Central Sahel",
+      "n": 5206,
+      "district_id": 4.1,
+      "temporal_t0": 1.77
+    },
+    {
+      "region": "Coastal",
+      "n": 782,
+      "district_id": 1.6,
+      "temporal_t0": 2.65
+    },
+    {
+      "region": "Lake Chad Basin",
+      "n": 7326,
+      "district_id": 4.3,
+      "temporal_t0": 1.8
+    },
+    {
+      "region": "Western",
+      "n": 670,
+      "district_id": 0.3,
+      "temporal_t0": 3.43
+    }
+  ],
+  "concentration": {
+    "districts_total": 1503,
+    "districts_with_composite": 896,
+    "pct_with_composite": 59.6,
+    "total_composite_weeks": 13984,
+    "top50_composite_weeks": 7244,
+    "top50_pct": 52.0
+  },
+  "actor_signal": {
+    "ISWAP": {
+      "n_composite": 1355,
+      "pre_signal": 1.13,
+      "t0": 2.1,
+      "t1": 1.21,
+      "incremental_t0": 1.86,
+      "district_id_t1": 4.6
+    },
+    "JNIM": {
+      "n_composite": 3169,
+      "pre_signal": 1.1,
+      "t0": 1.91,
+      "t1": 1.14,
+      "incremental_t0": 1.73,
+      "district_id_t1": 4.3
+    },
+    "MULTI": {
+      "n_composite": 849,
+      "pre_signal": 1.37,
+      "t0": 2.6,
+      "t1": 1.52,
+      "incremental_t0": 1.9,
+      "district_id_t1": 5.8
+    },
+    "ISSP": {
+      "n_composite": 398,
+      "pre_signal": 1.06,
+      "t0": 1.65,
+      "t1": 1.03,
+      "incremental_t0": 1.55,
+      "district_id_t1": 3.9
+    },
+    "COMM": {
+      "n_composite": 1737,
+      "pre_signal": 0.53,
+      "t0": 1.82,
+      "t1": 0.58,
+      "incremental_t0": 3.45,
+      "district_id_t1": 2.2
+    },
+    "AMBA": {
+      "n_composite": 1607,
+      "pre_signal": 2.34,
+      "t0": 2.91,
+      "t1": 2.43,
+      "incremental_t0": 1.24,
+      "district_id_t1": 9.3
+    },
+    "BH": {
+      "n_composite": 619,
+      "pre_signal": 2.08,
+      "t0": 2.92,
+      "t1": 2.12,
+      "incremental_t0": 1.4,
+      "district_id_t1": 8.1
+    }
+  }
+}
