@@ -53,18 +53,17 @@ describe("alertStore", () => {
     ]);
   });
 
-  it("filters to active alerts only", () => {
+  it("filters out expired alerts and keeps active before responded", () => {
     const alerts = [
-      makeAlert({ status: "active" }),
-      makeAlert({ status: "expired" }),
       makeAlert({ status: "responded" }),
+      makeAlert({ status: "expired" }),
+      makeAlert({ status: "active" }),
     ];
 
     useAlertStore.getState().setAlerts(alerts);
     const sorted = useAlertStore.getState().sortedAlerts();
 
-    expect(sorted.length).toBe(1);
-    expect(sorted[0].status).toBe("active");
+    expect(sorted.map((a) => a.status)).toEqual(["active", "responded"]);
   });
 
   it("addAlert deduplicates by id", () => {
