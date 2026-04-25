@@ -30,8 +30,22 @@ export function PipelineHealth() {
     check();
   }, []);
 
-  const isStale = staleDays !== null && staleDays > 8;
+  const isLoading = staleDays === null;
   const isUnknown = staleDays === -1;
+  const isStale = staleDays !== null && staleDays > 8;
+
+  if (isLoading) {
+    return (
+      <div
+        className="flex items-center space-x-2 text-[10px] font-mono uppercase tracking-widest"
+        aria-busy="true"
+        aria-live="polite"
+      >
+        <div className="w-2 h-2 rounded-full bg-white/15 animate-pulse" />
+        <span className="text-white/30">{t("system.pipeline_checking")}</span>
+      </div>
+    );
+  }
 
   return (
     <div className="flex items-center space-x-2 text-[10px] font-mono uppercase tracking-widest">

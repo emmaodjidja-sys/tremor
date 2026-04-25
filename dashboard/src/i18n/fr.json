@@ -195,7 +195,8 @@
   "system": {
     "classification_banner": "[FR] Unclassified // For Official Use Only",
     "pipeline_healthy": "[FR] Pipeline Healthy",
-    "pipeline_degraded": "[FR] Pipeline Degraded"
+    "pipeline_degraded": "[FR] Pipeline Degraded",
+    "pipeline_checking": "Vérification du pipeline"
   },
   "sentinel": {
     "community_obs_7d": "[FR] Community OBS (7D):",
