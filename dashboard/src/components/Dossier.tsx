@@ -4,6 +4,7 @@ import { useTrafficLight } from "@/hooks/useTrafficLight";
 import { useUserStore } from "@/stores/userStore";
 import { ResponseForm } from "@/components/ResponseForm";
 import { ProgrammeExposure } from "@/components/ProgrammeExposure";
+import { HistoricalHitRate } from "@/components/HistoricalHitRate";
 
 interface Props {
   alert: Alert;
@@ -251,6 +252,7 @@ export function Dossier({ alert }: Props) {
                 </p>
               </div>
             </div>
+            <HistoricalHitRate alert={alert} />
             <div className="mt-3 bg-tactical-800 border border-white/10 rounded-lg p-4">
               <div className={`text-[10px] font-mono mb-1 uppercase tracking-widest ${tagColor}`}>
                 {t("dossier.operational_meaning")}
