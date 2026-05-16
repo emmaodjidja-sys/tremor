@@ -1,5 +1,5 @@
 import { supabase } from "./supabase";
-import type { User, UserPreferences, ResponseType, ProgrammePresence } from "./types";
+import type { User, UserPreferences, ResponseType, ProgrammePresence, EscalationPriority, NotificationChannel } from "./types";
 
 export async function signIn(email: string, password: string) {
   const { data, error } = await supabase.auth.signInWithPassword({
@@ -131,4 +131,20 @@ export async function fetchProgrammePresence(
     .eq("status", "active");
   if (error) return [];
   return data as ProgrammePresence[];
+}
+
+export interface EscalationResult {
+  escalation_id: string;
+  notified_channels: NotificationChannel[];
+}
+
+export async function submitAlertEscalation(
+  alertId: string,
+  payload: { reason: string; priority: EscalationPriority },
+): Promise<EscalationResult> {
+  const { data, error } = await supabase.functions.invoke("escalate-alert", {
+    body: { alert_id: alertId, ...payload },
+  });
+  if (error) throw error;
+  return data as EscalationResult;
 }
