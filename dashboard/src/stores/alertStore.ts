@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { Alert, AlertStatus } from "@/lib/types";
+import type { Alert, AlertStatus, EscalationPriority, NotificationChannel } from "@/lib/types";
 
 const SEVERITY_ORDER: Record<string, number> = {
   critical: 0,
@@ -13,12 +13,26 @@ interface AlertState {
   selectedAlertId: string | null;
   responseMap: Map<string, { responseId: string; response_type: string; created_at: string }>;
   outcomeMap: Map<string, { violence_outcome: string | null; response_complete_at: string | null }>;
+  escalationMap: Map<string, {
+    escalationId: string;
+    reason: string;
+    priority: EscalationPriority;
+    notified_channels: NotificationChannel[];
+    created_at: string;
+  }>;
   setAlerts: (alerts: Alert[]) => void;
   addAlert: (alert: Alert) => void;
   selectAlert: (id: string | null) => void;
   updateAlertStatus: (id: string, status: AlertStatus) => void;
   setResponseData: (alertId: string, data: { responseId: string; response_type: string; created_at: string }) => void;
   setOutcomeData: (alertId: string, data: { violence_outcome: string | null; response_complete_at: string | null }) => void;
+  setEscalationData: (alertId: string, data: {
+    escalationId: string;
+    reason: string;
+    priority: EscalationPriority;
+    notified_channels: NotificationChannel[];
+    created_at: string;
+  }) => void;
   sortedAlerts: () => Alert[];
 }
 
@@ -27,6 +41,7 @@ export const useAlertStore = create<AlertState>((set, get) => ({
   selectedAlertId: null,
   responseMap: new Map(),
   outcomeMap: new Map(),
+  escalationMap: new Map(),
   setAlerts: (alerts) => set({ alerts }),
   addAlert: (alert) =>
     set((state) => ({
@@ -51,24 +66,34 @@ export const useAlertStore = create<AlertState>((set, get) => ({
       next.set(alertId, data);
       return { outcomeMap: next };
     }),
+  setEscalationData: (alertId, data) =>
+    set((state) => {
+      const next = new Map(state.escalationMap);
+      next.set(alertId, data);
+      return { escalationMap: next };
+    }),
   sortedAlerts: () => {
     const { alerts } = get();
     const now = Date.now();
+    const STATUS_RANK: Record<string, number> = {
+      escalated: 0,
+      active: 1,
+      responded: 2,
+    };
     return [...alerts]
-      .filter((a) => a.status === "active" || a.status === "responded")
+      .filter(
+        (a) => a.status === "escalated" || a.status === "active" || a.status === "responded",
+      )
       .sort((a, b) => {
-        if (a.status !== b.status) {
-          return a.status === "active" ? -1 : 1;
-        }
+        const aRank = STATUS_RANK[a.status] ?? 99;
+        const bRank = STATUS_RANK[b.status] ?? 99;
+        if (aRank !== bRank) return aRank - bRank;
+
         const aExpired = a.expires_at && new Date(a.expires_at).getTime() < now;
         const bExpired = b.expires_at && new Date(b.expires_at).getTime() < now;
-        if (aExpired !== bExpired) {
-          return aExpired ? 1 : -1;
-        }
-        return (
-          (SEVERITY_ORDER[a.severity] ?? 99) -
-          (SEVERITY_ORDER[b.severity] ?? 99)
-        );
+        if (aExpired !== bExpired) return aExpired ? 1 : -1;
+
+        return (SEVERITY_ORDER[a.severity] ?? 99) - (SEVERITY_ORDER[b.severity] ?? 99);
       });
   },
 }));

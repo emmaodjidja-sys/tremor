@@ -31,7 +31,7 @@ function makeAlert(overrides: Partial<Alert>): Alert {
 
 describe("alertStore", () => {
   beforeEach(() => {
-    useAlertStore.setState({ alerts: [], selectedAlertId: null });
+    useAlertStore.setState({ alerts: [], selectedAlertId: null, escalationMap: new Map() });
   });
 
   it("sorts alerts by severity: critical first", () => {
@@ -74,5 +74,54 @@ describe("alertStore", () => {
     const { alerts } = useAlertStore.getState();
     expect(alerts.length).toBe(1);
     expect(alerts[0].severity).toBe("critical");
+  });
+
+  it("setEscalationData stores escalation by alert id", () => {
+    const alert = makeAlert({});
+    useAlertStore.getState().setAlerts([alert]);
+    useAlertStore.getState().setEscalationData(alert.id, {
+      escalationId: "esc-1",
+      reason: "Beneficiary impact exceeds my authority",
+      priority: "urgent",
+      notified_channels: ["push", "sms", "email"],
+      created_at: "2026-05-16T12:00:00Z",
+    });
+
+    const entry = useAlertStore.getState().escalationMap.get(alert.id);
+    expect(entry?.escalationId).toBe("esc-1");
+    expect(entry?.priority).toBe("urgent");
+    expect(entry?.notified_channels).toEqual(["push", "sms", "email"]);
+  });
+
+  it("sortedAlerts() includes escalated alerts", () => {
+    const alerts = [
+      makeAlert({ status: "escalated", severity: "elevated" }),
+      makeAlert({ status: "active", severity: "high" }),
+      makeAlert({ status: "responded", severity: "critical" }),
+    ];
+
+    useAlertStore.getState().setAlerts(alerts);
+    const sorted = useAlertStore.getState().sortedAlerts();
+
+    expect(sorted.map((a) => a.status).sort()).toEqual(
+      ["active", "escalated", "responded"].sort(),
+    );
+  });
+
+  it("sortedAlerts() ranks escalated above active above responded", () => {
+    const alerts = [
+      makeAlert({ status: "responded", severity: "critical" }),
+      makeAlert({ status: "active", severity: "watch" }),
+      makeAlert({ status: "escalated", severity: "elevated" }),
+    ];
+
+    useAlertStore.getState().setAlerts(alerts);
+    const sorted = useAlertStore.getState().sortedAlerts();
+
+    expect(sorted.map((a) => a.status)).toEqual([
+      "escalated",
+      "active",
+      "responded",
+    ]);
   });
 });
