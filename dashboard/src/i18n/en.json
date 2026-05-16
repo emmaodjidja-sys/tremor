@@ -260,7 +260,7 @@
     "summary_title": "Escalated",
     "summary_from": "From {{name}}",
     "summary_channels": "Channels fired: {{channels}}",
-    "summary_failed": "Notification dispatch failed — verify recipients.",
+    "summary_failed": "Notification dispatch failed. Verify recipients.",
     "toast_success": "Escalation dispatched. Channels: {{channels}}."
   },
   "outcome": {

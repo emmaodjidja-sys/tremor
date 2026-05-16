@@ -59,7 +59,7 @@ export function EscalationForm({ alert }: Props) {
         created_at: new Date().toISOString(),
       });
       setToast(
-        t("escalation.toast_success", { channels: result.notified_channels.join(", ") || "—" }),
+        t("escalation.toast_success", { channels: result.notified_channels.join(", ") || "none" }),
       );
       setTimeout(() => setToast(null), 4000);
     } catch {

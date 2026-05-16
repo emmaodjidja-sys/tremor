@@ -260,7 +260,7 @@
     "summary_title": "Escaladé",
     "summary_from": "De {{name}}",
     "summary_channels": "Canaux notifiés : {{channels}}",
-    "summary_failed": "Échec de l'envoi des notifications — vérifier les destinataires.",
+    "summary_failed": "Échec de l'envoi des notifications. Vérifier les destinataires.",
     "toast_success": "Escalade envoyée. Canaux : {{channels}}."
   },
   "outcome": {
