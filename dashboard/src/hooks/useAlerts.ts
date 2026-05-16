@@ -16,7 +16,7 @@ function meetsThreshold(alert: Alert, threshold: Severity): boolean {
 }
 
 export function useAlerts() {
-  const { setAlerts, addAlert, sortedAlerts, alerts: existingAlerts, setResponseData, setOutcomeData } = useAlertStore();
+  const { setAlerts, addAlert, sortedAlerts, alerts: existingAlerts, setResponseData, setOutcomeData, setEscalationData } = useAlertStore();
   const { preferences, user } = useUserStore();
   const demoAlertsRef = useRef<Alert[] | null>(null);
   const [loading, setLoading] = useState(true);
@@ -47,7 +47,7 @@ export function useAlerts() {
       let query = supabase
         .from("alerts")
         .select("*")
-        .in("status", ["active", "responded"])
+        .in("status", ["active", "responded", "escalated"])
         .order("created_at", { ascending: false });
 
       if (preferences?.countries?.length) {
@@ -78,6 +78,30 @@ export function useAlerts() {
               setOutcomeData(r.alert_id, {
                 violence_outcome: r.violence_outcome,
                 response_complete_at: r.response_complete_at,
+              });
+            }
+          }
+        }
+
+        // Fetch escalation data for escalated alerts
+        const escalatedIds = filtered.filter((a) => a.status === "escalated").map((a) => a.id);
+        if (escalatedIds.length > 0) {
+          const { data: escalations } = await supabase
+            .from("alert_escalations")
+            .select("id, alert_id, reason, priority, notified_channels, created_at")
+            .in("alert_id", escalatedIds)
+            .order("created_at", { ascending: false });
+          if (escalations) {
+            const seen = new Set<string>();
+            for (const e of escalations) {
+              if (seen.has(e.alert_id)) continue;
+              seen.add(e.alert_id);
+              setEscalationData(e.alert_id, {
+                escalationId: e.id,
+                reason: e.reason,
+                priority: e.priority as "standard" | "urgent",
+                notified_channels: e.notified_channels,
+                created_at: e.created_at,
               });
             }
           }
@@ -128,7 +152,7 @@ export function useAlerts() {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [preferences?.countries, threshold, setAlerts, addAlert, setResponseData, setOutcomeData]);
+  }, [preferences?.countries, threshold, setAlerts, addAlert, setResponseData, setOutcomeData, setEscalationData]);
 
   return { alerts: sortedAlerts(), loading };
 }

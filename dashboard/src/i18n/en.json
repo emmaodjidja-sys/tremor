@@ -114,6 +114,7 @@
     "caution": "CAUTION",
     "nominal": "NOMINAL",
     "responded": "RESPONDED",
+    "escalated": "ESCALATED",
     "expires_in": "{{days}}d left",
     "expired": "EXPIRED"
   },
@@ -144,6 +145,8 @@
     "materialised_label": "violence materialised within the follow-on window",
     "small_sample": "Small sample (N={{n}})",
     "history_error": "Unable to load history",
+    "respond_tab": "I CAN DECIDE",
+    "escalate_tab": "ESCALATE TO LEADERSHIP",
     "recommended_actions": "Recommended Actions",
     "decision_brief": "Decision Brief //",
     "telemetry_data": "Signal Summary",
@@ -235,6 +238,31 @@
     "confirm_cancel": "Cancel",
     "edit": "Edit"
   },
+  "escalation": {
+    "title": "Escalate to Leadership",
+    "reason_label": "Reason",
+    "reason_placeholder": "Why does this need leadership review?",
+    "reason_counter": "{{count}}/280",
+    "priority_label": "Priority",
+    "priority_standard": "STANDARD",
+    "priority_urgent": "URGENT",
+    "priority_caption": "Urgent fires SMS to leadership immediately.",
+    "recipients_heading": "Recipients",
+    "recipient_country_director": "Country Director",
+    "recipient_security_lead": "Security Lead",
+    "recipient_programme_director": "Programme Director",
+    "recipients_via": "via push, SMS, email",
+    "submit": "Escalate to Leadership",
+    "confirm_title": "Confirm Escalation",
+    "confirm_body": "Escalate {{district}}, {{country}} to leadership with priority {{priority}}? This cannot be undone from the dashboard.",
+    "confirm_yes": "Escalate",
+    "confirm_cancel": "Cancel",
+    "summary_title": "Escalated",
+    "summary_from": "From {{name}}",
+    "summary_channels": "Channels fired: {{channels}}",
+    "summary_failed": "Notification dispatch failed — verify recipients.",
+    "toast_success": "Escalation dispatched. Channels: {{channels}}."
+  },
   "outcome": {
     "title": "Record Outcome",
     "violence_outcome_label": "Violence Outcome",
@@ -284,6 +312,7 @@
     "response_failed": "Response could not be saved. Check your connection and try again.",
     "preferences_failed": "Preferences could not be saved. Check your connection and try again.",
     "outcome_failed": "Outcome could not be saved. Check your connection and try again.",
+    "escalation_failed": "Escalation could not be saved. Check your connection and try again.",
     "pipeline_unknown": "Pipeline Unknown"
   }
 }

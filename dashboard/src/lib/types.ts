@@ -14,6 +14,8 @@ export type BriefingType = "programme" | "security" | "executive";
 
 export type ResponseType = "posture_adjustment" | "programme_modification" | "programme_pause" | "no_action";
 
+export type EscalationPriority = "standard" | "urgent";
+
 export type ObservationType =
   | "military_movement"
   | "road_closure"
@@ -124,6 +126,16 @@ export interface AlertOutcome {
   violence_outcome: "materialised" | "did_not_materialise" | "too_early" | "undetermined";
   outcome_contamination: "clean" | "intervention_present" | "undetermined";
   beneficiary_impact: number;
+}
+
+export interface AlertEscalation {
+  id: string;
+  alert_id: string;
+  escalated_by: string;
+  reason: string;
+  priority: EscalationPriority;
+  notified_channels: NotificationChannel[];
+  created_at: string;
 }
 
 export interface PipelineRun {

@@ -114,6 +114,7 @@
     "caution": "[FR] CAUTION",
     "nominal": "[FR] NOMINAL",
     "responded": "RÉPONDU",
+    "escalated": "ESCALADÉ",
     "expires_in": "{{days}}j restants",
     "expired": "EXPIRÉ"
   },
@@ -144,6 +145,8 @@
     "materialised_label": "violence matérialisée dans la fenêtre de suivi",
     "small_sample": "Échantillon limité (N={{n}})",
     "history_error": "Historique indisponible",
+    "respond_tab": "JE DÉCIDE",
+    "escalate_tab": "ESCALADER",
     "recommended_actions": "[FR] Recommended Actions",
     "decision_brief": "[FR] Decision Brief //",
     "telemetry_data": "Synthèse des signaux",
@@ -235,6 +238,31 @@
     "confirm_cancel": "Annuler",
     "edit": "Modifier"
   },
+  "escalation": {
+    "title": "Escalader à la direction",
+    "reason_label": "Motif",
+    "reason_placeholder": "Pourquoi cette décision relève-t-elle de la direction ?",
+    "reason_counter": "{{count}}/280",
+    "priority_label": "Priorité",
+    "priority_standard": "STANDARD",
+    "priority_urgent": "URGENT",
+    "priority_caption": "Urgent déclenche immédiatement un SMS à la direction.",
+    "recipients_heading": "Destinataires",
+    "recipient_country_director": "Directeur Pays",
+    "recipient_security_lead": "Responsable Sécurité",
+    "recipient_programme_director": "Directeur Programme",
+    "recipients_via": "via push, SMS, e-mail",
+    "submit": "Escalader à la direction",
+    "confirm_title": "Confirmer l'escalade",
+    "confirm_body": "Escalader {{district}}, {{country}} à la direction avec priorité {{priority}} ? Cette action est irréversible depuis le tableau de bord.",
+    "confirm_yes": "Escalader",
+    "confirm_cancel": "Annuler",
+    "summary_title": "Escaladé",
+    "summary_from": "De {{name}}",
+    "summary_channels": "Canaux notifiés : {{channels}}",
+    "summary_failed": "Échec de l'envoi des notifications — vérifier les destinataires.",
+    "toast_success": "Escalade envoyée. Canaux : {{channels}}."
+  },
   "outcome": {
     "title": "Enregistrer le résultat",
     "violence_outcome_label": "Issue de la violence",
@@ -284,6 +312,7 @@
     "response_failed": "La réponse n'a pas pu être enregistrée. Vérifiez votre connexion.",
     "preferences_failed": "Les préférences n'ont pas pu être enregistrées. Vérifiez votre connexion.",
     "outcome_failed": "Le résultat n'a pas pu être enregistré. Vérifiez votre connexion.",
+    "escalation_failed": "L'escalade n'a pas pu être enregistrée. Vérifiez votre connexion.",
     "pipeline_unknown": "Pipeline inconnu"
   }
 }

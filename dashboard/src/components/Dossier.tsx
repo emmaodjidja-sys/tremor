@@ -1,8 +1,11 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { Alert, BriefingType } from "@/lib/types";
 import { useTrafficLight } from "@/hooks/useTrafficLight";
 import { useUserStore } from "@/stores/userStore";
 import { ResponseForm } from "@/components/ResponseForm";
+import { EscalationForm } from "@/components/EscalationForm";
+import { EscalationSummary } from "@/components/EscalationSummary";
 import { ProgrammeExposure } from "@/components/ProgrammeExposure";
 import { HistoricalHitRate } from "@/components/HistoricalHitRate";
 
@@ -286,17 +289,30 @@ export function Dossier({ alert }: Props) {
             />
           </div>
 
-          {/* STEP 4: RESPOND */}
+          {/* STEP 4: RESPOND / ESCALATE */}
           <div className="relative pb-2">
             <div className={`absolute left-[-21px] top-0.5 w-[22px] h-[22px] rounded-full flex items-center justify-center ${
-              alert.status === "responded"
+              alert.status === "escalated"
+                ? "bg-alert-elevated/20 border border-alert-elevated/40"
+                : alert.status === "responded"
                 ? "bg-alert-responded/20 border border-alert-responded/40"
                 : "bg-tactical-900 border border-alert-critical/40"
             }`}>
-              <span className={`text-[9px] font-mono font-bold ${alert.status === "responded" ? "text-alert-responded" : "text-alert-critical"}`}>4</span>
+              <span className={`text-[9px] font-mono font-bold ${
+                alert.status === "escalated"
+                  ? "text-alert-elevated"
+                  : alert.status === "responded"
+                  ? "text-alert-responded"
+                  : "text-alert-critical"
+              }`}>4</span>
             </div>
             <div className="text-[9px] font-mono uppercase tracking-[0.2em] text-white/30 mb-3">Respond</div>
-            <ResponseForm alert={alert} actions={actions} />
+
+            {alert.status === "escalated" ? (
+              <EscalationSummary alert={alert} />
+            ) : (
+              <DossierActionTabs alert={alert} actions={actions} />
+            )}
           </div>
         </div>
 
@@ -309,5 +325,48 @@ export function Dossier({ alert }: Props) {
         </div>
       </div>
     </aside>
+  );
+}
+
+function DossierActionTabs({ alert, actions }: { alert: Alert; actions: string[] }) {
+  const { t } = useTranslation();
+  const [tab, setTab] = useState<"respond" | "escalate">("respond");
+
+  if (alert.status === "responded") {
+    return <ResponseForm alert={alert} actions={actions} />;
+  }
+
+  return (
+    <div>
+      <div className="grid grid-cols-2 gap-1 mb-4">
+        <button
+          type="button"
+          onClick={() => setTab("respond")}
+          className={`py-2 text-[9px] font-mono uppercase tracking-wider border transition-all duration-150 ${
+            tab === "respond"
+              ? "bg-white/20 border-white/60 text-white font-bold"
+              : "bg-transparent border-white/8 text-white/30 hover:text-white/50"
+          }`}
+        >
+          {t("dossier.respond_tab")}
+        </button>
+        <button
+          type="button"
+          onClick={() => setTab("escalate")}
+          className={`py-2 text-[9px] font-mono uppercase tracking-wider border transition-all duration-150 ${
+            tab === "escalate"
+              ? "bg-alert-elevated/20 border-alert-elevated/60 text-alert-elevated font-bold"
+              : "bg-transparent border-white/8 text-white/30 hover:text-white/50"
+          }`}
+        >
+          {t("dossier.escalate_tab")}
+        </button>
+      </div>
+      {tab === "respond" ? (
+        <ResponseForm alert={alert} actions={actions} />
+      ) : (
+        <EscalationForm alert={alert} />
+      )}
+    </div>
   );
 }
