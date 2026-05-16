@@ -113,7 +113,14 @@ export function AlertCard({ alert, isSelected, onSelect }: Props) {
       </div>
 
       <div className="pl-2 mt-2 flex items-center space-x-2">
-        {alert.status === "responded" ? (
+        {alert.status === "escalated" ? (
+          <>
+            <div className="w-2 h-2 rounded-full bg-alert-elevated" />
+            <span className="text-[9px] font-mono text-alert-elevated uppercase">
+              {t("alert_card.escalated")}
+            </span>
+          </>
+        ) : alert.status === "responded" ? (
           <>
             <div className="w-2 h-2 rounded-full bg-alert-responded" />
             <span className="text-[9px] font-mono text-alert-responded uppercase">
