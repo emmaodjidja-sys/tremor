@@ -1,0 +1,127 @@
+{
+  "method": "predictor-only co-occurrence vs exclusive outcome",
+  "predictor_types": [
+    "Abduction/forced disappearance",
+    "Government regains territory",
+    "Looting/property destruction",
+    "Non-state actor overtakes territory",
+    "Remote explosive/landmine/IED",
+    "Sexual violence"
+  ],
+  "exclusive_outcome_types": [
+    "Armed clash",
+    "Attack",
+    "Shelling/artillery/missile attack",
+    "Suicide bomb"
+  ],
+  "clean_baseline": 0.2412,
+  "dose_response": [
+    {
+      "label": "n >= 1 leading indicators",
+      "n": 13491,
+      "lift": 3.4
+    },
+    {
+      "label": "n >= 2 leading indicators",
+      "n": 1531,
+      "lift": 8.2
+    },
+    {
+      "label": "n >= 3 leading indicators",
+      "n": 125,
+      "lift": 11.3
+    },
+    {
+      "label": "KAFD + IED pair",
+      "n": 292,
+      "lift": 8.8,
+      "pre_registered": true
+    }
+  ],
+  "regional": [
+    {
+      "region": "Central Sahel",
+      "n": 716,
+      "district_id": 4.6,
+      "temporal_t0": 1.23
+    },
+    {
+      "region": "Coastal",
+      "n": 30,
+      "district_id": 9.5,
+      "temporal_t0": 1.63
+    },
+    {
+      "region": "Lake Chad Basin",
+      "n": 783,
+      "district_id": 11.5,
+      "temporal_t0": 1.09
+    }
+  ],
+  "actor": {
+    "AMBA": {
+      "n_composite": 451,
+      "pre_signal": 2.99,
+      "t0": 3.13,
+      "t1": 3.09,
+      "incremental_t0": 1.05,
+      "district_id_t1": 12.8
+    },
+    "ISWAP": {
+      "n_composite": 139,
+      "pre_signal": 1.76,
+      "t0": 1.9,
+      "t1": 1.79,
+      "incremental_t0": 1.08,
+      "district_id_t1": 7.4
+    },
+    "JNIM": {
+      "n_composite": 475,
+      "pre_signal": 0.95,
+      "t0": 1.16,
+      "t1": 1.02,
+      "incremental_t0": 1.22,
+      "district_id_t1": 4.2
+    },
+    "BH": {
+      "n_composite": 108,
+      "pre_signal": 3.79,
+      "t0": 3.9,
+      "t1": 3.82,
+      "incremental_t0": 1.03,
+      "district_id_t1": 15.9
+    },
+    "MULTI": {
+      "n_composite": 172,
+      "pre_signal": 1.47,
+      "t0": 2.26,
+      "t1": 1.8,
+      "incremental_t0": 1.54,
+      "district_id_t1": 7.4
+    },
+    "COMM": {
+      "n_composite": 43,
+      "pre_signal": 0.69,
+      "t0": 1.16,
+      "t1": 0.47,
+      "incremental_t0": 1.69,
+      "district_id_t1": 1.9
+    },
+    "ISSP": {
+      "n_composite": 66,
+      "pre_signal": 1.14,
+      "t0": 1.3,
+      "t1": 1.18,
+      "incremental_t0": 1.14,
+      "district_id_t1": 4.9
+    }
+  },
+  "concentration": {
+    "districts_total": 1503,
+    "districts_with_composite": 160,
+    "pct_with_composite": 10.6,
+    "total_composite_weeks": 1531,
+    "top50_composite_weeks": 1295,
+    "top50_pct": 85.0
+  }
+}
