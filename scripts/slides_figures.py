@@ -50,22 +50,22 @@ OUT.mkdir(parents=True, exist_ok=True)
 # ============================================================
 # DESIGN SYSTEM
 # ============================================================
-# Background: deep ink, evokes archival manuscript on stage projection.
-INK = "#0d1117"
-PAPER = "#ede4d3"          # vellum cream for text + marks
-MUTED = "#8a8473"          # stone, for axis text / secondary
-FAINT = "#3a3a3a"          # rule lines
-RULE = "#5b5448"           # axis spines
+# Professional light-ground palette for a scientific-conference / journal plate.
+# White ground, near-black Garamond, restrained ink-and-amber accents.
+INK = "#ffffff"           # ground; also fill for open (hollow) markers
+PAPER = "#1b1b1b"         # primary text and marks (near-black)
+MUTED = "#6b6b6b"         # secondary text, axis labels
+FAINT = "#ececec"         # gridlines
+RULE = "#c2c2c2"          # axis spines and hairline rules
 
-# Renaissance-pigment accents (after MetBrewer Veronese / Manet):
-# rare, historical, considered. No #ff0000.
-OCHRE = "#c08a3e"          # warm earth (primary)
-TEAL = "#3f7d75"           # patina copper (cool)
-OXBLOOD = "#6c3232"        # madder rose, NOT bright red
-MULBERRY = "#7d537a"       # aubergine (rare mid-violet)
-GOLDLEAF = "#b89d5a"       # oxidised brass (highlights)
-SLATE = "#5e6b73"          # cool neutral
-INDIGO = "#2c4263"         # Prussian blue (deep)
+# Accents: one warm primary, one cool secondary, a single highlight. No pure red.
+OCHRE = "#a8621a"         # primary track (district identification)
+TEAL = "#2e6c79"          # secondary track (temporal, regional)
+OXBLOOD = "#8a2f2f"       # rare, sparing
+MULBERRY = "#7a4a7c"      # signal-week marker
+GOLDLEAF = "#9a7400"      # highlight: pre-registered target
+SLATE = "#9a9a9a"         # neutral grey (pre-signal, "alone" markers)
+INDIGO = "#284a73"        # deep cool
 
 rcParams.update({
     "figure.facecolor": INK,
@@ -105,34 +105,29 @@ def figure_plate(figsize=(PLATE_W, PLATE_H)):
 
 
 def caption(fig, plate_no, title, sub, source):
-    """Journal-style plate masthead + footer."""
-    fig.text(0.06, 0.955, f"Figure {plate_no}",
-             color=GOLDLEAF, fontsize=10, fontstyle="italic",
-             family="Garamond")
-    fig.text(0.06, 0.915, title,
-             color=PAPER, fontsize=22, family="Garamond")
-    fig.text(0.06, 0.880, sub,
-             color=MUTED, fontsize=11.5, fontstyle="italic", family="Garamond")
+    """Clean journal-style masthead: Figure label, roman title, one-line subhead."""
+    fig.text(0.06, 0.952, f"FIGURE {plate_no}",
+             color=OCHRE, fontsize=10.5, family="Garamond",
+             fontweight="bold")
+    fig.text(0.06, 0.910, title,
+             color=PAPER, fontsize=23, family="Garamond")
+    fig.text(0.06, 0.874, sub,
+             color=MUTED, fontsize=12, family="Garamond")
     # Hairline rule below masthead
-    fig.add_artist(Line2D([0.06, 0.94], [0.865, 0.865],
-                           color=RULE, linewidth=0.5))
-    # Footer
-    fig.add_artist(Line2D([0.06, 0.94], [0.06, 0.06],
-                           color=RULE, linewidth=0.4))
-    fig.text(0.06, 0.035, source,
-             color=MUTED, fontsize=9, fontstyle="italic", family="Garamond")
-    fig.text(0.94, 0.035, "TREMOR  ·  Data for Peace, 2026",
-             color=MUTED, fontsize=9, ha="right",
-             fontstyle="italic", family="Garamond")
+    fig.add_artist(Line2D([0.06, 0.94], [0.860, 0.860],
+                           color=RULE, linewidth=0.8))
+    # Source line, bottom-left, roman, understated
+    fig.text(0.06, 0.034, source,
+             color=MUTED, fontsize=8.5, family="Garamond")
 
 
 def style_ax(ax, ylabel=None, xlabel=None):
     """Apply Tufte-style axis treatment."""
     if ylabel:
-        ax.set_ylabel(ylabel, fontsize=11, color=PAPER, fontstyle="italic",
+        ax.set_ylabel(ylabel, fontsize=11, color=PAPER, fontstyle="normal",
                       labelpad=8)
     if xlabel:
-        ax.set_xlabel(xlabel, fontsize=11, color=PAPER, fontstyle="italic",
+        ax.set_xlabel(xlabel, fontsize=11, color=PAPER, fontstyle="normal",
                       labelpad=8)
     ax.grid(True, axis="y", color=FAINT, linewidth=0.4, alpha=0.6)
     ax.grid(False, axis="x")
@@ -200,13 +195,13 @@ def fig_sample(d):
                             transform=ax.transAxes))
         ax.text(0.0, y + 0.015, label,
                 transform=ax.transAxes, color=MUTED, fontsize=10,
-                fontstyle="italic", va="center", family="Garamond")
+                fontstyle="normal", va="center", family="Garamond")
         ax.text(0.28, y + 0.02, value,
                 transform=ax.transAxes, color=PAPER, fontsize=15,
                 va="center", family="Garamond")
         ax.text(0.28, y - 0.022, sub,
                 transform=ax.transAxes, color=MUTED, fontsize=10.5,
-                fontstyle="italic", va="center", family="Garamond")
+                fontstyle="normal", va="center", family="Garamond")
     # Closing rule
     ax.add_line(Line2D([0.0, 1.0], [y_bot - line_h * 0.48] * 2,
                         color=RULE, linewidth=0.35,
@@ -244,7 +239,7 @@ def fig_lead_lag(d):
         t0 = series["0"]["mean"]
         ax.annotate(f"{t0:.2f}", xy=(0, t0),
                     xytext=(18, -2), textcoords="offset points",
-                    color=color, fontsize=14, fontstyle="italic",
+                    color=color, fontsize=14, fontstyle="normal",
                     family="Garamond", va="center")
         ax.set_xticks(weeks)
         ax.set_xlim(weeks[0] - 0.4, weeks[-1] + 0.4)
@@ -252,7 +247,7 @@ def fig_lead_lag(d):
         style_ax(ax, ylabel="attack rate  ·  events / district-week",
                  xlabel="week relative to detection")
         ax.text(0.02, 0.93, label, transform=ax.transAxes,
-                color=PAPER, fontsize=12, fontstyle="italic",
+                color=PAPER, fontsize=12, fontstyle="normal",
                 family="Garamond")
         ax.text(0.02, 0.86,
                 f"t = 0 vs pre-signal corridor: {t0 / d['headline_exclusive' if label.startswith('Exclusive') else 'headline_inclusive']['pre_signal_corridor']:.2f}",
@@ -313,7 +308,7 @@ def fig_threshold_sensitivity(d):
     ax.annotate("pre-registered\nidentification target",
                 xy=(lifts[pre_idx], y[pre_idx]),
                 xytext=(lifts[pre_idx] + 1.6, y[pre_idx] - 0.42),
-                color=GOLDLEAF, fontsize=10.5, fontstyle="italic",
+                color=GOLDLEAF, fontsize=10.5, fontstyle="normal",
                 family="Garamond",
                 arrowprops=dict(arrowstyle="-", color=GOLDLEAF,
                                 linewidth=0.6, shrinkA=8, shrinkB=4))
@@ -321,7 +316,7 @@ def fig_threshold_sensitivity(d):
     # Baseline reference
     ax.axvline(1.0, color=RULE, linewidth=0.4, linestyle=(0, (2, 4)))
     ax.text(1.05, -0.55, "Sahel-wide baseline",
-            color=MUTED, fontsize=9, fontstyle="italic",
+            color=MUTED, fontsize=9, fontstyle="normal",
             family="Garamond")
 
     ax.set_yticks(y)
@@ -337,7 +332,7 @@ def fig_threshold_sensitivity(d):
     rax.axis("off")
     rax.text(0, 1.02, "N district-weeks",
              transform=rax.transAxes, color=MUTED, fontsize=10,
-             fontstyle="italic", family="Garamond")
+             fontstyle="normal", family="Garamond")
     rax.add_line(Line2D([0, 1], [0.99, 0.99], color=RULE, linewidth=0.4,
                          transform=rax.transAxes))
     for i, n in enumerate(ns):
@@ -396,7 +391,7 @@ def fig_cooccurrence(d):
     for yi, a, c in zip(y, alone, conc):
         ax.text(a - 0.05, yi, f"{a:.2f}", color=MUTED,
                 fontsize=10, va="center", ha="right",
-                fontstyle="italic", family="Garamond")
+                fontstyle="normal", family="Garamond")
         ax.text(c + 0.05, yi, f"{c:.2f}", color=PAPER,
                 fontsize=11, va="center", ha="left",
                 family="Garamond")
@@ -414,7 +409,7 @@ def fig_cooccurrence(d):
     rax.axis("off")
     rax.text(0, 1.02, "n alone   ·   n concurrent",
              transform=rax.transAxes, color=MUTED, fontsize=9.5,
-             fontstyle="italic", family="Garamond")
+             fontstyle="normal", family="Garamond")
     for i, (na, nc) in enumerate(zip(ns_alone, ns_conc)):
         rax.text(0, (i + 0.5) / len(rows),
                  f"{na:>6,}   ·  {nc:>6,}",
@@ -486,14 +481,14 @@ def fig_regional(d):
     for yi, note, n in zip(y, notes, ns):
         ax.text(-0.10, yi - 0.28,
                 f"{note}   ·   N = {n:,} district-weeks", color=MUTED,
-                fontsize=9.5, va="top", ha="left", fontstyle="italic",
+                fontsize=9.5, va="top", ha="left", fontstyle="normal",
                 transform=ax.get_yaxis_transform(),
                 family="Garamond")
 
     # Baseline reference
     ax.axvline(1.0, color=RULE, linewidth=0.4, linestyle=(0, (2, 4)))
     ax.text(1.05, -0.55, "Sahel-wide baseline",
-            color=MUTED, fontsize=9, fontstyle="italic",
+            color=MUTED, fontsize=9, fontstyle="normal",
             family="Garamond")
 
     ax.set_yticks(y)
@@ -551,7 +546,7 @@ def fig_actors(d):
 
     ax.axvline(1.0, color=RULE, linewidth=0.4, linestyle=(0, (2, 4)))
     ax.text(1.02, len(names) - 0.3, "baseline",
-            color=MUTED, fontsize=9, fontstyle="italic",
+            color=MUTED, fontsize=9, fontstyle="normal",
             family="Garamond")
 
     ax.set_yticks(y)
@@ -614,12 +609,12 @@ def fig_concentration(d):
         f"top 50 of {c['districts_with_composite']} districts ({x_anchor*100:.1f}% of the composite set)\n"
         f"carry {c['top50_pct']:.0f}% of all composite weeks",
         xy=(x_anchor, y_anchor), xytext=(0.18, 0.83),
-        color=PAPER, fontsize=11.5, fontstyle="italic", family="Garamond",
+        color=PAPER, fontsize=11.5, fontstyle="normal", family="Garamond",
         arrowprops=dict(arrowstyle="-", color=GOLDLEAF, linewidth=0.6,
                         shrinkA=6, shrinkB=6))
     ax.text(0.55, 0.42, "even distribution",
             color=MUTED, fontsize=10, rotation=30,
-            fontstyle="italic", family="Garamond")
+            fontstyle="normal", family="Garamond")
 
     ax.set_xlim(0, 1.02)
     ax.set_ylim(0, 1.04)
@@ -636,7 +631,7 @@ def fig_concentration(d):
     rax.axis("off")
     rax.text(0, 1.0, "Specification",
              transform=rax.transAxes, color=MUTED, fontsize=10.5,
-             fontstyle="italic", family="Garamond")
+             fontstyle="normal", family="Garamond")
     rax.add_line(Line2D([0, 1], [0.97, 0.97], color=RULE,
                         linewidth=0.4, transform=rax.transAxes))
 
@@ -651,7 +646,7 @@ def fig_concentration(d):
     for i, (lab, val) in enumerate(spec):
         y = 0.90 - i * 0.13
         rax.text(0, y, lab, transform=rax.transAxes, color=MUTED,
-                 fontsize=10.5, fontstyle="italic", family="Garamond")
+                 fontsize=10.5, fontstyle="normal", family="Garamond")
         rax.text(0, y - 0.045, val, transform=rax.transAxes,
                  color=PAPER, fontsize=14, family="Garamond")
 
@@ -662,11 +657,11 @@ def fig_framing(d):
     """A discipline plate: the methodological commitment of the research."""
     fig = figure_plate(figsize=(13.5, 7.0))
     # Masthead
-    fig.text(0.06, 0.93, "Figure 0  ·  Discipline",
-             color=GOLDLEAF, fontsize=10, fontstyle="italic",
+    fig.text(0.06, 0.93, "FIGURE 0",
+             color=OCHRE, fontsize=10.5, fontweight="bold",
              family="Garamond")
     fig.add_artist(Line2D([0.06, 0.94], [0.905, 0.905],
-                           color=RULE, linewidth=0.5))
+                           color=RULE, linewidth=0.8))
 
     # Primary quotation, large
     fig.text(0.06, 0.62,
@@ -674,12 +669,12 @@ def fig_framing(d):
              color=PAPER, fontsize=44, family="Garamond")
     fig.text(0.06, 0.50,
              "It does not specify when.",
-             color=OCHRE, fontsize=44, fontstyle="italic", family="Garamond")
+             color=OCHRE, fontsize=44, fontstyle="normal", family="Garamond")
 
     # Secondary commitment
     fig.text(0.06, 0.30,
              "Not a forecast.  A signal.",
-             color=MUTED, fontsize=18, fontstyle="italic", family="Garamond")
+             color=MUTED, fontsize=18, fontstyle="normal", family="Garamond")
 
     # Footer
     fig.add_artist(Line2D([0.06, 0.94], [0.10, 0.10],
@@ -688,11 +683,8 @@ def fig_framing(d):
              "Methodological commitments of TREMOR / PRAXIS Working Paper 01 v0.1. "
              "The system detects historically rare district x ISO-week patterns and measures their association with subsequent escalation. "
              "It does not predict incidents, attribute causation, or substitute for analyst judgement.",
-             color=MUTED, fontsize=10.5, fontstyle="italic",
+             color=MUTED, fontsize=10.5, fontstyle="normal",
              family="Garamond", wrap=True)
-    fig.text(0.94, 0.060, "TREMOR  ·  Data for Peace, 2026",
-             color=MUTED, fontsize=9, ha="right",
-             fontstyle="italic", family="Garamond")
 
     save(fig, "00_discipline.png")
 

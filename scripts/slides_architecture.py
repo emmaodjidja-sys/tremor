@@ -18,18 +18,19 @@ OUT = ROOT / "docs" / "slides" / "conference-2026" / "diagrams"
 OUT.mkdir(parents=True, exist_ok=True)
 
 # Same design system as slides_figures.py
-INK = "#0d1117"
-PAPER = "#ede4d3"
-MUTED = "#8a8473"
-FAINT = "#3a3a3a"
-RULE = "#5b5448"
-OCHRE = "#c08a3e"
-TEAL = "#3f7d75"
-OXBLOOD = "#6c3232"
-MULBERRY = "#7d537a"
-GOLDLEAF = "#b89d5a"
-SLATE = "#5e6b73"
-INDIGO = "#2c4263"
+# Professional light-ground palette, matched to slides_figures.py.
+INK = "#ffffff"
+PAPER = "#1b1b1b"
+MUTED = "#6b6b6b"
+FAINT = "#ececec"
+RULE = "#c2c2c2"
+OCHRE = "#a8621a"
+TEAL = "#2e6c79"
+OXBLOOD = "#8a2f2f"
+MULBERRY = "#7a4a7c"
+GOLDLEAF = "#9a7400"
+SLATE = "#9a9a9a"
+INDIGO = "#284a73"
 
 rcParams.update({
     "figure.facecolor": INK,
@@ -54,13 +55,13 @@ def card(ax, x, y, w, h, head, lines, accent, sub=None):
             color=PAPER, fontsize=12, family="Garamond")
     if sub:
         ax.text(x + 0.012, y + h - 0.045, sub,
-                color=MUTED, fontsize=9.5, fontstyle="italic",
+                color=MUTED, fontsize=9.5, fontstyle="normal",
                 family="Garamond")
     # Body lines
     body_top = y + h - (0.052 if sub else 0.035)
     for i, line in enumerate(lines):
         ax.text(x + 0.012, body_top - 0.026 - i * 0.022, line,
-                color=MUTED, fontsize=9.5, fontstyle="italic",
+                color=MUTED, fontsize=9.5, fontstyle="normal",
                 family="Garamond")
 
 
@@ -72,7 +73,7 @@ def layer_label(ax, x, y, w, h, roman, name, accent):
             color=accent, linewidth=1.0)
     ax.text(x + 0.005, y + h / 2 + 0.012, roman,
             color=accent, fontsize=22, family="Garamond",
-            fontstyle="italic", va="center")
+            fontstyle="normal", va="center")
     ax.text(x + 0.005, y + h / 2 - 0.016, name,
             color=PAPER, fontsize=10.5, family="Garamond",
             va="center")
@@ -89,7 +90,7 @@ def hair_arrow(ax, x1, y1, x2, y2, color=RULE, label=None,
     if label:
         mx, my = (x1 + x2) / 2 + label_offset[0], (y1 + y2) / 2 + label_offset[1]
         ax.text(mx, my, label, color=MUTED, fontsize=9,
-                fontstyle="italic", family="Garamond")
+                fontstyle="normal", family="Garamond")
 
 
 def main():
@@ -100,13 +101,13 @@ def main():
     ax.axis("off")
 
     # ---- Masthead ----
-    ax.text(0.05, 0.96, "Figure 8", color=GOLDLEAF, fontsize=10,
-            fontstyle="italic", family="Garamond")
+    ax.text(0.05, 0.96, "FIGURE 8", color=OCHRE, fontsize=10.5,
+            fontweight="bold", family="Garamond")
     ax.text(0.05, 0.925, "System architecture",
             color=PAPER, fontsize=24, family="Garamond")
     ax.text(0.05, 0.892,
             "A three-layer model that connects ACLED conflict-event data to district-level operator decision-making and leadership escalation.",
-            color=MUTED, fontsize=11.5, fontstyle="italic", family="Garamond")
+            color=MUTED, fontsize=11.5, fontstyle="normal", family="Garamond")
     ax.plot([0.05, 0.95], [0.878, 0.878], color=RULE, linewidth=0.5)
 
     # ---- Layout grid ----
@@ -237,7 +238,7 @@ def main():
             color=PAPER, fontsize=13, family="Garamond")
     ax.text(0.057, foot_y + foot_h - 0.05,
             "Constraints that the system is built to satisfy. Each maps to a concrete design choice above.",
-            color=MUTED, fontsize=10, fontstyle="italic", family="Garamond")
+            color=MUTED, fontsize=10, fontstyle="normal", family="Garamond")
 
     principles = [
         ("Contamination-aware",
@@ -256,7 +257,7 @@ def main():
         ax.text(x, foot_y + 0.075, head,
                 color=PAPER, fontsize=11.5, family="Garamond")
         ax.text(x, foot_y + 0.045, body,
-                color=MUTED, fontsize=10, fontstyle="italic",
+                color=MUTED, fontsize=10, fontstyle="normal",
                 family="Garamond")
         if i > 0:
             ax.plot([x - 0.012, x - 0.012], [foot_y + 0.02, foot_y + foot_h - 0.035],
@@ -265,11 +266,8 @@ def main():
     # ---- Footer line ----
     ax.plot([0.05, 0.95], [0.035, 0.035], color=RULE, linewidth=0.4)
     ax.text(0.05, 0.018,
-            "Source: TREMOR repository at commit HEAD. Layer naming follows three-layer detect / alert / respond model.",
-            color=MUTED, fontsize=9, fontstyle="italic", family="Garamond")
-    ax.text(0.95, 0.018, "TREMOR  ·  Data for Peace, 2026",
-            color=MUTED, fontsize=9, ha="right",
-            fontstyle="italic", family="Garamond")
+            "Layer naming follows the three-layer detect / alert / respond model.",
+            color=MUTED, fontsize=9, fontstyle="normal", family="Garamond")
 
     out = OUT / "architecture.png"
     fig.savefig(out, dpi=240, bbox_inches="tight", facecolor=INK,
