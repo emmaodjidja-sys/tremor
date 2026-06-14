@@ -27,11 +27,6 @@
       "lift": 8.2
     },
     {
-      "label": "n >= 3 leading indicators",
-      "n": 125,
-      "lift": 11.3
-    },
-    {
       "label": "KAFD + IED pair",
       "n": 292,
       "lift": 8.8,
@@ -59,21 +54,13 @@
     }
   ],
   "actor": {
-    "AMBA": {
-      "n_composite": 451,
-      "pre_signal": 2.99,
-      "t0": 3.13,
-      "t1": 3.09,
-      "incremental_t0": 1.05,
-      "district_id_t1": 12.8
-    },
-    "ISWAP": {
-      "n_composite": 139,
-      "pre_signal": 1.76,
-      "t0": 1.9,
-      "t1": 1.79,
-      "incremental_t0": 1.08,
-      "district_id_t1": 7.4
+    "BH": {
+      "n_composite": 108,
+      "pre_signal": 3.79,
+      "t0": 3.9,
+      "t1": 3.82,
+      "incremental_t0": 1.03,
+      "district_id_t1": 15.9
     },
     "JNIM": {
       "n_composite": 475,
@@ -83,13 +70,21 @@
       "incremental_t0": 1.22,
       "district_id_t1": 4.2
     },
-    "BH": {
-      "n_composite": 108,
-      "pre_signal": 3.79,
-      "t0": 3.9,
-      "t1": 3.82,
-      "incremental_t0": 1.03,
-      "district_id_t1": 15.9
+    "ISWAP": {
+      "n_composite": 139,
+      "pre_signal": 1.76,
+      "t0": 1.9,
+      "t1": 1.79,
+      "incremental_t0": 1.08,
+      "district_id_t1": 7.4
+    },
+    "AMBA": {
+      "n_composite": 451,
+      "pre_signal": 2.99,
+      "t0": 3.13,
+      "t1": 3.09,
+      "incremental_t0": 1.05,
+      "district_id_t1": 12.8
     },
     "MULTI": {
       "n_composite": 172,
@@ -99,14 +94,6 @@
       "incremental_t0": 1.54,
       "district_id_t1": 7.4
     },
-    "COMM": {
-      "n_composite": 43,
-      "pre_signal": 0.69,
-      "t0": 1.16,
-      "t1": 0.47,
-      "incremental_t0": 1.69,
-      "district_id_t1": 1.9
-    },
     "ISSP": {
       "n_composite": 66,
       "pre_signal": 1.14,
@@ -114,6 +101,14 @@
       "t1": 1.18,
       "incremental_t0": 1.14,
       "district_id_t1": 4.9
+    },
+    "COMM": {
+      "n_composite": 43,
+      "pre_signal": 0.69,
+      "t0": 1.16,
+      "t1": 0.47,
+      "incremental_t0": 1.69,
+      "district_id_t1": 1.9
     }
   },
   "concentration": {

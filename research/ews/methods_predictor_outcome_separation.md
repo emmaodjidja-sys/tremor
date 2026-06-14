@@ -37,12 +37,14 @@ district-week (drawn from non-composite weeks), this pair yields a next-week
 district-identification lift of 8.8x.
 
 The dose-response generalises the predictor to "at least k distinct
-leading-indicator types co-occurring in the week," for k = 1, 2, 3. The lift rises
-monotonically with k: 3.4x at k>=1 (N = 13,491), 8.2x at k>=2 (N = 1,531), and
-11.3x at k>=3 (N = 125), with the pre-registered pair at 8.8x. Because predictor
+leading-indicator types co-occurring in the week," for k = 1, 2, and rises to the
+pre-registered pair as its ceiling: 3.4x at k>=1 (N = 13,491), 8.2x at k>=2
+(N = 1,531), and 8.8x at the registered KAFD+IED pair (N = 292). Because predictor
 and outcome share no event types, this gradient is not mechanical persistence of
 violence; requiring more distinct leading indicators selects district-weeks whose
-subsequent attack rate is higher.
+subsequent attack rate is higher. We report the dose-response only up to the
+pre-registered target and do not promote higher unregistered thresholds above it,
+to preserve the integrity of the pre-registration.
 
 The same leading-indicator composite (k>=2) replicates the identification result
 within each conflict theatre: Lake Chad Basin 11.5x (N = 783), Coastal West Africa

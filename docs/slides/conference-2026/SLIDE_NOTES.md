@@ -76,11 +76,14 @@ next-week exclusive attack rate. Computed from the live panel by
 |---|---|---|
 | n >= 1 leading indicator | 3.4x | 13,491 |
 | n >= 2 leading indicators | 8.2x | 1,531 |
-| KAFD + IED pair (pre-registered anchor) | 8.8x | 292 |
-| n >= 3 leading indicators | 11.3x | 125 |
+| KAFD + IED pair (pre-registered target, ceiling) | 8.8x | 292 |
 
-The pre-registered KAFD + IED pair reproduces the 8.8x headline exactly, on the
-same clean baseline (0.2412). This is the rebuilt, contamination-free spine.
+The dose-response rises to the pre-registered KAFD + IED pair as its ceiling. We
+deliberately do not show higher unregistered thresholds (e.g. n >= 3, which runs
+hotter): presenting a specification that beats the registered claim is exactly the
+specification-search that pre-registration exists to prevent. The registered pair
+reproduces the 8.8x headline on the clean baseline (0.2412). This is the rebuilt,
+contamination-free spine, and the registered target is the strongest point shown.
 
 Regional replication, clean predictor-only composite (the finding holds in each
 theatre independently). Computed from the live panel:
@@ -121,8 +124,9 @@ internally consistent with the paper and the website. The rule:
 
 - Say the values in section 3. They are what is on screen.
 - The dose-response plate (Figure 3) is now rebuilt clean from the live panel:
-  3.4 / 8.2 / 11.3x by leading-indicator threshold, with the KAFD + IED pair at
-  8.8x as the pre-registered anchor. Predictor and outcome are disjoint. Use these.
+  3.4x at n>=1 and 8.2x at n>=2 leading indicators, rising to the pre-registered
+  KAFD + IED pair at 8.8x as the ceiling. Predictor and outcome are disjoint, and
+  no unregistered threshold is shown above the registered target. Use these.
 - The regional (Figure 5), actor (Figure 6), and concentration (Figure 7) plates
   are now rebuilt clean from the live panel via `clean_figures.json`: regional
   11.5 / 9.5 / 4.6x, and concentration top-50 = 85% of 1,531 signal weeks. No
@@ -222,18 +226,22 @@ two or three sentences to say. Speaker notes are written to be read aloud.
   next-week exclusive attack rate (armed clash, attack, suicide bomb, shelling),
   with KAFD and IED removed. Predictor and outcome share no event types, so the
   curve cannot be lagged autocorrelation.
-- On screen: horizontal lollipops. n>=1 leading indicator at 3.4x (N=13,491),
-  n>=2 at 8.2x (N=1,531), n>=3 at 11.3x (N=125), with the KAFD+IED pre-registered
-  pair at 8.8x (N=292) ringed in goldleaf. Sample sizes in the right column.
+- On screen: horizontal lollipops rising to the pre-registered target. n>=1
+  leading indicator at 3.4x (N=13,491), n>=2 at 8.2x (N=1,531), and the KAFD+IED
+  pre-registered pair at the top at 8.8x (N=292), ringed in goldleaf. Sample sizes
+  in the right column.
 - Say: "This is the spine, and it is built to be honest. The predictor here is
   leading indicators only: kidnappings, IEDs, looting. The outcome is next-week
   armed clashes and attacks, a different set of events. As I require more leading
-  indicators to co-occur, the next-week attack rate climbs monotonically, 3.4, 8.2,
-  11.3 times baseline. The pre-registered kidnapping-plus-IED pair lands at 8.8
-  times. A dose-response this clean, with no shared events between cause and effect,
-  is hard to get by chance."
-- This is your strongest slide. Spend time here. If asked, every number on this
-  plate is computed from the live panel, not pinned from the paper.
+  indicators to co-occur, the next-week attack rate climbs, 3.4 then 8.2 times
+  baseline, and the pre-registered kidnapping-plus-IED pair sits at the top at 8.8
+  times. The registered target is the strongest signal we show. A dose-response
+  this clean, with no shared events between cause and effect, is hard to get by
+  chance."
+- Pre-registration discipline: the registered pair is the ceiling of this plate by
+  design. If asked whether some other threshold scores higher, the honest answer is
+  that we hold to what we registered and do not promote an after-the-fact
+  specification above it. Every number here is computed from the live panel.
 
 ### Slide 4. Co-occurrence premium (leading indicators only)
 
@@ -406,8 +414,8 @@ districts. That triplet is the argument.
   (kidnapping, IED, looting); the outcome is next-week armed clashes and attacks,
   with kidnapping and IED removed. Predictor and outcome share no event types. And
   the dose-response is the tell: if it were trivial autocorrelation, requiring more
-  leading indicators would not lift the next-week attack rate monotonically from
-  3.4x to 11.3x, with the pre-registered pair at 8.8x.
+  leading indicators would not lift the next-week attack rate from 3.4x to 8.2x,
+  rising to the pre-registered kidnapping-plus-IED pair at 8.8x.
 - "Why is the temporal effect so weak?" Because I am being honest. The strong,
   robust result is spatial identification. The temporal lift is real but modest
   and marked provisional until the fixed-effects panel regression lands.

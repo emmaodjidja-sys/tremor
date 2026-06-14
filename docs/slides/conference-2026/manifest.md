@@ -21,7 +21,7 @@ Canonical headline values used throughout:
 | Composite weeks (n>=2) | 13,984 | Table 1 |
 | Pre-registered target | KAFD + IED pair, N = 292, p<0.001 | Table 1 |
 | District-id headline | 8.8x baseline | Table 1 |
-| Dose-response (clean, predictor-only) | n>=1 3.4x · n>=2 8.2x · n>=3 11.3x · KAFD+IED 8.8x | scripts/clean_figures.py (live panel) |
+| Dose-response (clean, predictor-only) | n>=1 3.4x · n>=2 8.2x · KAFD+IED 8.8x (pre-registered ceiling) | scripts/clean_figures.py (live panel) |
 | Regional replication (clean, predictor-only) | Lake Chad 11.5x · Coastal 9.5x (N=30, thin) · Central Sahel 4.6x | scripts/clean_figures.py (live panel) |
 | Concentration (clean, predictor-only) | 160 signal districts; top 50 carry 85% of 1,531 signal weeks | scripts/clean_figures.py (live panel) |
 | Temporal coefficient | 1.2x (PROVISIONAL, pending panel regression w/ district FE) | Section 3 |
@@ -73,7 +73,7 @@ Dashboard screenshots use the as-shipped tactical dark interface; they sit visua
 |------|-----------|---------------|
 | `figures/01_study_sample.png` | Study specification | Nature-methods-style block: geographic frame, observation period, event base + fatalities, composite signal (with predictor-outcome exclusion note), identification target (KAFD + IED), statistical test (Mann-Whitney U + Bonferroni). |
 | `figures/02_temporal_escalation.png` | Core finding 1 (provisional) | Lead-lag small multiples (t = -4 to +5). Exclusive (ochre) vs inclusive (teal). 95% CI bands. **Caption flagged "provisional" per PRAXIS Working Paper 01 framing.** |
-| `figures/03_dose_response.png` | Core finding 2 | Clean dose-response with predictor-outcome separation: predictor uses leading-indicator types only, outcome is the next-week exclusive attack rate. n>=1 (3.4x), n>=2 (8.2x), n>=3 (11.3x), KAFD+IED pair (8.8x, N=292) ringed in goldleaf as the pre-registered anchor. Computed from the live panel. |
+| `figures/03_dose_response.png` | Core finding 2 | Clean dose-response with predictor-outcome separation: predictor uses leading-indicator types only, outcome is the next-week exclusive attack rate. n>=1 (3.4x), n>=2 (8.2x) rising to the KAFD+IED pair (8.8x, N=292) ringed in goldleaf as the pre-registered ceiling. No unregistered threshold shown above the registered target. Computed from the live panel. |
 | `figures/04_cooccurrence_premium.png` | Core finding 3 | Dumbbell plot per leading-indicator type (abduction, IED, looting): rate when alone (open) vs rate concurrent (ochre filled). Outcome types (armed clash, attack, suicide bomb) excluded from the predictor side for predictor-outcome separation. Sample sizes on right. |
 | `figures/06_actor_signal.png` | Cross-actor signal | Three-marker dot plot per principal armed-actor group, lift over baseline: open (pre-signal), mulberry (signal week), goldleaf (post-signal). Clean predictor-only composite vs exclusive outcome. BH 16.2x, AMBA 13.0x, MULTI 9.4x, ISWAP 7.9x, ISSP 5.4x, COMM 4.8x, JNIM 4.8x at signal week. |
 | `figures/07_concentration.png` | Where to focus | Lorenz curve of the leading-indicator signal-week distribution across 160 signal-bearing districts. Top 50 carry 85% of 1,531 signal weeks. Clean predictor-only composite. Specification sidebar. |

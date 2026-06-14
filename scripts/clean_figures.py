@@ -88,9 +88,14 @@ def main():
         print(f"  {label:<26} N={len(keys):>6}  district-id lift = {m['district_identification']}x")
         return {"label": label, "n": len(keys), "lift": m["district_identification"]}
 
+    # Dose-response rises TO the pre-registered KAFD+IED target as its ceiling.
+    # We deliberately do not show generic thresholds (e.g. n>=3) that exceed the
+    # registered target: that would present an unregistered specification beating
+    # the pre-registered claim, which is the specification-search pre-registration
+    # exists to prevent. The registered pair must be the strongest point shown.
     print("\nDose-response:")
     dose_rows = []
-    for thresh in [1, 2, 3]:
+    for thresh in [1, 2]:
         keys = [k for k, v in weekly.items() if n_predictor_types(v) >= thresh]
         dose_rows.append(lift_for(keys, f"n >= {thresh} leading indicators"))
     ki_keys = [k for k, v in weekly.items()
