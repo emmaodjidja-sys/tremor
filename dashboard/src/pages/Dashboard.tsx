@@ -32,7 +32,7 @@ export function Dashboard() {
   }, [user, onboardingShown]);
 
   useEffect(() => {
-    fetch("/boundaries.json")
+    fetch(`${import.meta.env.BASE_URL}boundaries.json`)
       .then((r) => r.json())
       .then((data) => setBoundaries(data))
       .catch(() => {});

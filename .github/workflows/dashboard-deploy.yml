@@ -2,7 +2,8 @@ name: Deploy Dashboard
 on:
   push:
     branches: [main]
-    paths: ['dashboard/**']
+    paths: ['dashboard/**', '.github/workflows/dashboard-deploy.yml']
+  workflow_dispatch:
 
 jobs:
   build-and-deploy:
@@ -30,7 +31,12 @@ jobs:
           VITE_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
           VITE_VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
-        run: npm run build
+        # The app is served from www.emmanuelneneodjidja.org/tremor-app/, so every asset and route lives under that path.
+        run: npm run build -- --base=/tremor-app/
+
+      - name: Serve the app for deep links
+        working-directory: dashboard
+        run: cp dist/index.html dist/404.html
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
@@ -38,4 +44,3 @@ jobs:
           deploy_key: ${{ secrets.DEPLOY_KEY }}
           external_repository: emmaodjidja-sys/tremor-app
           publish_dir: dashboard/dist
-          cname: app.tremor.emmanuelneneodjidja.org
